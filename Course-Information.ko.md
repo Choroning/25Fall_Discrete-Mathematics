@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-11-24
+> **최종 수정일:** 2026-12-08
 
 ## 목차
 
@@ -98,23 +98,6 @@
 | 14주차 | 12/1, 12/3 | 그래프와 트리 이론 | 10장 | HW11 (10.1\~10.4절) |
 | 15주차 | 12/8, 12/10 | 알고리즘 효율성 분석 | 11장 | HW12 (10.5\~10.6절, 11.1\~11.3절) |
 | 16주차 | 12/15, 12/17 | 기말고사 | - | 기말고사 |
-
-- 계획된 주제와 교재의 장은 강의계획서의 주별 학습 내용을 따릅니다.
-- 진행 칸의 과제는 나온 주차에 적었고, 괄호 안은 과제의 연습 문제가 실린 교재의 절입니다.
-- 교재의 장 번호와 강의 노트의 번호는 같습니다. 각 강의 노트가 다루는 교재의 절은 다음과 같습니다.
-  - 1장(1.1\~1.4절): [Ch01](Lecture-Notes/Ch01_Speaking-Mathematically/Concepts_Lecture.ko.md)
-  - 2장(2.1\~2.5절): [Ch02](Lecture-Notes/Ch02_The-Logic-of-Compound-Statements/Concepts_Lecture.ko.md)
-  - 3장(3.1\~3.4절): [Ch03](Lecture-Notes/Ch03_The-Logic-of-Quantified-Statements/Concepts_Lecture.ko.md)
-  - 4장(4.1\~4.8절): [Ch04](Lecture-Notes/Ch04_Elementary-Number-Theory-and-Methods-of-Proof/Concepts_Lecture.ko.md)
-  - 5장(5.1\~5.6절): [Ch05](Lecture-Notes/Ch05_Sequences-Mathematical-Induction-and-Recursion/Concepts_Lecture.ko.md)
-  - 6장(6.1\~6.4절): [Ch06](Lecture-Notes/Ch06_Set-Theory/Concepts_Lecture.ko.md)
-  - 7장(7.1\~7.4절): [Ch07](Lecture-Notes/Ch07_Properties-of-Functions/Concepts_Lecture.ko.md)
-  - 8장(8.1\~8.3절, 8.5절): [Ch08](Lecture-Notes/Ch08_Properties-of-Relations/Concepts_Lecture.ko.md)
-  - 9장(9.1\~9.9절): [Ch09](Lecture-Notes/Ch09_Counting-and-Probability/Concepts_Lecture.ko.md)
-  - 10장(10.1\~10.6절): [Ch10](Lecture-Notes/Ch10_Theory-of-Graphs-and-Trees/Concepts_Lecture.ko.md)
-  - 11장(11.1\~11.5절): [Ch11](Lecture-Notes/Ch11_Analysis-of-Algorithm-Efficiency/Concepts_Lecture.ko.md)
-- `Ch12`는 교재 12장의 유한 오토마타를 바탕으로 수업에서 다루지 않은 구조와 유한 오토마타의 주제를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
-- 과제 12회의 문제와 해설은 [`Coursework` 색인](Coursework/README.ko.md)에 있습니다.
 
 ---
 

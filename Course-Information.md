@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -98,23 +98,6 @@
 | W14 | 12/1, 12/3 | Theory of Graphs and Trees | Chapter 10 | HW11 (Sections 10.1-10.4) |
 | W15 | 12/8, 12/10 | Analysis of Algorithm Efficiency | Chapter 11 | HW12 (Sections 10.5-10.6, 11.1-11.3) |
 | W16 | 12/15, 12/17 | Final examination | - | Final examination |
-
-- The planned topics and textbook chapters follow the weekly study contents of the syllabus.
-- The assignments in the progress column are listed in the week they were given, and the parentheses give the textbook sections that contain the exercises of each assignment.
-- The chapter numbers of the textbook are the same as the numbers of the lecture notes. The textbook sections covered by each lecture note are as follows.
-  - Chapter 1 (Sections 1.1-1.4): [Ch01](Lecture-Notes/Ch01_Speaking-Mathematically/Concepts_Lecture.md)
-  - Chapter 2 (Sections 2.1-2.5): [Ch02](Lecture-Notes/Ch02_The-Logic-of-Compound-Statements/Concepts_Lecture.md)
-  - Chapter 3 (Sections 3.1-3.4): [Ch03](Lecture-Notes/Ch03_The-Logic-of-Quantified-Statements/Concepts_Lecture.md)
-  - Chapter 4 (Sections 4.1-4.8): [Ch04](Lecture-Notes/Ch04_Elementary-Number-Theory-and-Methods-of-Proof/Concepts_Lecture.md)
-  - Chapter 5 (Sections 5.1-5.6): [Ch05](Lecture-Notes/Ch05_Sequences-Mathematical-Induction-and-Recursion/Concepts_Lecture.md)
-  - Chapter 6 (Sections 6.1-6.4): [Ch06](Lecture-Notes/Ch06_Set-Theory/Concepts_Lecture.md)
-  - Chapter 7 (Sections 7.1-7.4): [Ch07](Lecture-Notes/Ch07_Properties-of-Functions/Concepts_Lecture.md)
-  - Chapter 8 (Sections 8.1-8.3, 8.5): [Ch08](Lecture-Notes/Ch08_Properties-of-Relations/Concepts_Lecture.md)
-  - Chapter 9 (Sections 9.1-9.9): [Ch09](Lecture-Notes/Ch09_Counting-and-Probability/Concepts_Lecture.md)
-  - Chapter 10 (Sections 10.1-10.6): [Ch10](Lecture-Notes/Ch10_Theory-of-Graphs-and-Trees/Concepts_Lecture.md)
-  - Chapter 11 (Sections 11.1-11.5): [Ch11](Lecture-Notes/Ch11_Analysis-of-Algorithm-Efficiency/Concepts_Lecture.md)
-- `Ch12` is a supplementary unit on topics in structures and finite automata not covered in the course, building on the finite automata of Chapter 12 of the textbook, so it does not correspond to any week in the schedule above.
-- The problems and explanations of the twelve assignments are in the [`Coursework` index](Coursework/README.md).
 
 ---
 

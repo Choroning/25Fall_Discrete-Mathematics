@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-16
 
 ## 목차
 
@@ -92,6 +92,8 @@
 | 15주차 | 12/8, 12/10 | 알고리즘 효율성 분석 | 11장 | HW12 (10.5\~10.6절, 11.1\~11.3절) |
 | 16주차 | 12/15, 12/17 | 기말고사 | - | 기말고사 |
 
+`Ch12`\~`Ch14`는 수업에서 다루지 않은 구조와 유한 오토마타, 모듈러 산술과 RSA, 점화식 풀이를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
+
 ---
 
 <br>
@@ -102,3 +104,6 @@
 |:-----|:-----|
 | 교재 | S. S. Epp, *Discrete Mathematics with Applications*, 5th ed. Boston, MA, USA: Cengage Learning, 2020. |
 | 강의자료 | 교재의 절을 따라 구성한 교수자의 발표 자료 (영어) |
+| 보충 단원 참고 자료 | E. Lehman, F. T. Leighton, and A. R. Meyer, *Mathematics for Computer Science*, rev. May 18, 2015. [Online]. Available: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf 14장 강의 노트가 주로 따르고 13장 강의 노트가 함께 따른 자료입니다. |
+| 보충 단원 참고 자료 | R. L. Rivest, A. Shamir, and L. Adleman, "A method for obtaining digital signatures and public-key cryptosystems," *Communications of the ACM*, vol. 21, no. 2, pp. 120-126, 1978. 13장 강의 노트의 RSA 부분이 따른 자료입니다. |
+| 보충 단원 참고 자료 | O. Levin, *Discrete Mathematics: An Open Introduction*, 3rd ed., 2019. [Online]. Available: https://discrete.openmathbooks.org/dmoi3/ 14장 강의 노트가 함께 따른 자료입니다. |

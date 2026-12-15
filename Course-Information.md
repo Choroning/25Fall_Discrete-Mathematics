@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-16
 
 ## Table of Contents
 
@@ -92,6 +92,8 @@
 | W15 | 12/8, 12/10 | Analysis of Algorithm Efficiency | Chapter 11 | HW12 (Sections 10.5-10.6, 11.1-11.3) |
 | W16 | 12/15, 12/17 | Final examination | - | Final examination |
 
+`Ch12`-`Ch14` are supplementary units on structures and finite automata, modular arithmetic and RSA, and solving recurrence relations, which the course did not cover, so they correspond to no week in the progress table above.
+
 ---
 
 <br>
@@ -102,3 +104,6 @@
 |:-----|:-----|
 | Textbook | S. S. Epp, *Discrete Mathematics with Applications*, 5th ed. Boston, MA, USA: Cengage Learning, 2020. |
 | Lecture Slides | Instructor's presentation materials organized by textbook section (in English) |
+| Supplementary-Unit Reference | E. Lehman, F. T. Leighton, and A. R. Meyer, *Mathematics for Computer Science*, rev. May 18, 2015. [Online]. Available: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf The Chapter 14 notes mainly follow this book, and the Chapter 13 notes also follow it. |
+| Supplementary-Unit Reference | R. L. Rivest, A. Shamir, and L. Adleman, "A method for obtaining digital signatures and public-key cryptosystems," *Communications of the ACM*, vol. 21, no. 2, pp. 120-126, 1978. The RSA part of the Chapter 13 notes follows this paper. |
+| Supplementary-Unit Reference | O. Levin, *Discrete Mathematics: An Open Introduction*, 3rd ed., 2019. [Online]. Available: https://discrete.openmathbooks.org/dmoi3/ The Chapter 14 notes also follow this book. |

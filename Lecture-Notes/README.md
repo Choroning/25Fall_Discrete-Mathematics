@@ -2,7 +2,7 @@
 
 [Repository Guide](../README.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **Last Updated:** 2026-11-10
+> **Last Updated:** 2026-12-16
 
 ## Textbook Units
 
@@ -22,8 +22,10 @@
 
 ## Supplementary Units
 
-A unit that supplements topics on structures and finite automata not covered in the course, building on the finite automata of Chapter 12 of the textbook.
+These units supplement topics not covered in the course. Chapter 12 covers structures and finite automata, building on the finite automata of Chapter 12 of the textbook, Chapter 13 covers modular arithmetic and RSA, and Chapter 14 covers solving recurrence relations.
 
 | Unit | Topics | Documents |
 |:-----|:-----|:-----|
 | [Chapter 12 Structures and Finite Automata](Ch12_Structures-and-Finite-Automata/) | Vocabularies and structures, first-order sentences and satisfaction, models, isomorphism of structures and sentences, finite and infinite structures, sentences with only infinite models, sentences about the number of elements and the compactness theorem, finite model theory, Fagin's theorem, alphabets, strings, and languages, word structures, deterministic finite-state automata and acceptance, designing automata, regular languages and Kleene's theorem, product automata and closure properties, the pumping lemma and its proof, proving non-regularity, the limits of the pumping lemma, the hierarchy of languages | [Lecture notes](Ch12_Structures-and-Finite-Automata/Concepts_Lecture.md) |
+| [Chapter 13 Modular Arithmetic and RSA](Ch13_Modular-Arithmetic-and-RSA/) | Arithmetic properties of congruence, reducing intermediate results, repeated squaring, greatest common divisors and relatively prime integers, the Euclidean algorithm, the extended Euclidean algorithm and Bézout's identity, Euclid's lemma, inverses modulo n, the cancellation law and linear congruences, Fermat's little theorem, RSA key generation, encryption, and decryption, the correctness and security of RSA | [Lecture notes](Ch13_Modular-Arithmetic-and-RSA/Concepts_Lecture.md) |
+| [Chapter 14 Solving Recurrence Relations](Ch14_Solving-Recurrence-Relations/) | Arithmetic and geometric sequences, iteration, explicit formulas for the Tower of Hanoi and the number of handshakes, second-order linear homogeneous recurrence relations with constant coefficients, the characteristic equation, the distinct-roots theorem, the explicit formula for the Fibonacci numbers, the single-root theorem, first-order nonhomogeneous recurrence relations, divide-and-conquer recurrence relations and the substitution n = 2^k, choosing a solution method by form | [Lecture notes](Ch14_Solving-Recurrence-Relations/Concepts_Lecture.md) |

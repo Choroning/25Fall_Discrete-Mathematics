@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-12-16
 >
 > Discrete Mathematics with Applications, Epp, Ch 4
 
@@ -109,7 +109,7 @@ $3k + 1$, $3k + 2$, $3k + 3$은 연속한 세 정수이다. 몫-나머지 정리
 
 앞의 예에서는 $r = 2$, $s = 3$이므로 $t = 2 \cdot 2 - 3 \cdot 3 = -5$이고, 실제로 $2b - 3c = -20 = 4 \cdot (-5)$이다. $2b - 3c$가 음수일 수 있지만 정의는 음의 정수의 나누어떨어짐도 허용하므로 문제가 없다.
 
-> **참고:** 계수 2와 $-3$은 증명에서 특별한 역할을 하지 않는다. 같은 논증으로 모든 정수 $x, y$에 대해 $a \mid b$이고 $a \mid c$이면 $a \mid (xb + yc)$임이 성립한다. $xb + yc$ 꼴의 식을 $b$와 $c$의 **일차 결합(linear combination)** 이라 하며, 이 성질은 최대공약수와 유클리드 알고리즘을 다룰 때 기본 도구가 된다.
+> **참고:** 계수 2와 $-3$은 증명에서 특별한 역할을 하지 않는다. 같은 논증으로 모든 정수 $x, y$에 대해 $a \mid b$이고 $a \mid c$이면 $a \mid (xb + yc)$임이 성립한다. $xb + yc$ 꼴의 식을 $b$와 $c$의 **일차 결합(linear combination)** 이라 하며, 이 성질은 최대공약수와 Euclidean 알고리즘을 다룰 때 기본 도구가 된다.
 
 ---
 

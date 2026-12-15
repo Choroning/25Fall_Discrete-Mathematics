@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-16
 >
 > Discrete Mathematics with Applications, Epp, Ch 1
 
@@ -61,24 +61,6 @@
 
 **Discrete mathematics** is the mathematics of objects that are separate from one another and can be distinguished and counted one by one, such as integers, finite sets, strings, and graphs. It contrasts with calculus, which studies objects without gaps such as the real number line; Section 2.2 returns to this distinction. A computer is a machine that processes finite bit strings in a finite number of steps, so arguing that a program is correct, structuring data, and judging the efficiency of an algorithm are mostly carried out in the language of discrete mathematics. For this reason discrete mathematics is regarded, together with data structures, as one of the most essential introductory courses in computer science, and it lays the groundwork for the upper-level courses of the third and fourth years.
 
-This course first builds the fundamental concepts of computer science, namely logic, proofs, functions, relations, and graphs, and then moves on to algebraic structures such as Boolean algebra and to the analysis of algorithms. The chapters cover the following content.
-
-| Chapter | Topic | Core Content |
-|:-----|:-----|:-----|
-| Chapter 1 | Speaking Mathematically | The language of variables, sets, relations and functions, and graphs |
-| Chapter 2 | The Logic of Compound Statements | Logical operations and truth tables, logical equivalence, conditional statements, valid arguments, digital logic circuits, number systems and circuits for addition |
-| Chapter 3 | The Logic of Quantified Statements | Predicates and quantifiers, multiple quantifiers, arguments with quantified statements |
-| Chapter 4 | Elementary Number Theory and Methods of Proof | Direct proof and counterexample, rational numbers, divisibility, the quotient-remainder theorem, floor and ceiling, proof by contradiction and by contraposition |
-| Chapter 5 | Sequences, Mathematical Induction, and Recursion | Sequences and summation notation, mathematical induction and strong mathematical induction, loop invariants, recurrence relations |
-| Chapter 6 | Set Theory | Set operations and proofs of their properties, Boolean algebra, Russell's paradox and the halting problem |
-| Chapter 7 | Properties of Functions | One-to-one and onto functions, inverse functions, composition, cardinality and countability |
-| Chapter 8 | Properties of Relations | Reflexive, symmetric, and transitive relations, equivalence relations, partial order relations |
-| Chapter 9 | Counting and Probability | The multiplication and addition rules, permutations and combinations, the pigeonhole principle, the binomial theorem, expected value, conditional probability and Bayes' theorem |
-| Chapter 10 | Theory of Graphs and Trees | Walks, paths, and circuits, Euler and Hamiltonian circuits, adjacency matrices, isomorphism, trees and spanning trees, shortest paths |
-| Chapter 11 | Analysis of Algorithm Efficiency | O-, Ω-, and Θ-notations, efficiency of searching and sorting algorithms, exponential and logarithmic functions |
-
-*Table 1. Topics and core content of each chapter*
-
 Chapter 1 introduces the four languages used in every later chapter: variables, sets, relations and functions, and graphs. The goal of this chapter is to form the habit of reading and writing definitions precisely; the deeper properties of each concept are developed with proofs in later chapters.
 
 ---
@@ -102,7 +84,7 @@ As an example of the first use, consider the question whether there is a number 
 \text{Is there a number } x \text{ such that } 2x + 3 = x^2 \text{?}
 ```
 
-To stress the placeholder role, one may also write it with an empty box as $2 \cdot \square + 3 = \square^2$. Trying several values in the box shows that some make the two sides equal and others do not. Indeed, rearranging gives $x^2 - 2x - 3 = 0$, that is, $(x - 3)(x + 1) = 0$, so $x = 3$ or $x = -1$. For $x = 3$ the left side is $2 \cdot 3 + 3 = 9$ and the right side is $3^2 = 9$; for $x = -1$ the left side is $2 \cdot (-1) + 3 = 1$ and the right side is $(-1)^2 = 1$.
+To stress the placeholder role, one may also write it with an empty box as $2 \cdot \square + 3 = \square^2$. Rearranging gives $x^2 - 2x - 3 = 0$, that is, $(x - 3)(x + 1) = 0$, so $x = 3$ or $x = -1$; for $x = 3$ both sides equal 9, and for $x = -1$ both sides equal 1.
 
 > **[Programming Languages]** A variable in a program binds a name to a memory location and stores a value in that location. It resembles a mathematical variable in that it creates a place into which values can be put, but it differs in that the stored value of a program variable can change during execution.
 
@@ -169,9 +151,9 @@ Conversely, making the universal nature explicit and the conditional nature impl
 - For every dog $a$, $a$ is a mammal.
 - All dogs are mammals.
 
-All four sentences express the same statement. The ability to translate among these forms is enormously useful in mathematics and in many parts of computer science.
+All four sentences express the same statement.
 
-**Example 1.1.2 (Rewriting a Universal Conditional Statement).** Rewrite the following statement in five forms.
+**Example 1.1.2 (Rewriting a Universal Conditional Statement).** Rewrite the following statement in three forms.
 
 ```math
 \forall x \in \mathbf{R},\ \text{if } x \ne 0 \text{ then } x^2 > 0
@@ -182,8 +164,6 @@ That is, for every real number $x$, if $x$ is nonzero then $x^2$ is positive.
 - (a) If a real number is nonzero, then its square is positive.
 - (b) For every nonzero real number $x$, $x^2$ is positive.
 - (c) If $x$ is a nonzero real number, then $x^2$ is positive.
-- (d) The square of any nonzero real number is positive.
-- (e) All nonzero real numbers have positive squares.
 
 > **Caution:** A variable $x$ introduced in the first part of a sentence must also be used in the second part. Writing "if $x$ is a nonzero real number, then the square is positive" leaves unclear what is being squared. Writing "$`x^2`$ is positive" as in (c) links the conclusion to the $x$ introduced earlier.
 
@@ -203,15 +183,7 @@ The property of having an additive inverse applies universally to all real numbe
 - For every real number $r$, there is an additive inverse for $r$.
 - For every real number $r$, there is a real number $s$ such that $s$ is an additive inverse for $r$.
 
-The important point is that the object whose existence is asserted depends on the object chosen first. Naming the variables as in the third form lets one state this dependence clearly. Since $s = -r$, when $r$ is positive $s$ is negative, when $r$ is negative $s$ is positive, and when $r = 0$ also $s = 0$. For example, $s = -5$ for $r = 5$, and $s = 2.5$ for $r = -2.5$. Variables thus allow one to refer to quantities unambiguously throughout a long argument without restricting attention to specific values.
-
-**Example 1.1.3 (Rewriting a Universal Existential Statement).** Rewrite the statement that every pot has a lid in three ways.
-
-- (a) All pots have lids.
-- (b) For every pot $P$, there is a lid for $P$.
-- (c) For every pot $P$, there is a lid $L$ such that $L$ is a lid for $P$.
-
-In (c) the lid $L$ may depend on the pot $P$. The statement is true even if each pot has its own matching lid.
+The important point is that the object whose existence is asserted depends on the object chosen first. Naming the variables as in the third form lets one state this dependence clearly: $s = -r$, so $s = -5$ for $r = 5$ and $s = 2.5$ for $r = -2.5$.
 
 ### 1.5 Existential Universal Statements
 
@@ -228,28 +200,7 @@ This statement is true: 1 is a positive integer, and $1 \le n$ for every positiv
 - There is a positive integer $m$ such that every positive integer is greater than or equal to $m$.
 - There is a positive integer $m$ with the property that for every positive integer $n$, $m \le n$.
 
-**Example 1.1.4 (Rewriting an Existential Universal Statement).** Rewrite the statement that a class contains a person who is at least as old as every person in the class in three ways.
-
-- (a) Some person in the class is at least as old as every person in the class.
-- (b) There is a person $p$ in the class such that $p$ is at least as old as every person in the class.
-- (c) There is a person $p$ in the class with the property that for every person $q$ in the class, $p$ is at least as old as $q$.
-
-The statement says that the class has an oldest person. If the class is a finite nonempty set, it is always true. Since $q$ may be $p$ itself in (c), the phrase must be "at least as old as" rather than "older than".
-
-> **Caution:** Swapping the universal and existential parts changes the meaning. $`\forall x \in \mathbf{R},\ \exists y \in \mathbf{R} \text{ such that } x + y = 0`$ is true, because for each $x$ one may choose $y = -x$. In contrast, $`\exists y \in \mathbf{R} \text{ such that } \forall x \in \mathbf{R},\ x + y = 0`$ is false. If such a $y$ existed, then $x = 0$ would give $0 + y = 0$, so $y = 0$; but then $x = 1$ gives $1 + 0 = 1 \ne 0$, a contradiction. For the same reason, the statement that every pot has a lid differs from the statement that one lid fits every pot.
-
-The forms seen so far are summarized below.
-
-| Kind | Symbolic Form | Example |
-|:-----|:-----|:-----|
-| Universal statement | $`\forall x \in A,\ P(x)`$ | All positive numbers are greater than zero |
-| Conditional statement | If $P$ then $Q$ | If 378 is divisible by 18, then 378 is divisible by 6 |
-| Existential statement | $\exists y \in B \text{ s.t. } P(y)$ | There is a prime number that is even |
-| Universal conditional statement | $\forall x \in A$, if $P(x)$ then $Q(x)$ | For every animal $a$, if $a$ is a dog, then $a$ is a mammal |
-| Universal existential statement | $`\forall x \in A,\ \exists y \in B \text{ s.t. } P(x, y)`$ | Every real number has an additive inverse |
-| Existential universal statement | $`\exists y \in B \text{ s.t. } \forall x \in A,\ P(x, y)`$ | There is a positive integer that is less than or equal to every positive integer |
-
-*Table 2. Kinds of statements and their symbolic forms*
+> **Caution:** Swapping the universal and existential parts changes the meaning. $`\forall x \in \mathbf{R},\ \exists y \in \mathbf{R} \text{ such that } x + y = 0`$ is true, because for each $x$ one may choose $y = -x$. In contrast, $`\exists y \in \mathbf{R} \text{ such that } \forall x \in \mathbf{R},\ x + y = 0`$ is false. If such a $y$ existed, then $x = 0$ would give $0 + y = 0$, so $y = 0$; but then $x = 1$ gives $1 + 0 = 1 \ne 0$, a contradiction.
 
 ### 1.6 A Definition That Uses All Three Phrases: Limit of a Sequence
 
@@ -261,7 +212,7 @@ Some of the most important mathematical concepts can only be defined with all th
 
 That is, for every positive real number $\varepsilon$, there is an integer $N$ such that for every integer $n$, if $n > N$ then $-\varepsilon < a_n - L < \varepsilon$. The definition stacks a universal part for $\varepsilon$, an existential part for $N$, a universal part for $n$, and a conditional statement, in that order. Because $N$ is determined after $\varepsilon$ is chosen, $N$ may depend on $\varepsilon$.
 
-For example, let $a_n = 1/n$ and $L = 0$. Given $\varepsilon = 0.01$, choose $N = 100$. Then for every integer $n > 100$, $0 < 1/n < 1/100 = 0.01$, so $-0.01 < a_n - 0 < 0.01$ holds. In general, given $\varepsilon$, it suffices to choose an integer $N \ge 1/\varepsilon$; then $n > N$ implies $n > 1/\varepsilon$, so $0 < 1/n < \varepsilon$. Methods for handling such statements are studied in detail with multiple quantifiers in Chapter 3.
+For example, let $a_n = 1/n$ and $L = 0$. Given $\varepsilon = 0.01$, choose $N = 100$. Then for every integer $n > 100$, $0 < 1/n < 0.01$, so $-0.01 < a_n - 0 < 0.01$ holds. Statements with several quantifiers are studied in Chapter 3.
 
 ---
 
@@ -271,7 +222,7 @@ For example, let $a_n = 1/n$ and $L = 0$. Given $\varepsilon = 0.01$, choose $N 
 
 ### 2.1 Sets, Elements, and Set-Roster Notation
 
-The use of the word set as a formal mathematical term began with Georg Cantor in 1879. For most mathematical purposes it is enough to think of a set intuitively, as Cantor did, simply as a collection of elements. For example, if $I$ is the set of all integers from 1 to 100, then 57 is an element of $I$.
+For most mathematical purposes it is enough to think of a set intuitively as a collection of elements. For example, if $I$ is the set of all integers from 1 to 100, then 57 is an element of $I$.
 
 > **Definition:** A **set** is a collection of objects, and each object in a set is called an element of the set. If $S$ is a set, $x \in S$ means that $x$ is an element of $S$, and $x \notin S$ means that $x$ is not an element of $S$.
 
@@ -308,15 +259,13 @@ Frequently used sets of numbers have special symbols.
 | $\mathbf{Z}^{+}$, $\mathbf{Z}^{-}$ | The set of positive integers, the set of negative integers |
 | $\mathbf{Z}^{\text{nonneg}}$ | The set of nonnegative integers $\lbrace 0, 1, 2, 3, \ldots \rbrace$ |
 
-*Table 3. Frequently used sets of numbers and their symbols*
+*Table 1. Frequently used sets of numbers and their symbols*
 
-The superscripts $+$, $-$, and nonneg indicate that only the positive, negative, or nonnegative elements are included. $\mathbf{Z}$ is the first letter of the German word Zahlen, meaning numbers. When written by hand, the bold letters are replaced by the double-struck forms $\mathbb{R}$, $\mathbb{Q}$, and $\mathbb{Z}$. A **rational number** is a number that can be written as a quotient of integers; it is defined precisely in Chapter 4.
+The superscripts $+$, $-$, and nonneg indicate that only the positive, negative, or nonnegative elements are included. A **rational number** is a number that can be written as a quotient of integers; it is defined precisely in Chapter 4.
 
 > **Caution:** $\mathbf{Z}$ is a symbol for the set of all integers, not a shorthand for the word integer. Writing "$`x`$ is $\mathbf{Z}$" is wrong; write "$`x \in \mathbf{Z}`$" or "$`x`$ is an integer".
 
-Some authors call the set of nonnegative integers the set of natural numbers $\mathbf{N}$, while others call only the positive integers natural numbers. To prevent confusion, this chapter also avoids the phrase natural numbers and distinguishes $\mathbf{Z}^{+}$ from $\mathbf{Z}^{\text{nonneg}}$.
-
-The set of real numbers is usually pictured as the set of all points on a line. A middle point, called the **origin**, corresponds to 0, and a unit of distance is marked off. Each point to the right of the origin corresponds to the positive real number equal to its distance from the origin, and each point to the left corresponds to the negative real number obtained by putting a minus sign in front of that distance. The set of real numbers is therefore divided into three parts: the positive real numbers, the negative real numbers, and the number 0. Note that 0 is neither positive nor negative. The integers are divided in the same way into the positive integers, 0, and the negative integers.
+The set of real numbers is usually pictured as the set of all points on a line. A point called the **origin** corresponds to 0; points to its right correspond to positive real numbers and points to its left to negative real numbers. Note that 0 is neither positive nor negative.
 
 ![Figure 1. The real number line with several real numbers marked, and the integers as points at fixed intervals](../../images/Ch01_Real-Line-and-Integers.png)
 
@@ -334,9 +283,9 @@ Another way to specify a set is to state the condition its elements must satisfy
 > \lbrace x \in S \mid P(x) \rbrace
 > ```
 
-The left-hand brace is read "the set of all" and the vertical line is read "such that". The expression is therefore read as the set of all elements $x$ in $S$ such that $P(x)$ is true. A vertical line stands for "such that" only inside set-builder notation. In all other mathematical contexts, "such that" is abbreviated as s.t., s.th., or the symbol $\ni$.
+The left-hand brace is read "the set of all" and the vertical line is read "such that". The expression is therefore read as the set of all elements $x$ in $S$ such that $P(x)$ is true.
 
-Occasionally one writes $\lbrace x \mid P(x) \rbrace$ without being specific about where the element $x$ comes from. Unrestricted use of this notation, however, leads to genuine contradictions in set theory; Russell's paradox, the best-known example, is treated in Chapter 6. Hence $\lbrace x \mid P(x) \rbrace$ is used only as a convenience in cases where the set $S$ could be specified if necessary.
+Occasionally one writes $\lbrace x \mid P(x) \rbrace$ without being specific about where the element $x$ comes from. Unrestricted use of this notation leads to contradictions in set theory (Russell's paradox, Chapter 6), so it is used only where the set $S$ could be specified if necessary.
 
 **Example 1.2.2 (Using the Set-Builder Notation).** Given that $\mathbf{R}$, $\mathbf{Z}$, and $\mathbf{Z}^{+}$ are the sets of all real numbers, all integers, and all positive integers, describe the following sets.
 
@@ -382,11 +331,9 @@ In Figure 3(b), the element $y$ is in $B$ but not in $A$, so $A$ is a proper sub
 
 - (a) $B \subseteq A$: False. Zero is in $B$ but is not a positive integer, so it is not in $A$. Thus $B \nsubseteq A$.
 - (b) $C$ is a proper subset of $A$: True. Each element of $C$ is a positive integer and hence in $A$, and there are elements of $A$, such as 1, that are not in $C$.
-- (c) $C$ and $B$ have at least one element in common: True. 100 is in both sets.
-- (d) $C \subseteq B$: False. 200 is in $C$ but not in $B$.
-- (e) $C \subseteq C$: True. Every element of $C$ is an element of $C$. In general, the definition of subset implies that every set is a subset of itself.
+- (c) $C \subseteq C$: True. Every element of $C$ is an element of $C$. In general, the definition of subset implies that every set is a subset of itself.
 
-Combining (e) with the definition of proper subset, every set is a subset of itself, but no set is a proper subset of itself, because $A$ cannot have an element that is not in $A$.
+Combining (c) with the definition of proper subset, every set is a subset of itself, but no set is a proper subset of itself, because $A$ cannot have an element that is not in $A$.
 
 **Example 1.2.4 (Distinction between $\in$ and $`\subseteq`$).** Of the following statements, only (a), (d), and (f) are true.
 
@@ -399,28 +346,13 @@ Combining (e) with the definition of proper subset, every set is a subset of its
 | (e) $\lbrace 2 \rbrace \subseteq \lbrace \lbrace 1 \rbrace, \lbrace 2 \rbrace \rbrace$ | False | The element 2 of $\lbrace 2 \rbrace$ is equal to neither $\lbrace 1 \rbrace$ nor $\lbrace 2 \rbrace$, so it is not an element of the right-hand set. |
 | (f) $\lbrace 2 \rbrace \in \lbrace \lbrace 1 \rbrace, \lbrace 2 \rbrace \rbrace$ | True | The elements of the right-hand set are $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$, and $\lbrace 2 \rbrace$ is one of them. |
 
-*Table 4. Deciding membership and subset statements*
+*Table 2. Deciding membership and subset statements*
 
 > **Caution:** $\in$ is a relation between an element and a set, while $\subseteq$ is a relation between two sets. To check $a \in X$, see whether $a$ itself appears in the list of elements of $X$; to check $Y \subseteq X$, see whether each element of $Y$ appears in the list of elements of $X$.
 
 ### 2.5 Ordered Pairs and Ordered n-Tuples
 
-When Cantor's set theory appeared in the late nineteenth century, it began to seem possible to build all branches of mathematics from set theory and logic alone. A major stumbling block was how to define an ordered pair as a set. Since a set is unaffected by the order in which its elements are listed, $\lbrace a, b \rbrace$ and $\lbrace b, a \rbrace$ are the same set, whereas an ordered pair must be able to indicate which element comes first.
-
-In 1914, Norbert Wiener and Felix Hausdorff each gave definitions of an ordered pair as a certain type of set, but both were somewhat awkward. In 1921, Kazimierz Kuratowski published the following definition, which has since become standard.
-
-```math
-(a, b) = \lbrace \lbrace a \rbrace, \lbrace a, b \rbrace \rbrace
-```
-
-The elements of this set are $\lbrace a \rbrace$ and $\lbrace a, b \rbrace$. If $a \ne b$, the two elements are distinct sets, and $a$ is in both sets whereas $b$ is in only one. This difference distinguishes $a$ as the first element and $b$ as the second element. If $a = b$, the set becomes $\lbrace \lbrace a \rbrace, \lbrace a, a \rbrace \rbrace = \lbrace \lbrace a \rbrace \rbrace$, and $a$ is both the first and the second element.
-
-It can be checked step by step that this definition has the property expected of ordered pairs: if $\lbrace \lbrace a \rbrace, \lbrace a, b \rbrace \rbrace = \lbrace \lbrace c \rbrace, \lbrace c, d \rbrace \rbrace$, then $a = c$ and $b = d$. The converse (if $a = c$ and $b = d$, the two sets are equal) follows by direct substitution.
-
-1. **Case $a = b$.** The left-hand set is $\lbrace \lbrace a \rbrace \rbrace$, which has one element. The right-hand set must also have one element, so $\lbrace c \rbrace = \lbrace c, d \rbrace$ and therefore $d = c$. Now $\lbrace \lbrace a \rbrace \rbrace = \lbrace \lbrace c \rbrace \rbrace$ gives $\lbrace a \rbrace = \lbrace c \rbrace$, so $a = c$. Altogether $a = b = c = d$, so $a = c$ and $b = d$.
-2. **Case $a \ne b$.** The left-hand set has two elements: the one-element set $\lbrace a \rbrace$ and the two-element set $\lbrace a, b \rbrace$. The right-hand set must also have two elements, so $c \ne d$. The one-element members of the two sets must be equal, so $\lbrace a \rbrace = \lbrace c \rbrace$, that is, $a = c$. The two-element members must also be equal, so $\lbrace a, b \rbrace = \lbrace c, d \rbrace = \lbrace a, d \rbrace$. Hence $b \in \lbrace a, d \rbrace$, and since $b \ne a$, it follows that $b = d$.
-
-In both cases $a = c$ and $b = d$, so Kuratowski's definition distinguishes order. However, mathematicians realized that ordered pairs could be defined entirely in terms of sets only long after ordered pairs had been used extensively, and the set notation would be cumbersome to use regularly, so $\lbrace \lbrace a \rbrace, \lbrace a, b \rbrace \rbrace$ is usually written simply as $(a, b)$.
+Since a set is unaffected by the order in which its elements are listed, $\lbrace a, b \rbrace$ and $\lbrace b, a \rbrace$ are the same set, so a different object is needed to record which element comes first. Set theory builds this object from sets alone by defining $(a, b) = \lbrace \lbrace a \rbrace, \lbrace a, b \rbrace \rbrace$ (Kuratowski's definition): when $a \ne b$, $a$ is in both member sets $\lbrace a \rbrace$ and $\lbrace a, b \rbrace$ whereas $b$ is only in $\lbrace a, b \rbrace$, which marks $a$ as first and $b$ as second. In practice only the notation $(a, b)$ and the following equality property are used.
 
 > **Definition:** Given elements $a$ and $b$, the symbol $(a, b)$ denotes the **ordered pair** consisting of $a$ and $b$ together with the specification that $a$ is the first element and $b$ is the second element. Two ordered pairs $(a, b)$ and $(c, d)$ are equal if, and only if, $a = c$ and $b = d$.
 >
@@ -432,7 +364,6 @@ In both cases $a = c$ and $b = d$, so Kuratowski's definition distinguishes orde
 
 - (a) Is $(1, 2) = (2, 1)$? No. By the definition of equality of ordered pairs, $(1, 2) = (2, 1)$ holds only if $1 = 2$ and $2 = 1$, but $1 \ne 2$.
 - (b) Is $\left(3, \frac{5}{10}\right) = \left(\sqrt{9}, \frac{1}{2}\right)$? Yes. The two pairs are equal exactly when $3 = \sqrt{9}$ and $\frac{5}{10} = \frac{1}{2}$, and both equations are true since $\sqrt{9} = 3$ and $\frac{5}{10} = \frac{1}{2}$.
-- (c) What is the first element of $(1, 1)$? It is 1. The first and the second elements are both 1.
 
 The ordered n-tuple generalizes the notation for an ordered pair to any finite number of elements, and it takes both order and multiplicity into account.
 
@@ -481,29 +412,9 @@ A \times A = \lbrace (x, x), (x, y), (y, x), (y, y) \rbrace
 
 (d) $A \times B$ has 6 elements, the number of elements of $A$, 2, times the number of elements of $B$, 3. $B \times A$ also has $3 \times 2 = 6$ elements, and $A \times A$ has $2 \times 2 = 4$. This is why it makes sense to call a Cartesian product a product, and the counting principle is generalized as the multiplication rule in Chapter 9.
 
-(e) Since $A \times B$ is a set, it may itself be used to make up another Cartesian product. $(A \times B) \times C$ is the set of ordered pairs whose first component is an element of $A \times B$, that is, an ordered pair.
+(e) Since $A \times B$ is a set, it may itself be used to make up another Cartesian product. $(A \times B) \times C$ is the set of ordered pairs whose first component is an ordered pair in $A \times B$, such as $((x, 1), a)$, whereas $A \times B \times C$ is the set of ordered triples such as $(x, 1, a)$. Both sets have $2 \times 3 \times 2 = 12$ elements, but an ordered pair and an ordered triple are different elements, so the two sets are not the same mathematical object.
 
-```math
-\begin{aligned}
-(A \times B) \times C &= \lbrace (u, v) \mid u \in A \times B \text{ and } v \in C \rbrace \\
-&= \lbrace ((x, 1), a), ((x, 2), a), ((x, 3), a), ((y, 1), a), ((y, 2), a), ((y, 3), a), \\
-&\qquad ((x, 1), b), ((x, 2), b), ((x, 3), b), ((y, 1), b), ((y, 2), b), ((y, 3), b) \rbrace
-\end{aligned}
-```
-
-(f) $A \times B \times C$ is superficially similar to $(A \times B) \times C$ but is not the same mathematical object. $(A \times B) \times C$ is a set of ordered pairs one of whose components is itself an ordered pair, whereas $A \times B \times C$ is a set of ordered triples.
-
-```math
-\begin{aligned}
-A \times B \times C &= \lbrace (u, v, w) \mid u \in A,\ v \in B, \text{ and } w \in C \rbrace \\
-&= \lbrace (x, 1, a), (x, 2, a), (x, 3, a), (y, 1, a), (y, 2, a), (y, 3, a), \\
-&\qquad (x, 1, b), (x, 2, b), (x, 3, b), (y, 1, b), (y, 2, b), (y, 3, b) \rbrace
-\end{aligned}
-```
-
-Both sets have $2 \times 3 \times 2 = 12$ elements, but, for example, $((x, 1), a)$ is an ordered pair and $(x, 1, a)$ is an ordered triple, so they are different elements.
-
-(g) $\mathbf{R} \times \mathbf{R}$ is the set of all ordered pairs $(x, y)$ where both $x$ and $y$ are real numbers. If horizontal and vertical axes are drawn on a plane and a unit length is marked off, each ordered pair in $\mathbf{R} \times \mathbf{R}$ corresponds to a unique point in the plane. The first component gives the horizontal position of the point and the second gives the vertical position. A plane with this coordinate system is called the **Cartesian plane**.
+(f) $\mathbf{R} \times \mathbf{R}$ is the set of all ordered pairs $(x, y)$ where both $x$ and $y$ are real numbers. If horizontal and vertical axes are drawn on a plane and a unit length is marked off, each ordered pair in $\mathbf{R} \times \mathbf{R}$ corresponds to a unique point in the plane. The first component gives the horizontal position of the point and the second gives the vertical position. A plane with this coordinate system is called the **Cartesian plane**.
 
 ![Figure 4. The Cartesian plane with four ordered pairs plotted as points](../../images/Ch01_Cartesian-Plane.png)
 
@@ -541,7 +452,7 @@ Just as computer programming must distinguish kinds of data structures and respe
 | $(a, (b, c))$ | Ordered pair | First element $a$, second element the ordered pair $(b, c)$. |
 | $abc$ | String | A string of length 3 over $\lbrace a, b, c \rbrace$. |
 
-*Table 5. Mathematical objects that look alike but differ*
+*Table 3. Mathematical objects that look alike but differ*
 
 > **[Theory of Computation]** In the theory of computation, a finite set is called an alphabet, and a set of strings over an alphabet is called a language. Automata and grammars are devices that decide whether a given string belongs to a language or generate the strings of a language (finite automata are covered in Chapter 12), and all of this starts from the strings defined here.
 
@@ -553,9 +464,7 @@ Just as computer programming must distinguish kinds of data structures and respe
 
 ### 3.1 The Intuitive Idea of a Relation
 
-There are many kinds of relationships in the world. Two people are related by blood if they share a common ancestor, and related by marriage if one shares a common ancestor with the spouse of the other. There are also relationships between student and teacher and between people who work for the same employer.
-
-The objects of mathematics may be related in various ways as well. Sets $A$ and $B$ may be related if $A$ is a subset of $B$, if $A$ is not a subset of $B$, or if $A$ and $B$ have at least one element in common. Numbers $x$ and $y$ may be related if $x < y$, if $x$ is a factor of $y$, or if $x^2 + y^2 = 1$. Two identifiers in a computer program may be related if they have the same first eight characters, or if the same memory location is used to store their values when the program is executed.
+The objects of mathematics may be related in various ways. Sets $A$ and $B$ may be related if $A$ is a subset of $B$, and numbers $x$ and $y$ may be related if $x < y$ or if $x$ is a factor of $y$.
 
 As a concrete example, let $A = \lbrace 0, 1, 2 \rbrace$ and $B = \lbrace 1, 2, 3 \rbrace$, and say that an element $x$ in $A$ is related to an element $y$ in $B$ if, and only if, $x < y$. Writing $x \mathrel{R} y$ as shorthand for the sentence "$`x`$ is related to $y$", the following hold.
 
@@ -565,23 +474,13 @@ As a concrete example, let $A = \lbrace 0, 1, 2 \rbrace$ and $B = \lbrace 1, 2, 
 
 These hold because $0 < 1$, $0 < 2$, $0 < 3$, $1 < 2$, $1 < 3$, and $2 < 3$. On the other hand, writing $x \not\mathrel{R} y$ for the sentence "$`x`$ is not related to $y$" gives $1 \not\mathrel{R} 1$, $2 \not\mathrel{R} 1$, and $2 \not\mathrel{R} 2$, because $1 \not< 1$, $2 \not< 1$, and $2 \not< 2$.
 
-As seen in Section 2.6, $A \times B = \lbrace (x, y) \mid x \in A \text{ and } y \in B \rbrace$, which here has $3 \times 3 = 9$ elements. Marking the ordered pairs whose components are related gives the following.
-
-| $x \backslash y$ | 1 | 2 | 3 |
-|:-----|:-----|:-----|:-----|
-| 0 | $(0, 1)$: related | $(0, 2)$: related | $(0, 3)$: related |
-| 1 | $(1, 1)$: not related | $(1, 2)$: related | $(1, 3)$: related |
-| 2 | $(2, 1)$: not related | $(2, 2)$: not related | $(2, 3)$: related |
-
-*Table 6. The ordered pairs of A × B and whether x < y holds*
-
-Collecting only the ordered pairs whose components are related gives the following set.
+As seen in Section 2.6, $A \times B$ here has $3 \times 3 = 9$ ordered pairs. Collecting only the ordered pairs whose components are related gives the following set.
 
 ```math
 \lbrace (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3) \rbrace
 ```
 
-Knowing which ordered pairs lie in this set is equivalent to knowing which elements are related to which. The relation itself can therefore be thought of as the totality of ordered pairs whose elements are related by the given condition. The formal definition of relation based on this idea was introduced by the American mathematician and logician C. S. Peirce in the nineteenth century.
+Knowing which ordered pairs lie in this set is equivalent to knowing which elements are related to which. The relation itself can therefore be thought of as the totality of ordered pairs whose elements are related by the given condition.
 
 ### 3.2 Definition of a Relation
 
@@ -608,7 +507,7 @@ Knowing which ordered pairs lie in this set is equivalent to knowing which eleme
 | $(2, 2)$ | $\frac{0}{2} = 0$ | Yes | $(2, 2) \in R$ |
 | $(2, 3)$ | $\frac{-1}{2}$ | No | $(2, 3) \notin R$ |
 
-*Table 7. Deciding which ordered pairs belong to the relation R of Example 1.3.1*
+*Table 4. Deciding which ordered pairs belong to the relation R of Example 1.3.1*
 
 Thus $R = \lbrace (1, 1), (1, 3), (2, 2) \rbrace$.
 
@@ -616,7 +515,7 @@ Thus $R = \lbrace (1, 1), (1, 3), (2, 2) \rbrace$.
 
 (c) The domain of $R$ is $\lbrace 1, 2 \rbrace$ and the co-domain is $\lbrace 1, 2, 3 \rbrace$.
 
-$\frac{x - y}{2}$ is an integer exactly when $x - y$ is even, that is, when $x$ and $y$ are both odd or both even. Seen this way, the three ordered pairs in $R$ can be found at once without Table 7.
+$\frac{x - y}{2}$ is an integer exactly when $x - y$ is even, that is, when $x$ and $y$ are both odd or both even. Seen this way, the three ordered pairs in $R$ can be found at once without Table 4.
 
 **Example 1.3.2 (The Circle Relation).** Define a relation $C$ from $\mathbf{R}$ to $\mathbf{R}$ as follows: for any $(x, y) \in \mathbf{R} \times \mathbf{R}$,
 
@@ -635,7 +534,7 @@ $\frac{x - y}{2}$ is an integer exactly when $x - y$ is even, that is, when $x$ 
 | $0 \mathrel{C} (-1)$? | $0^2 + (-1)^2 = 1$ | Yes |
 | $1 \mathrel{C} 1$? | $1^2 + 1^2 = 2 \ne 1$ | No, $1 \not\mathrel{C} 1$ |
 
-*Table 8. Decisions for the circle relation C*
+*Table 5. Decisions for the circle relation C*
 
 (b) The domain and co-domain of $C$ are both $\mathbf{R}$, the set of all real numbers.
 
@@ -666,33 +565,14 @@ The relation $x < y$ of Section 3.1 drawn as an arrow diagram is shown in Figure
 
 *Figure 6. Arrow diagram of the relation x < y from A = {0, 1, 2} to B = {1, 2, 3}*
 
-**Example 1.3.3 (Arrow Diagrams of Relations).** Let $A = \lbrace 1, 2, 3 \rbrace$ and $B = \lbrace 1, 3, 5 \rbrace$, and define relations $S$ and $T$ from $A$ to $B$ as follows: for every $(x, y) \in A \times B$,
-
-```math
-(x, y) \in S \iff x < y, \qquad T = \lbrace (2, 1), (2, 5) \rbrace.
-```
-
-$S$ is a "less than" relation. Of the nine ordered pairs in $A \times B$, the five with $x < y$ are $(1, 3)$, $(1, 5)$, $(2, 3)$, $(2, 5)$, and $(3, 5)$, so $S = \lbrace (1, 3), (1, 5), (2, 3), (2, 5), (3, 5) \rbrace$. The pairs $(1, 1)$, $(2, 1)$, $(3, 1)$, and $(3, 3)$ are not in $S$ because $1 < 1$, $2 < 1$, $3 < 1$, and $3 < 3$ are false.
-
-![Figure 7. Arrow diagrams of the relations S and T of Example 1.3.3](../../images/Ch01_Arrow-Diagrams-S-T.png)
-
-*Figure 7. Arrow diagrams of the relations S and T of Example 1.3.3*
-
-These relations illustrate that several arrows may come out of the same element of $A$ pointing in different directions (1 and 2 in $S$, and 2 in $`T`$). It is also quite possible for an element of $A$ to have no arrow coming out of it (1 and 3 in $`T`$).
-
 ### 3.4 Functions
 
-Section 2.5 defined ordered pairs in terms of sets, Section 2.6 defined Cartesian products in terms of ordered pairs, and Section 3.2 defined relations as subsets of Cartesian products. Thus functions can now be defined in a way that depends only on the concept of set. Although this definition is not obviously related to the way functions are usually handled, it is satisfying from a theoretical point of view and well suited to operating with functions on a computer, so computer scientists particularly like it.
+Section 2.5 defined ordered pairs in terms of sets, Section 2.6 defined Cartesian products in terms of ordered pairs, and Section 3.2 defined relations as subsets of Cartesian products. Thus functions can now be defined in a way that depends only on the concept of set.
 
 > **Definition:** A **function** $F$ from a set $A$ to a set $B$ is a relation with domain $A$ and co-domain $B$ that satisfies the following two properties.
 >
 > 1. For every element $x$ in $A$, there is an element $y$ in $B$ such that $(x, y) \in F$.
 > 2. For all elements $x$ in $A$ and $y$ and $z$ in $B$, if $(x, y) \in F$ and $(x, z) \in F$, then $y = z$.
-
-Stated less formally, a relation $F$ from $A$ to $B$ is a function if, and only if:
-
-1. Every element of $A$ is the first element of an ordered pair of $F$.
-2. No two distinct ordered pairs in $F$ have the same first element.
 
 In most mathematical situations a function is thought of as sending elements of one set, the domain, to elements of another set, the co-domain. If $F$ is a function from $A$ to $B$, then for a given element $x$ of $A$, property 1 guarantees that at least one element of $B$ is related to $x$, and property 2 guarantees that there is at most one such element. Hence each element of the domain corresponds to exactly one element of the co-domain, and that element can be given a special name.
 
@@ -702,11 +582,11 @@ In most mathematical situations a function is thought of as sending elements of 
 
 - (a) $R = \lbrace (2, 5), (4, 1), (4, 3), (6, 5) \rbrace$
 - (b) For every $(x, y) \in A \times B$, $(x, y) \in S \iff y = x + 1$
-- (c) $T$ is defined by the arrow diagram on the right of Figure 8, that is, $T = \lbrace (2, 5), (4, 1), (6, 1) \rbrace$.
+- (c) $T$ is defined by the arrow diagram on the right of Figure 7, that is, $T = \lbrace (2, 5), (4, 1), (6, 1) \rbrace$.
 
-![Figure 8. Arrow diagrams of the relations R, S, and T of Example 1.3.4](../../images/Ch01_Function-Arrow-Diagrams.png)
+![Figure 7. Arrow diagrams of the relations R, S, and T of Example 1.3.4](../../images/Ch01_Function-Arrow-Diagrams.png)
 
-*Figure 8. Arrow diagrams of the relations R, S, and T of Example 1.3.4*
+*Figure 7. Arrow diagrams of the relations R, S, and T of Example 1.3.4*
 
 - (a) $R$ is not a function because it does not satisfy property 2. The ordered pairs $(4, 1)$ and $(4, 3)$ have the same first element but different second elements. In the arrow diagram, two arrows come out of 4: one points to 1 and the other to 3.
 - (b) $S$ is not a function because it does not satisfy property 1. Since $2 + 1 = 3 \in B$ and $4 + 1 = 5 \in B$, $S = \lbrace (2, 3), (4, 5) \rbrace$. But for $6 \in A$ there is no $y$ in $B$ with $y = 6 + 1 = 7$, so 6 is not the first element of any ordered pair in $S$. In the arrow diagram, no arrow comes out of 6.
@@ -719,12 +599,6 @@ Stated in terms of the arrow diagram, the two properties become the following.
 
 > **Caution:** The function conditions concern only the domain side. Several elements of the domain may go to the same element of the co-domain, as $T(4) = T(6) = 1$ in (c), and an element of the co-domain, such as 3, may receive no arrow at all. The set of all values, $\lbrace 1, 5 \rbrace$, is called the **range** of the function, and the range may differ from the co-domain. The range is defined precisely in Chapter 7.
 
-**Example 1.3.5 (Functions and Relations on Sets of Strings).** Let $A = \lbrace a, b \rbrace$ and let $S$ be the set of all strings over $A$.
-
-(a) Define a relation $L$ from $S$ to $\mathbf{Z}^{\text{nonneg}}$ as follows: for every string $s$ in $S$ and every nonnegative integer $n$, $(s, n) \in L$ means that the length of $s$ is $n$. Every string has one and only one length, so $L$ is a function. Since $abaaba$ has 6 characters, $L(abaaba) = 6$, and $L(bbb) = 3$.
-
-(b) Define a relation $C$ from $S$ to $S$ as follows: for all strings $s$ and $t$ in $S$, $(s, t) \in C$ means that $t = as$. Here $as$ is the string obtained by appending $a$ on the left of the characters in $s$, and $C$ is called **concatenation** by $a$ on the left. Every string in $S$ consists only of $a$'s and $b$'s, and adding one more $a$ on the left still gives a string of $a$'s and $b$'s, so the result is again in $S$ and is uniquely determined. Hence $C$ is a function. $C(abaaba) = aabaaba$ and $C(bbb) = abbb$.
-
 > **[Databases]** A relation (table) in a relational database is a subset of the Cartesian product $D_1 \times \cdots \times D_n$ of the sets $D_1, \ldots, D_n$ of values that the columns may take, and each row of the table is one ordered n-tuple. The binary relation defined here is the case $n = 2$; n-ary relations are treated in Chapter 8.
 
 ### 3.5 Function Machines and Functions Defined by Formulas
@@ -736,26 +610,15 @@ flowchart LR
     x["Input x"] --> m["Function machine f"] --> y["Output f(x)"]
 ```
 
-*Figure 9. A function machine that processes the input x to produce the output f(x)*
+*Figure 8. A function machine that processes the input x to produce the output f(x)*
 
 **Example 1.3.6 (Functions Defined by Formulas).**
 
-- The **squaring function** $f$ is the function from $\mathbf{R}$ to $\mathbf{R}$ defined by $f(x) = x^2$ for every real number $x$. No matter what real number is substituted for $x$, the output is the square of that number. This can be written $f(\square) = \square^2$, or $f: x \mapsto x^2$ to say that $f$ sends each real number $x$ to $x^2$. For example, $f(-3) = 9$ and $f(0.5) = 0.25$.
-- The **successor function** $g$ is the function from $\mathbf{Z}$ to $\mathbf{Z}$ defined by $g(n) = n + 1$. No matter what integer is substituted, the output is that number plus 1, written $g: n \mapsto n + 1$. For example, $g(-3) = -2$ and $g(99) = 100$.
-- An example of a **constant function** is the function $h$ from $\mathbf{Q}$ to $\mathbf{Z}$ defined by $h(r) = 2$ for all rational numbers $r$. No matter what the input, the output is always 2, written $h: r \mapsto 2$. For example, $h\left(\frac{1}{2}\right) = 2$ and $h(-7) = 2$.
+- The **squaring function** $f$ from $\mathbf{R}$ to $\mathbf{R}$ is defined by $f(x) = x^2$ for every real number $x$, also written $f: x \mapsto x^2$. For example, $f(-3) = 9$ and $f(0.5) = 0.25$.
+- The **successor function** $g$ from $\mathbf{Z}$ to $\mathbf{Z}$ is defined by $g(n) = n + 1$, written $g: n \mapsto n + 1$. For example, $g(-3) = -2$ and $g(99) = 100$.
+- A **constant function** sends every input to the same output. An example is the function $h$ from $\mathbf{Q}$ to $\mathbf{Z}$ defined by $h(r) = 2$ for all rational numbers $r$, for which $h\left(\frac{1}{2}\right) = 2$ and $h(-7) = 2$.
 
 In the formula $f(x) = x^2$, $x$ is a **dummy variable**. Any other symbol could replace it, as long as the replacement is made everywhere $x$ appears; for example, $f(t) = t^2$ describes the same function.
-
-```mermaid
-flowchart LR
-    x["x"] --> f["Squaring function"] --> fx["f(x) = x²"]
-    n["n"] --> g["Successor function"] --> gn["g(n) = n + 1"]
-    r["r"] --> h["Constant function"] --> hr["h(r) = 2"]
-```
-
-*Figure 10. Function machines for the squaring, successor, and constant functions*
-
-A function is an entity in its own right. It can be thought of as a certain relationship between sets or as an input/output machine that operates according to a certain rule. This is why a function is generally denoted by a single symbol or string of symbols, such as $f$, $G$, $\log$, or $\sin$.
 
 ### 3.6 Equality of Functions
 
@@ -808,9 +671,9 @@ An organization is forming teams of three people for several projects and wants 
 | Hal | Gia, Ed, Bev, Ira |
 | Ira | Hal |
 
-*Table 9. Previous partners of each member*
+*Table 6. Previous partners of each member*
 
-Drawing each person as a dot and joining two people who worked together with a line gives Figure 11.
+Drawing each person as a dot and joining two people who worked together with a line gives Figure 9.
 
 ```mermaid
 graph LR
@@ -826,9 +689,9 @@ graph LR
     Hal --- Ira["Ira"]
 ```
 
-*Figure 11. A graph of previous partnerships*
+*Figure 9. A graph of previous partnerships*
 
-In the drawing, Bev, Cai, and Flo are all joined to one another, so it is reasonable for these three to form one team. Removing these three leaves Figure 12.
+In the drawing, Bev, Cai, and Flo are all joined to one another, so it is reasonable for these three to form one team. Removing these three leaves Figure 10.
 
 ```mermaid
 graph LR
@@ -839,7 +702,7 @@ graph LR
     Hal --- Ira["Ira"]
 ```
 
-*Figure 12. The partnerships remaining after Bev, Cai, and Flo are removed*
+*Figure 10. The partnerships remaining after Bev, Cai, and Flo are removed*
 
 The only person Gia and Ira have worked with is Hal. So placing Hal on the same team as Ed would leave Gia and Ira on a team with no previous partner. If instead Hal is placed on a team with Gia and Ira, the remaining team consists of Ana, Dan, and Ed, and since Ana and Dan, and Dan and Ed, have worked together, everyone on both teams works with a previous partner.
 
@@ -849,11 +712,11 @@ Pictures of this kind represent a structure called a **graph**. Its dots are **v
 
 A graph is a mathematical structure for modeling relationships between pairs of objects. It is made up of a set of vertices and a set of edges, each edge joining a pair of vertices, and the two sets are sometimes written together as $G = (V, E)$ with vertex set $V$ and edge set $E$. An edge may be drawn straight or curved, and it joins either two different vertices or a vertex to itself.
 
-![Figure 13. A graph with parallel edges, a loop, and an isolated vertex](../../images/Ch01_Graph-Terminology.png)
+![Figure 11. A graph with parallel edges, a loop, and an isolated vertex](../../images/Ch01_Graph-Terminology.png)
 
-*Figure 13. A graph with parallel edges, a loop, and an isolated vertex*
+*Figure 11. A graph with parallel edges, a loop, and an isolated vertex*
 
-In Figure 13 the vertices are labeled with $v$'s and the edges with $e$'s. An edge that connects a vertex to itself, such as $e_5$, is called a **loop**, and two edges that connect the same pair of vertices, such as $e_2$ and $e_3$, are called **parallel edges**. A vertex that is not connected by any edge to another vertex, such as $v_5$, is called an **isolated vertex**. The formal definitions of these terms are as follows.
+In Figure 11 the vertices are labeled with $v$'s and the edges with $e$'s. An edge that connects a vertex to itself, such as $e_5$, is called a **loop**, and two edges that connect the same pair of vertices, such as $e_2$ and $e_3$, are called **parallel edges**. A vertex that is not connected by any edge to another vertex, such as $v_5$, is called an **isolated vertex**. The formal definitions of these terms are as follows.
 
 > **Definition:** A **graph** $G$ consists of two finite sets: a nonempty set $V(G)$ of vertices and a set $E(G)$ of edges. Each edge is associated with a set of one or two vertices, called its endpoints, and the rule that assigns to each edge its endpoints is called the edge-endpoint function.
 
@@ -865,11 +728,11 @@ An edge is **incident on** each of its endpoints, two edges incident on a common
 
 A graph is usually pictured with dots for vertices and line segments or curves for edges, and any such picture determines exactly one graph.
 
-**Example 1.4.1 (Terminology).** Consider the graph in Figure 14.
+**Example 1.4.1 (Terminology).** Consider the graph in Figure 12.
 
-![Figure 14. A graph with six vertices and seven edges](../../images/Ch01_Example-Graph.png)
+![Figure 12. A graph with six vertices and seven edges](../../images/Ch01_Example-Graph.png)
 
-*Figure 14. A graph with six vertices and seven edges*
+*Figure 12. A graph with six vertices and seven edges*
 
 (a) The vertex set is $\lbrace v_1, v_2, v_3, v_4, v_5, v_6 \rbrace$ and the edge set is $\lbrace e_1, e_2, e_3, e_4, e_5, e_6, e_7 \rbrace$. The edge-endpoint function is as follows.
 
@@ -883,7 +746,7 @@ A graph is usually pictured with dots for vertices and line segments or curves f
 | $e_6$ | $\lbrace v_5 \rbrace$ |
 | $e_7$ | $\lbrace v_6 \rbrace$ |
 
-*Table 10. Edge-endpoint function of the graph of Example 1.4.1*
+*Table 7. Edge-endpoint function of the graph of Example 1.4.1*
 
 (b) The items matching each term are as follows.
 
@@ -895,42 +758,25 @@ A graph is usually pictured with dots for vertices and line segments or curves f
 - Vertices adjacent to themselves: $v_5$, $v_6$
 - Isolated vertex: $v_4$
 
-The isolated vertex $v_4$ does not appear in Table 10: every edge must have one or two endpoints, but nothing requires a vertex to be an endpoint of some edge.
+The isolated vertex $v_4$ does not appear in Table 7: every edge must have one or two endpoints, but nothing requires a vertex to be an endpoint of some edge.
 
 ### 4.3 Several Drawings of the Same Graph
 
 A picture determines its graph, but the converse fails: one graph can be drawn in many ways, with edges of different lengths and shapes and with vertices in different positions. Only the vertex set, the edge set, and the edge-endpoint function matter.
 
-**Example 1.4.2 (Drawing More Than One Picture for a Graph).** Consider the graph with vertex set $\lbrace v_1, v_2, v_3, v_4 \rbrace$, edge set $\lbrace e_1, e_2, e_3, e_4 \rbrace$, and the following edge-endpoint function.
+**Example 1.4.3 (Labeling Drawings to Show They Represent the Same Graph).** Label the vertices and edges of the two drawings in Figure 13, a five-pointed star (a) and a regular pentagon (b), so that both drawings represent the same graph.
 
-| Edge | Endpoints |
-|:-----|:-----|
-| $e_1$ | $\lbrace v_1, v_3 \rbrace$ |
-| $e_2$ | $\lbrace v_2, v_4 \rbrace$ |
-| $e_3$ | $\lbrace v_2, v_4 \rbrace$ |
-| $e_4$ | $\lbrace v_3 \rbrace$ |
+![Figure 13. Unlabeled drawings shaped as a five-pointed star and a regular pentagon](../../images/Ch01_Star-and-Pentagon.png)
 
-*Table 11. Edge-endpoint function of the graph of Example 1.4.2*
-
-Drawings (a) and (b) in Figure 15 both represent this graph. In (a), $e_1$ is drawn crossing the parallel edges $e_2$ and $e_3$, and in (b) the two parts are drawn apart, but both drawings have the edge-endpoint function of Table 11.
-
-![Figure 15. Two drawings of the same graph](../../images/Ch01_Two-Drawings.png)
-
-*Figure 15. Two drawings of the same graph*
-
-**Example 1.4.3 (Labeling Drawings to Show They Represent the Same Graph).** Label the vertices and edges of the two drawings in Figure 16, a five-pointed star (a) and a regular pentagon (b), so that both drawings represent the same graph.
-
-![Figure 16. Unlabeled drawings shaped as a five-pointed star and a regular pentagon](../../images/Ch01_Star-and-Pentagon.png)
-
-*Figure 16. Unlabeled drawings shaped as a five-pointed star and a regular pentagon*
+*Figure 13. Unlabeled drawings shaped as a five-pointed star and a regular pentagon*
 
 Imagine putting one end of a piece of string at the top vertex of (a), and call this vertex $v_1$. Lay the string to the adjacent vertex on the lower right and call it $v_2$, then lay it to the adjacent vertex on the upper left and call it $v_3$. Continue in the same way, calling the upper right vertex $v_4$ and the lower left vertex $v_5$, and finally return to the top vertex $v_1$. Name the edges in the order the string passes over them: the first edge $e_1$, the second $e_2$, and so forth up to $e_5$.
 
 Now imagine picking up the piece of string, together with its labels, and repositioning it as a regular pentagon. Then $v_1, v_2, v_3, v_4, v_5$ go around the vertices of the pentagon in order, and the edges $e_1, \ldots, e_5$ become the sides of the pentagon. This is the same as (b), so both drawings represent the same graph.
 
-![Figure 17. The star-shaped and pentagon-shaped drawings labeled so that they represent the same graph](../../images/Ch01_Star-and-Pentagon-Labeled.png)
+![Figure 14. The star-shaped and pentagon-shaped drawings labeled so that they represent the same graph](../../images/Ch01_Star-and-Pentagon-Labeled.png)
 
-*Figure 17. The star-shaped and pentagon-shaped drawings labeled so that they represent the same graph*
+*Figure 14. The star-shaped and pentagon-shaped drawings labeled so that they represent the same graph*
 
 | Edge | Endpoints |
 |:-----|:-----|
@@ -940,7 +786,7 @@ Now imagine picking up the piece of string, together with its labels, and reposi
 | $e_4$ | $\lbrace v_4, v_5 \rbrace$ |
 | $e_5$ | $\lbrace v_5, v_1 \rbrace$ |
 
-*Table 12. Edge-endpoint function of the graph represented by both drawings in Example 1.4.3*
+*Table 8. Edge-endpoint function of the graph represented by both drawings in Example 1.4.3*
 
 > **Note:** Asking whether two drawings can be labeled so that they represent the same structure is the same as asking whether two graphs are isomorphic. Isomorphism is defined precisely, together with methods for deciding it, in Chapter 10.
 
@@ -948,15 +794,15 @@ Now imagine picking up the piece of string, together with its labels, and reposi
 
 Graphs are effective for solving problems because a single picture can capture a complicated situation, and that picture can be studied both by eye and by computer.
 
-**Example 1.4.4 (Using a Graph to Represent a Network).** Telephone systems, power grids, gas pipelines, and airline routes are all naturally modeled by graphs, and so are computer networks of every size, from a local area network to the worldwide Internet. Designing such a system involves deciding which connections to build, for instance to keep the cost low or to improve some kind of service. Figure 18 shows a common network structure called the **hub-and-spoke model**.
+**Example 1.4.4 (Using a Graph to Represent a Network).** Telephone systems, power grids, airline routes, and computer networks from a local area network to the worldwide Internet are all naturally modeled by graphs. Figure 15 shows a common network structure called the **hub-and-spoke model**.
 
-![Figure 18. A hub-and-spoke network in which major cities act as hubs and surrounding points are attached as spokes](../../images/Ch01_Hub-and-Spoke-Network.png)
+![Figure 15. A hub-and-spoke network in which major cities act as hubs and surrounding points are attached as spokes](../../images/Ch01_Hub-and-Spoke-Network.png)
 
-*Figure 18. A hub-and-spoke network in which major cities act as hubs and surrounding points are attached as spokes*
+*Figure 15. A hub-and-spoke network in which major cities act as hubs and surrounding points are attached as spokes*
 
-In Figure 18 the named cities are **hubs** connected to one another by edges, and each hub has small unnamed vertices, the **spokes**, attached to it. A spoke is connected only to its own hub, so travel from a spoke to another region must pass through a hub. In particular, Chicago is connected to San Francisco, Denver, Boston, New York, and Washington, making it the hub where the most edges meet.
+In Figure 15 the named cities are **hubs** connected to one another by edges, and each hub has small unnamed vertices, the **spokes**, attached to it. A spoke is connected only to its own hub, so travel from a spoke to another region must pass through a hub.
 
-**Example 1.4.5 (Using a Graph to Represent the World Wide Web).** The World Wide Web consists of documents on the Internet, called webpages, that are linked to one another, and a user of a Web browser jumps from page to page by clicking hyperlinks. Regarding webpages as vertices and hyperlinks as edges turns the whole Web into one enormous graph. Drawing only a minute fraction of the hyperlink connections radiating in and out from the Wikipedia main page already gives a dense tangle of vertices. Because the amount of information on the Web is so vast, search engines use algorithms that find information efficiently in such graphs. Since a hyperlink goes in a direction from one page to another, this graph is more precisely regarded as a directed graph in the sense of Section 4.5.
+**Example 1.4.5 (Using a Graph to Represent the World Wide Web).** Regarding webpages as vertices and hyperlinks as edges turns the whole World Wide Web into one enormous graph, and search engines use algorithms that find information efficiently in such graphs. Since a hyperlink goes in a direction from one page to another, this graph is more precisely regarded as a directed graph in the sense of Section 4.5.
 
 ### 4.5 Directed Graphs
 
@@ -966,7 +812,7 @@ A **directed graph** differs from an (undirected) graph in one respect: each edg
 
 Each directed graph has an associated ordinary (undirected) graph, obtained by ignoring the directions of the edges.
 
-**Example 1.4.6 (Using a Graph to Represent Knowledge).** Many artificial intelligence systems store the information they gather in a **knowledge base** inside the computer. Thanks to how the knowledge is organized and how the program works, the system can do more than return stored data unchanged: built-in rules of inference let it deduce facts that were never entered. Told that the Los Angeles Times is a big-city daily and that big-city dailies contain national news, for example, such a program can conclude that the Los Angeles Times contains national news. Figure 19 is a directed graph representing a simplified knowledge base about periodical publications.
+**Example 1.4.6 (Using a Graph to Represent Knowledge).** Many artificial intelligence systems store the information they gather in a **knowledge base**, and built-in rules of inference let them deduce facts that were never entered. Figure 16 is a directed graph representing a simplified knowledge base about periodical publications.
 
 ```mermaid
 flowchart BT
@@ -992,7 +838,7 @@ flowchart BT
     NYT["New York Times"] -->|instance-of| BCD
 ```
 
-*Figure 19. A directed graph representing a knowledge base about periodicals*
+*Figure 16. A directed graph representing a knowledge base about periodicals*
 
 According to this knowledge base, what paper finish does the New York Times use? The instance-of arrow from New York Times to big-city daily says that the New York Times is a big-city daily. The is-a arrow from big-city daily to newspaper says that every big-city daily is a newspaper, and the paper-finish arrow from newspaper to matte says that newspapers are printed on matte paper. So the New York Times uses a matte finish. This inference amounts to finding a way from New York Times to matte by following arrows in the directed graph.
 
@@ -1000,7 +846,7 @@ According to this knowledge base, what paper finish does the New York Times use?
 
 **Example 1.4.7 (Vegetarians and Cannibals).** The following puzzle is a version of a well-known example from artificial intelligence. Every inhabitant of an island is either a vegetarian or a cannibal. Two vegetarians and two cannibals stand on the left bank of a river with a boat that carries at most two people, and all four must be brought to the right bank. The difficulty is a safety rule: on neither bank may the cannibals ever outnumber the vegetarians, or the vegetarians are in danger.
 
-> **Note:** The rule must be read as applying only to a bank where at least one vegetarian is present. In the state $(c / Bvvc)$, which appears in the solution of Figure 20, the left bank holds a single cannibal; if the rule also applied to banks without vegetarians, this state would be forbidden and the solution would fail.
+> **Note:** The rule must be read as applying only to a bank where at least one vegetarian is present. In the state $(c / Bvvc)$, which appears in the solution of Figure 17, the left bank holds a single cannibal; if the rule also applied to banks without vegetarians, this state would be forbidden and the solution would fail.
 
 A notation for how the vegetarians, the cannibals, and the boat are arranged on the two banks makes a systematic approach possible. $v$ stands for a vegetarian, $c$ for a cannibal, and $B$ for the boat; the state of the left bank is written to the left of the slash and the state of the right bank to its right. For example, $(vvc / Bc)$ means that two vegetarians and one cannibal are on the left bank and one cannibal and the boat are on the right bank. The initial state is $(vvccB /)$, and the goal is $(/ Bvvcc)$, in which everyone and the boat are on the right bank.
 
@@ -1012,7 +858,7 @@ Now construct a graph whose vertices are the arrangements that can be reached by
 - Two vegetarians cross: $(cc / Bvv)$. The left bank has no vegetarian, so this is allowed.
 - One vegetarian crosses: $(vcc / Bv)$. On the left bank 2 cannibals outnumber 1 vegetarian, so this is forbidden.
 
-Hence draw edges from $(vvccB /)$ to $(vc / Bvc)$, $(vv / Bcc)$, $(vvc / Bc)$, and $(cc / Bvv)$. Since each legal move is reversible, undirected edges are used rather than directed ones. From $(vc / Bvc)$, the only legal moves are to go back to $(vvccB /)$ or for the vegetarian on the right to bring the boat back, giving $(vvcB / c)$. Continuing this process until $(/ Bvvcc)$ is reached gives the graph of Figure 20.
+Hence draw edges from $(vvccB /)$ to $(vc / Bvc)$, $(vv / Bcc)$, $(vvc / Bc)$, and $(cc / Bvv)$. Since each legal move is reversible, undirected edges are used rather than directed ones. From $(vc / Bvc)$, the only legal moves are to go back to $(vvccB /)$ or for the vegetarian on the right to bring the boat back, giving $(vvcB / c)$. Continuing this process until $(/ Bvvcc)$ is reached gives the graph of Figure 17.
 
 ```mermaid
 graph LR
@@ -1029,7 +875,7 @@ graph LR
     s8 --- s9
 ```
 
-*Figure 20. A graph of the states and moves of the vegetarians and cannibals puzzle*
+*Figure 17. A graph of the states and moves of the vegetarians and cannibals puzzle*
 
 Finding a way from the initial state to the goal in the graph solves the puzzle. One such sequence is the following.
 
@@ -1039,8 +885,6 @@ Finding a way from the initial state to the goal in the graph solves the puzzle.
 
 In words, one vegetarian and one cannibal cross, the vegetarian returns alone, the two vegetarians cross, the cannibal returns alone, and finally the two cannibals cross. Since there are two ways between the initial state and $(vvcB / c)$ and two ways between $(c / Bvvc)$ and the goal, there are $2 \times 2 = 4$ solutions with five moves. From $(vvc / Bc)$ and $(cc / Bvv)$ the only move leads back to the initial state, so these two states are dead ends.
 
-> **Note:** Figure 20 is the graph obtained by stopping once the goal is reached. If moves that take the boat back from the goal are also explored, two more states, $(cB / vvc)$ and $(vvB / cc)$, appear, but they are not needed for the solution.
-
 > **[Artificial Intelligence]** State-space search in artificial intelligence finds a path from the initial state to a goal state in a graph whose vertices are the possible states of a problem and whose edges are the transitions caused by single actions. Breadth-first search expands states in order of their distance from the initial state, so on this puzzle it finds a solution with the fewest moves.
 
 ### 4.7 Degree of a Vertex
@@ -1049,31 +893,31 @@ In words, one vegetarian and one cannibal cross, the vegetarian returns alone, t
 
 Since a loop is counted twice, the degree of a vertex can be read off a drawing of the graph by counting how many end segments of edges touch the vertex. Both ends of a loop touch the same vertex, so a loop contributes two end segments.
 
-![Figure 21. Degrees of vertices: one loop and three edges, an isolated vertex, two loops](../../images/Ch01_Vertex-Degree.png)
+![Figure 18. Degrees of vertices: one loop and three edges, an isolated vertex, two loops](../../images/Ch01_Vertex-Degree.png)
 
-*Figure 21. Degrees of vertices: one loop and three edges, an isolated vertex, two loops*
+*Figure 18. Degrees of vertices: one loop and three edges, an isolated vertex, two loops*
 
-In Figure 21(a), one loop and three ordinary edges are incident on $v$. The end segments crossing the dashed circle around $v$ are the two ends of the loop and the three ends of the other edges, so $\deg(v) = 2 + 3 = 5$. The isolated vertex in (b) has no incident edge, so $\deg(v) = 0$, and two loops are incident on $v$ in (c), so $\deg(v) = 2 + 2 = 4$.
+In Figure 18(a), one loop and three ordinary edges are incident on $v$. The end segments crossing the dashed circle around $v$ are the two ends of the loop and the three ends of the other edges, so $\deg(v) = 2 + 3 = 5$. The isolated vertex in (b) has no incident edge, so $\deg(v) = 0$, and two loops are incident on $v$ in (c), so $\deg(v) = 2 + 2 = 4$.
 
-**Example 1.4.8 (Degree of a Vertex).** Find the degree of each vertex of the graph $G$ in Figure 22.
+**Example 1.4.8 (Degree of a Vertex).** Find the degree of each vertex of the graph $G$ in Figure 19.
 
-![Figure 22. A graph with an isolated vertex, parallel edges, and a loop](../../images/Ch01_Degree-Example.png)
+![Figure 19. A graph with an isolated vertex, parallel edges, and a loop](../../images/Ch01_Degree-Example.png)
 
-*Figure 22. A graph with an isolated vertex, parallel edges, and a loop*
+*Figure 19. A graph with an isolated vertex, parallel edges, and a loop*
 
 - $\deg(v_1) = 0$, since no edge is incident on $v_1$ ($v_1$ is isolated).
 - $\deg(v_2) = 2$, since both $e_1$ and $e_2$ are incident on $v_2$.
 - $\deg(v_3) = 4$, since $e_1$ and $e_2$ are incident on $v_3$ and the loop $e_3$ is also incident on $v_3$, contributing 2 to the degree. Thus $1 + 1 + 2 = 4$.
 
-In the same way, the degrees in the graph of Example 1.4.1 (Figure 14) are $\deg(v_1) = 3$ ($e_1$, $e_2$, $`e_3`$), $\deg(v_2) = 2$ ($e_1$, $`e_4`$), $\deg(v_3) = 3$ ($e_2$, $e_3$, $`e_4`$), $\deg(v_4) = 0$, $\deg(v_5) = 1 + 2 = 3$ ($e_5$ and the loop $`e_6`$), and $\deg(v_6) = 1 + 2 = 3$ ($e_5$ and the loop $`e_7`$). The sum of the degrees is $3 + 2 + 3 + 0 + 3 + 3 = 14$, twice the number of edges, 7; in Example 1.4.8 as well, $0 + 2 + 4 = 6$ is twice the number of edges, 3. That this holds for every graph is proved in Chapter 10.
+The sum of the degrees is $0 + 2 + 4 = 6$, twice the number of edges, 3, because each edge contributes 2 to the sum. That this holds for every graph is proved in Chapter 10.
 
 ### 4.8 Graph Coloring
 
-**Example 1.4.9 (Using a Graph to Color a Map).** Regard Figure 23 as a map with countries labeled A to J. Show that the map can be colored so that no two adjacent countries have the same color.
+**Example 1.4.9 (Using a Graph to Color a Map).** Regard Figure 20 as a map with countries labeled A to J. Show that the map can be colored so that no two adjacent countries have the same color.
 
-![Figure 23. A map consisting of countries A to J](../../images/Ch01_p32.png)
+![Figure 20. A map consisting of countries A to J](../../images/Ch01_p32.png)
 
-*Figure 23. A map consisting of countries A to J*
+*Figure 20. A map consisting of countries A to J*
 
 Whether a coloring works has nothing to do with the sizes or shapes of the countries; only the pattern of shared borders matters. So represent each country by a vertex and join two vertices by an edge when the countries are adjacent. A coloring of the vertices of this graph is then the same thing as a coloring of the map.
 
@@ -1098,9 +942,9 @@ graph LR
     I --- J
 ```
 
-*Figure 24. A graph joining adjacent countries of the map*
+*Figure 21. A graph joining adjacent countries of the map*
 
-In Figure 24 the degrees of the vertices are $\deg(A) = 2$, $\deg(B) = 4$, $\deg(C) = 5$, $\deg(D) = 2$, $\deg(E) = 4$, $\deg(F) = 2$, $\deg(G) = 4$, $\deg(H) = 5$, $\deg(I) = 2$, and $\deg(J) = 4$.
+In Figure 21 the degrees of the vertices are $\deg(A) = 2$, $\deg(B) = 4$, $\deg(C) = 5$, $\deg(D) = 2$, $\deg(E) = 4$, $\deg(F) = 2$, $\deg(G) = 4$, $\deg(H) = 5$, $\deg(I) = 2$, and $\deg(J) = 4$.
 
 When assigning colors, a relatively efficient strategy is, at each stage, to give a color first to an uncolored vertex of maximum degree, that is, one connected to the largest number of other uncolored vertices. If there are several such vertices, any of them may be chosen, because a graph usually has several acceptable colorings. Coloring by this strategy proceeds as follows.
 
@@ -1115,7 +959,7 @@ When assigning colors, a relatively efficient strategy is, at each stage, to giv
 | 7 | Color A gray. | A is connected to neither H nor E. |
 | 8 | Color B, D, G, I black. | No two of these four vertices are connected. |
 
-*Table 13. Choosing colors starting from vertices of maximum degree*
+*Table 9. Choosing colors starting from vertices of maximum degree*
 
 ```mermaid
 graph LR
@@ -1144,11 +988,11 @@ graph LR
     class B,D,G,I black
 ```
 
-*Figure 25. The graph of the map colored with three colors*
+*Figure 22. The graph of the map colored with three colors*
 
-Checking the 17 edges of Figure 25 one by one shows that no edge has the same color at both ends. Translating this coloring back to the map gives C, J, and F blue, H, A, and E gray, and B, D, G, and I black, so no two adjacent countries share a color.
+Checking the 17 edges of Figure 22 one by one shows that no edge has the same color at both ends. Translating this coloring back to the map gives C, J, and F blue, H, A, and E gray, and B, D, G, and I black, so no two adjacent countries share a color.
 
-This map could be colored with three colors. Two colors are not enough because, for example, B, C, and H are all adjacent to each other, so all three need different colors. Some maps even require four colors. A map of the region of Uganda, Rwanda, the Democratic Republic of the Congo, Tanzania, and Burundi in Central Africa, represented as a graph, is shown in Figure 26.
+This map could be colored with three colors. Two colors are not enough because, for example, B, C, and H are all adjacent to each other, so all three need different colors. Some maps even require four colors. A map of the region of Uganda, Rwanda, the Democratic Republic of the Congo, Tanzania, and Burundi in Central Africa, represented as a graph, is shown in Figure 23.
 
 ```mermaid
 graph LR
@@ -1163,15 +1007,11 @@ graph LR
     CD --- TZ
 ```
 
-*Figure 26. A graph joining adjacent countries in part of Central Africa*
+*Figure 23. A graph joining adjacent countries in part of Central Africa*
 
 The four countries Rwanda, Burundi, the Democratic Republic of the Congo, and Tanzania are all adjacent to one another. Since all four need different colors, three colors are not enough.
 
-A conjecture from the middle of the nineteenth century held that four colors always suffice to color a map so that adjacent regions receive different colors. Kenneth Appel and Wolfgang Haken of the University of Illinois at Urbana-Champaign proved it in 1976, and the result is now called the **four-color theorem**. Their proof translated maps into graphs and combined mathematical reasoning with a computer check of almost 2000 special cases, a novel method that was controversial at the time.
-
-In 1950 Edward Nelson, a university student, asked how many colors are needed to color all the points of the plane so that no two points at distance exactly 1 have the same color. Nelson himself showed that three colors are not enough, and a fellow student, John Isbell, gave an example showing that seven colors suffice. Thus the minimum was one of 4, 5, 6, and 7. In 2018 Aubrey de Grey, a biologist and amateur mathematician, combined ingenuity with computer calculations to construct an example showing that four colors are not enough, so the minimum is one of 5, 6, and 7, and its exact value is still unknown.
-
-> **Note:** The textbook states the range after Isbell's result as 4, 5, or 6, and the range after de Grey's result as 5 or 6. However, the fact that seven colors suffice does not rule out a minimum of 7, so the ranges that follow from the facts the textbook presents are 4 to 7 and 5 to 7, respectively.
+Four colors, however, always suffice: any map can be colored with four colors so that adjacent regions receive different colors. This is the **four-color theorem**, proved in 1976 by Kenneth Appel and Wolfgang Haken by a method that included a computer check of many special cases.
 
 A variety of problems can be modeled by representing their features with a graph and solved by coloring its vertices. For example, scheduling committee meetings in a fixed number of time slots when some members serve on several committees becomes the problem of coloring the graph whose vertices are the committees and whose edges join two committees that share a member. Equal colors mean equal time slots, so two committees joined by an edge are assigned different time slots.
 

@@ -2,14 +2,14 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 >
 > Discrete Mathematics with Applications, Epp, Ch 5
 
 > **Learning Objectives:**
 > 1. Use explicit formulas, summation notation, product notation, factorials, and the $\binom{n}{r}$ notation to compute terms and sums, and change the index of a sum
 > 2. Prove summation formulas, divisibility properties, inequalities, and properties of sequences by mathematical induction with a basis step and an inductive step
-> 3. Apply strong mathematical induction and the well-ordering principle for the integers, and explain why the three principles are equivalent
+> 3. Apply strong mathematical induction and the well-ordering principle for the integers, and know that the three principles are equivalent
 > 4. Prove that a while loop is correct with respect to its pre-condition and post-condition by the loop invariant theorem
 > 5. Define sequences recursively by recurrence relations and initial conditions, and model the Tower of Hanoi, the Fibonacci numbers, and compound interest with recurrence relations
 
@@ -49,15 +49,12 @@
   - [5.1 Program Correctness and Assertions](#51-program-correctness-and-assertions)
   - [5.2 Loop Invariants](#52-loop-invariants)
   - [5.3 Correctness of a Loop to Compute a Product](#53-correctness-of-a-loop-to-compute-a-product)
-  - [5.4 Correctness of the Division Algorithm](#54-correctness-of-the-division-algorithm)
-  - [5.5 Correctness of the Euclidean Algorithm](#55-correctness-of-the-euclidean-algorithm)
 - [6. Defining Sequences Recursively](#6-defining-sequences-recursively)
   - [6.1 Recurrence Relations and Initial Conditions](#61-recurrence-relations-and-initial-conditions)
   - [6.2 Thinking Recursively](#62-thinking-recursively)
   - [6.3 The Tower of Hanoi](#63-the-tower-of-hanoi)
   - [6.4 The Fibonacci Numbers](#64-the-fibonacci-numbers)
   - [6.5 Compound Interest](#65-compound-interest)
-  - [6.6 Recursive Definitions of Sum and Product](#66-recursive-definitions-of-sum-and-product)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -82,8 +79,6 @@ Suppose that a person counts his or her ancestors generation by generation. Ther
 
 The number 2 at position 1 is $2^1$, the number 4 at position 2 is $2^2$, and the numbers 8, 16, 32, 64, 128 at positions 3 through 7 are $2^3, 2^4, 2^5, 2^6, 2^7$. Writing $A_k$ for the number of ancestors $k$ generations back, the computed values strongly suggest the rule $A_k = 2^k$ for every $k$.
 
-> **Note:** The true number of ancestors is less than $2^k$ when $k$ is large, because the same person can appear as an ancestor several times on different branches of the family tree. The value $A_k = 2^k$ assumes that all ancestors are distinct.
-
 > **Definition:** A **sequence** is a function defined on a block of consecutive integers: either every integer from one given integer up to a second given integer, or every integer from a given integer onward.
 
 A sequence is usually represented by writing its elements in a row as $a_m, a_{m+1}, a_{m+2}, \ldots, a_n$. Each element $a_k$ (pronounced a sub k) is a **term** of the sequence, and the $k$ attached to it is its **subscript** or **index**. The first subscript $m$, belonging to the **initial term**, can be any integer, and the last subscript $n$, belonging to the **final term**, is an integer with $n \ge m$. The endless notation $a_m, a_{m+1}, a_{m+2}, \ldots$ denotes an **infinite sequence**. Since a sequence is a function, $a_k$ is the value $a(k)$ of the function $a$ at $k$ written with a subscript (functions are in Chapter 1).
@@ -96,19 +91,7 @@ A sequence is usually represented by writing its elements in a row as $a_m, a_{m
 a_k = \frac{k}{k+1} \quad (k \ge 1), \qquad b_i = \frac{i-1}{i} \quad (i \ge 2)
 ```
 
-The first five terms of each sequence are found by substituting the subscripts into the formulas.
-
-| Order | Computing $a_k$ | Computing $b_i$ | Value |
-|:-----:|:-----|:-----|:-----:|
-| First | $a_1 = \frac{1}{1+1}$ | $b_2 = \frac{2-1}{2}$ | $\frac{1}{2}$ |
-| Second | $a_2 = \frac{2}{2+1}$ | $b_3 = \frac{3-1}{3}$ | $\frac{2}{3}$ |
-| Third | $a_3 = \frac{3}{3+1}$ | $b_4 = \frac{4-1}{4}$ | $\frac{3}{4}$ |
-| Fourth | $a_4 = \frac{4}{4+1}$ | $b_5 = \frac{5-1}{5}$ | $\frac{4}{5}$ |
-| Fifth | $a_5 = \frac{5}{5+1}$ | $b_6 = \frac{6-1}{6}$ | $\frac{5}{6}$ |
-
-*Table 2. First five terms produced by two different explicit formulas*
-
-In fact all terms of the two sequences are identical. The $`k`$th term of $b$ is $b_{k+1}$, and $b_{k+1} = \frac{(k+1)-1}{k+1} = \frac{k}{k+1} = a_k$. Thus the same sequence can be written with different formulas and different subscript ranges.
+Substituting the subscripts into the formulas shows that the first five terms of both sequences are $\frac{1}{2}, \frac{2}{3}, \frac{3}{4}, \frac{4}{5}, \frac{5}{6}$. In fact all terms of the two sequences are identical. The $`k`$th term of $b$ is $b_{k+1}$, and $b_{k+1} = \frac{(k+1)-1}{k+1} = \frac{k}{k+1} = a_k$. Thus the same sequence can be written with different formulas and different subscript ranges.
 
 **Example 5.1.2 (An Alternating Sequence).** The first six terms of the sequence defined by $c_j = (-1)^j$ $(j \ge 0)$ are $c_0 = (-1)^0 = 1$, $c_1 = (-1)^1 = -1$, $c_2 = 1$, $c_3 = -1$, $c_4 = 1$, $c_5 = -1$. Even powers of $-1$ equal 1 and odd powers equal $-1$, so the sequence oscillates endlessly between 1 and $-1$. This shows that an infinite sequence may take only finitely many values.
 
@@ -123,8 +106,6 @@ Denote the general term by $a_k$ and let the first term be $a_1$. The denominato
 ```math
 a_k = \frac{(-1)^{k+1}}{k^2} \quad (k \ge 1)
 ```
-
-If the first term had been taken as $a_0$, the same terms could be written as $a_k = \frac{(-1)^k}{(k+1)^2}$ $(k \ge 0)$.
 
 > **Caution:** A formula found from the first few terms is only a conjecture. Two sequences that agree in their first few terms may differ later. For example, $a_k = k$ and $b_k = k + (k-1)(k-2)(k-3)$ $(k \ge 1)$ both start with 1, 2, 3, but their fourth terms differ: $a_4 = 4$ and $b_4 = 4 + 3 \cdot 2 \cdot 1 = 10$.
 
@@ -162,11 +143,9 @@ Conversely, to turn an expanded form into summation notation, find the general t
 \frac{1}{n} + \frac{2}{n+1} + \frac{3}{n+2} + \cdots + \frac{n+1}{2n} = \sum_{i=0}^{n} \frac{i+1}{n+i}
 ```
 
-In the two examples above, the upper limit $n$ is a **free variable**. It may be replaced by any integer greater than or equal to the lower limit, and each replacement gives a different sum. Within one sum, however, $n$ acts like a constant, so even when $n$ appears in the terms, as in the last example, its value does not change from term to term. By contrast, the index is **bound** by the summation symbol and takes every value from the lower limit to the upper limit in succession. This is similar to a quantifier binding a variable in a quantified statement (Chapter 3) and to a local variable that has meaning only within its scope in a program.
+In the two examples above, the upper limit $n$ is a **free variable**: within one sum it acts like a constant, so even when it appears in the terms its value does not change from term to term. By contrast, the index is **bound** by the summation symbol and takes every value from the lower limit to the upper limit in succession.
 
 > **Caution:** Mistakes are easy when evaluating an expanded form for small $n$. Writing $1^2 + 2^2 + 3^2 + \cdots + 1^2$ for $1^2 + 2^2 + 3^2 + \cdots + n^2$ with $n = 1$ is wrong. The expression is the sum of consecutive squares starting at $1^2$ and ending at $n^2$, so for $n = 1$ it is just $1^2$, for $n = 2$ it is $1^2 + 2^2$, and for $n = 3$ it is $1^2 + 2^2 + 3^2$.
-
-Imagining the expanded form in summation notation avoids such mistakes. For example, $2^0 + 2^1 + 2^2 + \cdots + 2^n = \sum_{i=0}^{n} 2^i$, so for $n = 0$ the value is $\sum_{i=0}^{0} 2^i = 2^0 = 1$, for $n = 1$ it is $2^0 + 2^1 = 1 + 2 = 3$, and for $n = 2$ it is $2^0 + 2^1 + 2^2 = 1 + 2 + 4 = 7$.
 
 Summation notation can be defined more precisely by the following **recursive definition**. If $m$ is an integer, then
 
@@ -195,8 +174,6 @@ Rewriting each term with this identity and expanding, the second part of each pa
 \sum_{k=1}^{n} \frac{1}{k(k+1)} = \sum_{k=1}^{n} \left( \frac{1}{k} - \frac{1}{k+1} \right) = \left( \frac{1}{1} - \frac{1}{2} \right) + \left( \frac{1}{2} - \frac{1}{3} \right) + \cdots + \left( \frac{1}{n} - \frac{1}{n+1} \right) = 1 - \frac{1}{n+1}
 ```
 
-Checking with $n = 3$, the left-hand side is $\frac{1}{2} + \frac{1}{6} + \frac{1}{12} = \frac{6 + 2 + 1}{12} = \frac{3}{4}$ and the right-hand side is $1 - \frac{1}{4} = \frac{3}{4}$.
-
 ### 1.3 Product Notation
 
 The notation for a product of numbers is defined in the same way as summation notation, using the capital Greek letter pi, $\Pi$. For example, $\prod_{k=1}^{5} a_k = a_1 a_2 a_3 a_4 a_5$.
@@ -223,7 +200,7 @@ For example, $\prod_{k=1}^{5} k = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$, and 
 \end{aligned}
 ```
 
-Equation 2 is called the **generalized distributive law**. The three equations can be understood as rearranging or regrouping finitely many terms by the commutative, associative, and distributive laws. However, handling an arbitrary number of terms hidden behind an ellipsis rigorously requires mathematical induction, and the proof of equation 1 is given in Section 6.6.
+Equation 2 is called the **generalized distributive law**. The three equations can be understood as rearranging or regrouping finitely many terms by the commutative, associative, and distributive laws. Handling an arbitrary number of terms hidden behind an ellipsis rigorously takes the recursive definitions of sum and product together with mathematical induction (Section 2).
 
 **Example 5.1.12 (Writing a Single Summation or Product by the Properties).** Let $a_k = k + 1$ and $b_k = k - 1$ for every integer $k$. Then the expressions simplify as follows.
 
@@ -236,11 +213,7 @@ Equation 2 is called the **generalized distributive law**. The three equations c
 \end{aligned}
 ```
 
-Step (i) substitutes the formulas for $a_k$ and $b_k$, (ii) applies part 2 of Theorem 5.1.1, (iii) applies part 1, and (iv) simplifies $(k+1) + 2k - 2 = 3k - 1$. A product is simplified in the same way: substitute, apply part 3 of Theorem 5.1.1, and simplify $(k+1)(k-1) = k^2 - 1$.
-
-```math
-\left( \prod_{k=m}^{n} a_k \right) \cdot \left( \prod_{k=m}^{n} b_k \right) = \left( \prod_{k=m}^{n} (k+1) \right) \cdot \left( \prod_{k=m}^{n} (k-1) \right) = \prod_{k=m}^{n} \bigl( (k+1)(k-1) \bigr) = \prod_{k=m}^{n} (k^2 - 1)
-```
+Step (i) substitutes the formulas for $a_k$ and $b_k$, (ii) applies part 2 of Theorem 5.1.1, (iii) applies part 1, and (iv) simplifies $(k+1) + 2k - 2 = 3k - 1$. A product of two products is written as a single product in the same way, with part 3 of Theorem 5.1.1.
 
 > **Caution:** A product of sums is in general not a sum of products. The expressions $\sum_{k=m}^{n} (a_k \cdot b_k)$ and $\left( \sum_{k=m}^{n} a_k \right) \cdot \left( \sum_{k=m}^{n} b_k \right)$ are usually different. For example, with $a_k = b_k = k$, $m = 1$, and $n = 2$, the first is $1 + 4 = 5$ and the second is $3 \cdot 3 = 9$. Also, adding a constant gives $\sum_{k=m}^{n} (a_k + c) = \sum_{k=m}^{n} a_k + (n - m + 1)c$, because the constant $c$ is added once for each term, $n - m + 1$ times in all.
 
@@ -262,16 +235,6 @@ A more complicated **change of variable** can also alter the appearance of a sum
 
 Because $j$ is also a dummy variable, replacing every $j$ by $k$ gives $\sum_{j=1}^{7} \frac{1}{j} = \sum_{k=1}^{7} \frac{1}{k}$, and finally $\sum_{k=0}^{6} \frac{1}{k+1} = \sum_{k=1}^{7} \frac{1}{k}$.
 
-**Example 5.1.14 (When the Upper Limit Appears in the Terms).** Sometimes the limits of one sum must be shifted before it can be added to another (the algebraic proof of the binomial theorem in Chapter 9 is an example). Rewrite $\sum_{k=1}^{n+1} \frac{k}{n+k}$ as a sum whose lower limit is 0 and upper limit is $n$ while the index is still $k$.
-
-First change the variable by $j = k - 1$. The index $k$ takes the values 1 through $n+1$ in succession, so $j = 0$ when $k = 1$ and $j = (n+1) - 1 = n$ when $k = n + 1$. Here $n$ is a constant with respect to the terms, so its value does not change from term to term. Substituting $k = j + 1$ makes the general term $\frac{j+1}{n+(j+1)}$. Then changing every $j$ to $k$ gives the following.
-
-```math
-\sum_{k=1}^{n+1} \frac{k}{n+k} = \sum_{j=0}^{n} \frac{j+1}{n+(j+1)} = \sum_{k=0}^{n} \frac{k+1}{n+(k+1)}
-```
-
-Checking with $n = 1$, the left-hand side is $\frac{1}{2} + \frac{2}{3}$, and the right-hand side, for $k = 0, 1$, is also $\frac{1}{2} + \frac{2}{3}$.
-
 > **Caution:** In a change of variable, do not change a variable that comes from outside the sum, such as the upper limit $n$. Rewrite only the index in terms of the new variable, and always change the lower and upper limits as well.
 
 ### 1.6 Factorial and n Choose r Notation
@@ -280,15 +243,7 @@ The product of all consecutive positive integers up to a given integer occurs so
 
 > **Definition:** For each positive integer $n$, **$n$ factorial**, denoted $n!$, is the product of all the integers from 1 to $n$: $n! = n \cdot (n-1) \cdots 3 \cdot 2 \cdot 1$. Zero factorial, $0!$, is defined to be 1.
 
-The definition $0! = 1$ may look odd, but, as Chapter 9 shows, it lets many formulas be written without exceptions. The first ten factorials are as follows.
-
-| $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|:-----|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| $n!$ | 1 | 1 | 2 | 6 | 24 | 120 | 720 | 5,040 | 40,320 | 362,880 |
-
-*Table 3. Factorials from 0 to 9*
-
-Factorials grow very rapidly. For instance, $40! \approx 8.16 \times 10^{47}$, which is too large to be computed exactly with the standard integer arithmetic of many programming languages. The largest 64-bit signed integer is $2^{63} - 1 \approx 9.22 \times 10^{18}$, so it can hold values up to $20! \approx 2.43 \times 10^{18}$ but not $21! \approx 5.11 \times 10^{19}$ or larger.
+The definition $0! = 1$ may look odd, but, as Chapter 9 shows, it lets many formulas be written without exceptions. Factorials grow very quickly: $3! = 6$ and $5! = 120$, but $10! = 3{,}628{,}800$.
 
 A recursive definition of factorial is the following. For every nonnegative integer $n$,
 
@@ -304,13 +259,12 @@ The recursive definition is useful for simplifying expressions containing factor
 \begin{aligned}
 \text{(a)} \quad \frac{8!}{7!} &= \frac{8 \cdot 7!}{7!} = 8 \\
 \text{(b)} \quad \frac{5!}{2! \cdot 3!} &= \frac{5 \cdot 4 \cdot 3!}{2! \cdot 3!} = \frac{5 \cdot 4}{2 \cdot 1} = 10 \\
-\text{(c)} \quad \frac{1}{2! \cdot 4!} + \frac{1}{3! \cdot 3!} &= \frac{3}{3 \cdot 2! \cdot 4!} + \frac{4}{3! \cdot 4 \cdot 3!} = \frac{3}{3! \cdot 4!} + \frac{4}{3! \cdot 4!} = \frac{7}{144} \\
-\text{(d)} \quad \frac{(n+1)!}{n!} &= \frac{(n+1) \cdot n!}{n!} = n + 1 \\
-\text{(e)} \quad \frac{n!}{(n-3)!} &= \frac{n \cdot (n-1) \cdot (n-2) \cdot (n-3)!}{(n-3)!} = n(n-1)(n-2) = n^3 - 3n^2 + 2n
+\text{(c)} \quad \frac{(n+1)!}{n!} &= \frac{(n+1) \cdot n!}{n!} = n + 1 \\
+\text{(d)} \quad \frac{n!}{(n-3)!} &= \frac{n \cdot (n-1) \cdot (n-2) \cdot (n-3)!}{(n-3)!} = n(n-1)(n-2) = n^3 - 3n^2 + 2n
 \end{aligned}
 ```
 
-In (c), to obtain a common denominator, the numerator and denominator of the first fraction are multiplied by 3 and those of the second by 4; then $3 \cdot 2! = 3!$ and $4 \cdot 3! = 4!$ are used, and $3! \cdot 4! = 6 \cdot 24 = 144$. Part (e) holds for $n \ge 3$.
+Part (d) holds for $n \ge 3$.
 
 An important use of factorials is computing the following quantity, which appears in counting and probability.
 
@@ -322,7 +276,7 @@ Because the definition counts subsets, $\binom{n}{r}$ is always an integer. For 
 \binom{n}{r} = \frac{n!}{r!\,(n-r)!} \quad (\text{for all integers } n, r \text{ with } 0 \le r \le n)
 ```
 
-Since $\binom{n}{r}$ is always an integer, all factors of the denominator cancel with factors of the numerator. Calculators and books also write $`_nC_r`$, $C(n, r)$, and $C_{n,r}$; the letter C comes from the name **combinations** for these numbers. Because of their connection with the binomial theorem, they are also called **binomial coefficients** (Chapter 9).
+Since $\binom{n}{r}$ is always an integer, all factors of the denominator cancel with factors of the numerator. These numbers are also called the numbers of **combinations** and, because of their connection with the binomial theorem, **binomial coefficients** (Chapter 9).
 
 ```math
 \begin{aligned}
@@ -336,19 +290,9 @@ As in (a), canceling common factors before multiplying makes the computation eas
 
 ### 1.7 Sequences in Computer Programming
 
-An important data type in programming is the finite sequence, usually called a **one-dimensional array**. For example, a program that finds the mean of the wages of 50 workers and then how far each wage lies from that mean has to keep all 50 wages in memory. Rather than invent 50 unrelated variable names, it stores the wages as the terms `W[1], W[2], W[3], ..., W[50]` of a one-dimensional array. The subscript is placed in square brackets because for many years ordinary keyboards offered no way to type a lowered subscript.
+An important data type in programming is the finite sequence, usually called a **one-dimensional array**. For example, a program that finds the mean of the wages of 50 workers and then how far each wage lies from that mean has to keep all 50 wages in memory. Rather than invent 50 unrelated variable names, it stores the wages as the terms `W[1], W[2], W[3], ..., W[50]` of a one-dimensional array.
 
 > **[Data Structures]** A one-dimensional array stores elements of the same type in contiguous memory and gives direct access to each element by its index. Many languages, such as C, Java, and Python, number indices from 0, so the elements of an array of length $n$ are `a[0]` through `a[n-1]`. This corresponds to a sequence whose subscripts start at 0.
-
-The index variable of a loop is likewise a local (dummy) variable. Each of the following three pieces of pseudocode, for example, prints `a[1]`, `a[2]`, ..., `a[n]` in that order.
-
-```text
-for i := 1 to n         for j := 0 to n - 1      for k := 2 to n + 1
-    print a[i]              print a[j + 1]           print a[k - 1]
-next i                  next j                   next k
-```
-
-In the first segment `i` runs from 1 to `n` and `a[i]` is printed. In the second, `j` runs from 0 to `n - 1`, so `j + 1` runs from 1 to `n`; in the third, `k` runs from 2 to `n + 1`, so `k - 1` runs from 1 to `n`. This is the same principle as the change of variable in Section 1.5.
 
 The recursive definitions of sum, product, and factorial translate directly into computational algorithms. The following two pieces of pseudocode both compute `a[1] + a[2] + ... + a[n]`, that is, $\sum_{k=1}^{n} a[k]$.
 
@@ -376,44 +320,15 @@ Start with a nonnegative integer $a$ and use the quotient-remainder theorem (Cha
 | 4 | 2 | 1 | 0 |
 | 5 | 1 | 0 | 1 |
 
-*Table 4. Quotients and remainders when 38 is repeatedly divided by 2*
+*Table 2. Quotients and remainders when 38 is repeatedly divided by 2*
 
-Written as equations, the divisions are $38 = 19 \cdot 2 + 0$, $19 = 9 \cdot 2 + 1$, $9 = 4 \cdot 2 + 1$, $4 = 2 \cdot 2 + 0$, $2 = 1 \cdot 2 + 0$, and $1 = 0 \cdot 2 + 1$. Substituting the second equation for the quotient 19 in the first, then the third for the quotient 9, and so on, repeated substitution gives the following.
-
-```math
-\begin{aligned}
-38 &= 19 \cdot 2 + 0 \\
-&= (9 \cdot 2 + 1) \cdot 2 + 0 = 9 \cdot 2^2 + 1 \cdot 2 + 0 \\
-&= (4 \cdot 2 + 1) \cdot 2^2 + 1 \cdot 2 + 0 = 4 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 0 \\
-&= (2 \cdot 2 + 0) \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 0 = 2 \cdot 2^4 + 0 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 0 \\
-&= (1 \cdot 2 + 0) \cdot 2^4 + 0 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 0 = 1 \cdot 2^5 + 0 \cdot 2^4 + 0 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 0
-\end{aligned}
-```
-
-On the right, the coefficient of each power of 2 is one of the remainders of the repeated division; the leading 1 is the remainder of $1 = 0 \cdot 2 + 1$. Hence $38_{10} = 100110_2$, which is the remainders read backward from the last one, $`(r[5] r[4] r[3] r[2] r[1] r[0])_2`$. Indeed $2^5 + 2^2 + 2^1 = 32 + 4 + 2 = 38$.
-
-In general, suppose that dividing a nonnegative integer $a$ by 2 again and again until the quotient becomes 0 yields the remainders $r[0], r[1], \ldots, r[k]$. Each $r[i]$ is 0 or 1 by the quotient-remainder theorem, and repeated substitution gives the following.
+Written as equations, the divisions are $38 = 19 \cdot 2 + 0$, $19 = 9 \cdot 2 + 1$, $9 = 4 \cdot 2 + 1$, $4 = 2 \cdot 2 + 0$, $2 = 1 \cdot 2 + 0$, and $1 = 0 \cdot 2 + 1$. Substituting the second equation for the quotient 19 in the first gives $38 = (9 \cdot 2 + 1) \cdot 2 + 0 = 9 \cdot 2^2 + 1 \cdot 2 + 0$; substituting the third for the quotient 9, and so on to the end, gives the following.
 
 ```math
-a = 2^k \cdot r[k] + 2^{k-1} \cdot r[k-1] + \cdots + 2^2 \cdot r[2] + 2^1 \cdot r[1] + 2^0 \cdot r[0]
+38 = 1 \cdot 2^5 + 0 \cdot 2^4 + 0 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 0
 ```
 
-Thus the binary representation of $a$ is $`a_{10} = (r[k] r[k-1] \cdots r[2] r[1] r[0])_2`$. For example, dividing 29 gives $29 = 14 \cdot 2 + 1$, $14 = 7 \cdot 2 + 0$, $7 = 3 \cdot 2 + 1$, $3 = 1 \cdot 2 + 1$, and $1 = 0 \cdot 2 + 1$, so the remainders are $r[0] = 1$, $r[1] = 0$, $r[2] = 1$, $r[3] = 1$, $r[4] = 1$, and $29_{10} = 11101_2$. As a check, $16 + 8 + 4 + 1 = 29$.
-
-Written as an algorithm, the procedure is the following (Algorithm 5.1.1). It takes a nonnegative integer `a` and returns binary digits `r[0], r[1], ..., r[i-1]` such that $`a = (r[i-1] \cdots r[1] r[0])_2`$.
-
-```text
-Input: a
-q := a, i := 0
-while (i = 0 or q ≠ 0)
-    r[i] := q mod 2
-    q := q div 2
-    i := i + 1
-end while
-Output: r[0], r[1], r[2], ..., r[i - 1]
-```
-
-The second line sets the quotient still to be divided, `q`, to the input and the position of the next remainder, `i`, to 0. Inside the loop, the remainder of `q` divided by 2 is stored in `r[i]` (`mod`), `q` is replaced by the quotient (`div`, both from Chapter 4), and `i` is increased by 1 to move to the next position. The part `i = 0` of the guard `i = 0 or q ≠ 0` makes the loop execute at least once, so that `r[0] = 0` is computed even when the input is 0. For input 0, the loop sets `r[0] := 0`, `q := 0`, and `i := 1`, after which the guard is false and the single digit `r[0] = 0` is output. After the loop, `r[0], ..., r[i-1]` are all 0 or 1 and $`a = (r[i-1] r[i-2] \cdots r[1] r[0])_2`$.
+On the right, the coefficient of each power of 2 is one of the remainders of the repeated division; the leading 1 is the remainder of $1 = 0 \cdot 2 + 1$. Hence $38_{10} = 100110_2$, which is the remainders read backward from the last one, $`(r[5] r[4] r[3] r[2] r[1] r[0])_2`$. Indeed $2^5 + 2^2 + 2^1 = 32 + 4 + 2 = 38$. In general, dividing a nonnegative integer by 2 repeatedly until the quotient is 0 and reading the remainders backward from the last one gives the binary representation of that integer.
 
 ---
 
@@ -435,13 +350,7 @@ For example, observe the following pattern.
 \end{aligned}
 ```
 
-The pattern seems too regular to be a coincidence, so it is reasonable to conjecture that it holds in general. But it is still only a conjecture. The question that mathematical induction asks is this: does the fact that the pattern holds in one row guarantee that it holds in the next row? Suppose the equation in row 3 is true, and replace the product of the first three factors on the left-hand side of a new row 4 by the right-hand side $\frac{1}{4}$ of row 3. The result is the following.
-
-```math
-\left( 1 - \frac{1}{2} \right) \left( 1 - \frac{1}{3} \right) \left( 1 - \frac{1}{4} \right) \left( 1 - \frac{1}{5} \right) = \frac{1}{4} \left( 1 - \frac{1}{5} \right) = \frac{1}{4} \cdot \frac{4}{5} = \frac{1}{5}
-```
-
-So the pattern extends to row 4. Going from row 1 to row 2 works the same way: replacing $\left( 1 - \frac{1}{2} \right)$ on the left-hand side of row 2 by the right-hand side $\frac{1}{2}$ of row 1 gives $\frac{1}{2} \left( 1 - \frac{1}{3} \right) = \frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}$.
+The pattern seems too regular to be a coincidence, so it is reasonable to conjecture that it holds in general. But it is still only a conjecture. The question that mathematical induction asks is this: does the fact that the pattern holds in one row guarantee that it holds in the next row?
 
 Now check the general case. Suppose $k$ is any integer that is at least 2 and that the pattern of row $k-1$, $\left( 1 - \frac{1}{2} \right) \left( 1 - \frac{1}{3} \right) \cdots \left( 1 - \frac{1}{k} \right) = \frac{1}{k}$, holds. Then the following holds.
 
@@ -471,11 +380,7 @@ graph LR
 
 *Figure 1. How the basis step and the inductive step pass truth to every integer n ≥ a*
 
-That mathematical induction is a valid method of proof is usually accepted as an **axiom**, and this is why it is called a principle instead of a theorem. It says the same thing as the following property of the integers, which is intuitively convincing.
-
-> **Key Point:** If a set $S$ of integers satisfies (1) $a \in S$ and (2) for every integer $k \ge a$, if $k \in S$ then $k+1 \in S$, then every integer $n \ge a$ belongs to $S$.
-
-To see that the two forms say the same thing, take $S$ to be the set of integers $n$ for which $P(n)$ holds.
+That mathematical induction is a valid method of proof is usually accepted as an **axiom**, and this is why it is called a principle instead of a theorem.
 
 ### 2.3 The Method of Proof by Mathematical Induction
 
@@ -500,8 +405,6 @@ To write $P(a)$, $P(k)$, and $P(k+1)$, copy $P(n)$ and replace every $n$ by $a$,
 ```math
 1 + 2 + \cdots + n = \frac{n(n+1)}{2}
 ```
-
-Before the proof, identify the property $P(n)$ precisely. Here $P(n)$ is the equation $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$ itself. Its subject is the sum of the integers from 1 to $n$ and its predicate says that this sum equals $\frac{n(n+1)}{2}$, so $P(n)$ is a sentence that is either true or false.
 
 **Proof (by mathematical induction).** Let $P(n)$ be the equation $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$.
 
@@ -534,7 +437,7 @@ Step (1) makes explicit that in a sum of consecutive integers the term just befo
 
 Since both the basis step and the inductive step have been proved, the principle of mathematical induction gives that $P(n)$ is true for every integer $n \ge 1$.
 
-There is also an intuitive way to obtain the same formula. Writing $S = 1 + 2 + \cdots + n$ backward gives $S = n + (n-1) + \cdots + 1$. Adding the two expressions term by term, each pair sums to $n + 1$ and there are $n$ pairs, so $2S = n(n+1)$, that is, $S = \frac{n(n+1)}{2}$. For the sum from 1 to 100, the 50 pairs $1 + 100$, $2 + 99$, ..., $50 + 51$ each sum to 101, so the total is $50 \cdot 101 = 5{,}050$.
+There is also an intuitive way to obtain the same formula. Writing $S = 1 + 2 + \cdots + n$ backward gives $S = n + (n-1) + \cdots + 1$. Adding the two expressions term by term, each pair sums to $n + 1$ and there are $n$ pairs, so $2S = n(n+1)$, that is, $S = \frac{n(n+1)}{2}$.
 
 > **Definition:** A sum whose number of terms depends on a variable is written in **closed form** once it has been shown to equal an expression that contains no ellipsis and no summation symbol.
 
@@ -598,8 +501,6 @@ Starting from the equation to be proved and deriving a true statement, however, 
 
 Reaching a true conclusion from a statement says nothing about whether the statement itself is true, since false statements can also lead to true conclusions. For instance, starting from the false statement $1 = 0$ and swapping the sides gives $0 = 1$; adding the two equations side by side gives $1 + 0 = 0 + 1$, that is, the true statement $1 = 1$.
 
-> **Caution:** An equation is not proved by taking it as true and arriving at a true statement; such an argument is invalid. In proofs of formulas by mathematical induction, both the basis step and the inductive step should use one of the two valid methods above.
-
 ### 2.7 Deducing Additional Formulas
 
 The geometric sum formula may be regarded as a whole family of formulas, one for every real number $r$ other than 1. For an integer $m \ge 3$, write two sums in closed form.
@@ -613,14 +514,6 @@ The geometric sum formula may be regarded as a whole family of formulas, one for
 
 Part (a) applies Theorem 5.2.2 with $r = 3$ and $n = m - 2$, and (b) factors $3^2$ out of every term and then uses (a). Checking with $m = 3$, (a) gives $1 + 3 = 4 = \frac{9 - 1}{2}$ and (b) gives $9 + 27 = 36 = 9 \cdot \frac{9 - 1}{2}$.
 
-The geometric sum formula can also be found by an intuitive argument. Let $S_n = 1 + r + r^2 + \cdots + r^n$; then $r S_n = r + r^2 + r^3 + \cdots + r^{n+1}$. Subtracting the two expressions cancels all the middle terms and gives the following.
-
-```math
-r S_n - S_n = (r + r^2 + \cdots + r^{n+1}) - (1 + r + \cdots + r^n) = r^{n+1} - 1
-```
-
-On the other hand, $r S_n - S_n = (r - 1) S_n$, so equating the right-hand sides and dividing by $r - 1 \ne 0$ gives $S_n = \frac{r^{n+1} - 1}{r - 1}$. This derivation is persuasive but less rigorous than the inductive proof, because it relies on claims about the form and cancellation of terms hidden in the ellipsis, and those claims cannot be checked term by term. Mathematical induction instead isolates the one step that the ellipsis conceals, the passage from the $`k`$th case to the $`(k+1)`$st, and confirms that step beyond doubt.
-
 ---
 
 <br>
@@ -631,29 +524,9 @@ The properties proved in Section 2 were all equations. This section applies math
 
 ### 3.1 A Coin Problem with 3-Cent and 5-Cent Coins
 
-Imagine a currency with no 1¢ coin but with a new 3¢ coin. Which amounts can then be paid exactly with 3¢ and 5¢ coins alone? Some amounts can be obtained as follows.
+Imagine a currency with no 1¢ coin but with a new 3¢ coin. Which amounts can then be paid exactly with 3¢ and 5¢ coins alone? For example, $8 = 3 + 5$, $9 = 3 + 3 + 3$, $10 = 5 + 5$, and $11 = 3 + 3 + 5$, so every amount from 8¢ through 11¢ can be made.
 
-| Amount | How to obtain it | Amount | How to obtain it |
-|:-----:|:-----|:-----:|:-----|
-| 3¢ | 3 | 12¢ | 3 + 3 + 3 + 3 |
-| 5¢ | 5 | 13¢ | 3 + 5 + 5 |
-| 8¢ | 3 + 5 | 14¢ | 3 + 3 + 3 + 5 |
-| 9¢ | 3 + 3 + 3 | 15¢ | 5 + 5 + 5 |
-| 10¢ | 5 + 5 | 16¢ | 3 + 3 + 5 + 5 |
-| 11¢ | 3 + 3 + 5 | 17¢ | 3 + 3 + 3 + 3 + 5 |
-
-*Table 5. Examples of amounts that can be made with 3¢ and 5¢ coins*
-
-The amounts 1¢, 2¢, 4¢, and 7¢ cannot be made, but from 8¢ on every amount seems possible. To show that the table can be continued indefinitely, it suffices to assume that $k$¢ can be made and show that $(k+1)$¢ can be made. The collection of coins worth $k$¢ either contains a 5¢ coin or does not.
-
-| Case | Coins removed | Coins added | Change in amount |
-|:-----|:-----|:-----|:-----|
-| At least one 5¢ coin is used | one 5¢ | two 3¢ | $-5 + 6 = +1$ |
-| No 5¢ coin is used and at least three 3¢ coins are used | three 3¢ | two 5¢ | $-9 + 10 = +1$ |
-
-*Table 6. The two coin replacements that turn k¢ into (k+1)¢*
-
-If no 5¢ coin is used, only 3¢ coins are used. Then if the amount is at least 8¢, the number of 3¢ coins is $\frac{k}{3} \ge \frac{8}{3} > 2$, so there are at least three of them and the second replacement is possible. Therefore, for every integer $k \ge 8$, if $k$¢ can be made then $(k+1)$¢ can be made. This is the inductive step, and the fact that 8¢ can be made with one 3¢ coin and one 5¢ coin is the basis step.
+The amounts 1¢, 2¢, 4¢, and 7¢ cannot be made, but from 8¢ on every amount seems possible. Mathematical induction proves this.
 
 **Proposition 5.3.1.** For every integer $n \ge 8$, $n$¢ can be obtained using 3¢ and 5¢ coins.
 
@@ -675,8 +548,6 @@ In either case $(k+1)$¢ can be obtained using 3¢ and 5¢ coins, so $P(k+1)$ is
 **Proposition 5.3.2.** For every integer $n \ge 0$, $2^{2n} - 1$ is divisible by 3.
 
 An integer $m$ is divisible by 3 if, and only if, $m = 3r$ for some integer $r$ (Chapter 4). For the first few values, $n = 1, 2, 3$ give $2^{2n} - 1 = 3, 15, 63$, all multiples of 3.
-
-The key to the proof is finding the relation between $2^{2(k+1)} - 1$ and $2^{2k} - 1$ of the inductive hypothesis. By the laws of exponents, $2^{2(k+1)} - 1 = 2^{2k+2} - 1 = 2^{2k} \cdot 2^2 - 1 = 2^{2k} \cdot 4 - 1$. Subtracting $2^{2k} - 1$ from it leaves $2^{2k} \cdot 4 - 1 - (2^{2k} - 1) = 2^{2k} \cdot 3$, a multiple of 3. Hence $2^{2k} \cdot 4 - 1 = 2^{2k} \cdot 3 + (2^{2k} - 1)$, and both terms on the right are divisible by 3, so their sum is divisible by 3.
 
 **Proof (by mathematical induction).** Let $P(n)$ be the sentence "$`2^{2n} - 1`$ is divisible by 3."
 
@@ -700,7 +571,7 @@ Step (1) uses the laws of exponents, (2) and (3) the laws of algebra, (4) substi
 
 **Proposition 5.3.3.** For every integer $n \ge 3$, $2n + 1 < 2^n$.
 
-For $n = 1$ the statement is $3 < 2$ and for $n = 2$ it is $5 < 4$, both false, so the basis is $n = 3$. In inequality proofs the inductive hypothesis can often be applied early. Applying the hypothesis $2k + 1 < 2^k$ to $2(k+1) + 1 = (2k + 1) + 2$ gives $2(k+1) + 1 < 2^k + 2$. The goal is a right-hand side of $2^{k+1}$, so what remains is to show $2^k + 2 < 2^{k+1}$, that is, $2 < 2^k$. This holds because $2^k \ge 8$ when $k \ge 3$.
+For $n = 1$ the statement is $3 < 2$ and for $n = 2$ it is $5 < 4$, both false, so the basis is $n = 3$.
 
 **Proof (by mathematical induction).** Let $P(n)$ be the inequality $2n + 1 < 2^n$.
 
@@ -772,10 +643,6 @@ Therefore every square of the $2^{k+1} \times 2^{k+1}$ board except the one orig
 
 *Figure 3. Dividing the board into four quadrants and placing one tromino at the center in the inductive step, with an 8×8 example*
 
-Part (a) of Figure 3 shows the construction of the inductive step: the black square is the removed square and the three red squares are the tromino placed at the center. Part (b) applies the same method again inside the quadrants to actually cover an $8 \times 8$ board; the dashed lines show the first division and the red tromino is the one placed at the center in the first stage.
-
-> **[Algorithms]** This proof is constructive: it also tells how to cover the board. Splitting a large board into four smaller boards of the same shape, covering each by the same method, and combining the results is what algorithms call divide and conquer. The inductive hypothesis corresponds to assuming that the smaller problems have already been solved.
-
 ---
 
 <br>
@@ -792,11 +659,9 @@ Part (a) of Figure 3 shows the construction of the inductive step: the black squ
 >
 > Then $P(n)$ is true for every integer $n \ge a$.
 
-The supposition in the inductive step, that $P(i)$ is true for each integer $i$ from $a$ through $k$, is called the **inductive hypothesis**. Equivalently, one may say that $P(a), P(a+1), \ldots, P(k)$ are all true. The principle is also known as the second principle of induction, the second principle of finite induction, and the **principle of complete induction**.
+The supposition in the inductive step, that $P(i)$ is true for each integer $i$ from $a$ through $k$, is called the **inductive hypothesis**. The principle is also known as the **principle of complete induction**.
 
-Any statement that can be proved by ordinary mathematical induction can be proved by strong mathematical induction. If, for an integer $k \ge b$, the truth of $P(k)$ alone implies the truth of $P(k+1)$, then certainly the truth of all of $P(a), \ldots, P(k)$ implies it too. Conversely, any statement that can be proved by strong mathematical induction can be proved by ordinary mathematical induction. Let the new property $Q(n)$ be "$`P(j)`$ is true for every integer $j$ with $a \le j \le n$," and apply ordinary mathematical induction to $Q(n)$ for $n \ge b$. The basis step of the strong principle is exactly $Q(b)$, and if $Q(k)$ is true, then $P(k+1)$ is true by the inductive step of the strong principle, so $Q(k+1)$ is true. Hence $Q(n)$ is true for every $n \ge b$, and since $Q(n)$ includes $P(n)$, $P(n)$ is true for every $n \ge a$.
-
-> **Note:** In principle the basis step could be dropped by demanding the inductive step for every integer $k \ge a - 1$: if $P(i)$ holds for each $i$ from $a$ through $k$, then $P(k+1)$ holds. For $k = a - 1$ no $i$ satisfies $a \le i \le a - 1$, so the hypothesis "$`P(i)`$ is true for each $i$ from $a$ through $a - 1$" is vacuously true, and the conditional statement alone delivers $P(a)$. In practice, though, the inductive argument frequently breaks down for $a \le k < b$, so the initial values are best checked separately in a basis step.
+Any statement that can be proved by ordinary mathematical induction can be proved by strong mathematical induction: if the truth of $P(k)$ alone implies the truth of $P(k+1)$, then the truth of all of $P(a), \ldots, P(k)$ implies it too. The converse also holds. Let the new property $Q(n)$ be "$`P(j)`$ is true for every integer $j$ with $a \le j \le n$." The basis step of the strong principle is $Q(b)$ and its inductive step derives $Q(k+1)$ from $Q(k)$, so a proof by strong induction is a proof of $Q(n)$ by ordinary mathematical induction.
 
 ### 4.2 Applying Strong Mathematical Induction
 
@@ -839,51 +704,9 @@ s_{k+1} &= 6 s_k - 5 s_{k-1} && \text{(1)} \\
 
 Step (1) is the definition of the sequence, and (2) applies the inductive hypothesis with $i = k$ and $i = k - 1$; since $0 \le k - 1 \le k$, both cases are covered by the inductive hypothesis. Step (3) multiplies out and uses $5 \cdot 5^{k-1} = 5^k$, (4) factors out $5^k$ and computes, and (5) is a law of exponents. Hence $P(k+1)$ is true and the statement holds.
 
-**Example 5.4.3 (A Sequence That Involves the Floor Function).** Define a sequence $a_1, a_2, a_3, \ldots$ as follows, where $\lfloor x \rfloor$ is the floor function of Chapter 4.
-
-```math
-a_1 = 0, \qquad a_2 = 2, \qquad a_k = 3 a_{\lfloor k/2 \rfloor} + 2 \quad (k \ge 3)
-```
-
-The next terms are as follows.
-
-```math
-\begin{aligned}
-a_3 &= 3 a_{\lfloor 3/2 \rfloor} + 2 = 3 a_1 + 2 = 3 \cdot 0 + 2 = 2 \\
-a_4 &= 3 a_{\lfloor 4/2 \rfloor} + 2 = 3 a_2 + 2 = 3 \cdot 2 + 2 = 8 \\
-a_5 &= 3 a_{\lfloor 5/2 \rfloor} + 2 = 3 a_2 + 2 = 8 \\
-a_6 &= 3 a_{\lfloor 6/2 \rfloor} + 2 = 3 a_3 + 2 = 3 \cdot 2 + 2 = 8 \\
-a_7 &= 3 a_{\lfloor 7/2 \rfloor} + 2 = 3 a_3 + 2 = 8
-\end{aligned}
-```
-
-So the first seven terms are $0, 2, 2, 8, 8, 8, 8$. The following proof shows that $a_n$ is even for every integer $n \ge 1$. Here $a_{k+1}$ depends not on the immediately preceding term but on a term whose subscript is about half as large, so strong induction is the right tool.
-
-**Proof (by strong mathematical induction).** Let $P(n)$ be the sentence "$`a_n`$ is even."
-
-**Basis step: show that $P(1)$ and $P(2)$ are true.** $a_1 = 0$ and $a_2 = 2$ are both even.
-
-**Inductive step: show that for every integer $k \ge 2$, if $P(i)$ for every $i$ from 1 through $k$, then $P(k+1)$.** Suppose that $k$ is an integer with $k \ge 2$ and, as the inductive hypothesis, that $a_i$ is even for each integer $i$ with $1 \le i \le k$. Since $k + 1 \ge 3$, the definition gives $a_{k+1} = 3 a_{\lfloor (k+1)/2 \rfloor} + 2$. Now if $k \ge 2$ then $\frac{k+1}{2} \ge \frac{3}{2}$, so $\lfloor \frac{k+1}{2} \rfloor \ge 1$, and if $k \ge 1$ then $\frac{k+1}{2} \le k$, so $\lfloor \frac{k+1}{2} \rfloor \le k$. Hence $a_{\lfloor (k+1)/2 \rfloor}$ is even by the inductive hypothesis. A product of an odd and an even integer is even, so $3 a_{\lfloor (k+1)/2 \rfloor}$ is even, and a sum of two even integers is even, so $3 a_{\lfloor (k+1)/2 \rfloor} + 2$ is even. That is, $a_{k+1}$ is even and $P(k+1)$ is true. Hence the statement holds.
-
-**Example 5.4.4 (The Number of Multiplications Needed to Multiply n Numbers).** A product of four numbers can be computed in several ways depending on how parentheses are placed. $((x_1 x_2) x_3) x_4$ multiplies $x_1$ and $x_2$, multiplies the result by $x_3$, and then multiplies that by $x_4$. $(x_1 x_2)(x_3 x_4)$ multiplies $x_1$ and $x_2$, multiplies $x_3$ and $x_4$, and then multiplies the two results. The order differs, but both use three multiplications. This generalizes as follows. First agree that a single number $x_1$ is a product with one factor and is computed with zero multiplications; this convention makes the extreme case work out naturally.
-
-**Proposition.** For every integer $n \ge 1$ and any $n$ numbers $x_1, x_2, \ldots, x_n$, each way of parenthesizing their product computes it with exactly $n - 1$ multiplications.
-
-**Proof (by strong mathematical induction).** Let $P(n)$ be the sentence of the proposition above.
-
-**Basis step: show that $P(1)$ is true.** By the convention, $x_1$ is a product computed with 0 multiplications, and $0 = 1 - 1$, so $P(1)$ is true.
-
-**Inductive step: show that for every integer $k \ge 1$, if $P(i)$ for every $i$ from 1 through $k$, then $P(k+1)$.** Suppose that $k$ is an integer with $k \ge 1$ and, as the inductive hypothesis, that for each integer $i$ from 1 through $k$ a product of $i$ numbers is computed with $i - 1$ multiplications no matter how the parentheses are placed. When parentheses are inserted to compute a product of $k + 1$ factors $x_1, \ldots, x_{k+1}$, some multiplication is performed last. Let $L$ be the left factor and $R$ the right factor of this final multiplication, and suppose $L$ is a product of $l$ factors and $R$ a product of $r$ factors; then $l + r = k + 1$, $1 \le l \le k$, and $1 \le r \le k$. By the inductive hypothesis, computing $L$ takes $l - 1$ multiplications and computing $R$ takes $r - 1$, and one final multiplication computes $L \cdot R$. Thus the total number of multiplications is
-
-```math
-(l - 1) + (r - 1) + 1 = (l + r) - 1 = (k + 1) - 1 = k
-```
-
-and $P(k+1)$ is true. Hence the proposition holds. For example, the final multiplication of $((x_1 x_2) x_3)(x_4 x_5)$ multiplies $(x_1 x_2) x_3$ by $x_4 x_5$; with $l = 3$ and $r = 2$, it uses $2 + 1 + 1 = 4$ multiplications.
-
 ### 4.3 Existence and Uniqueness of Binary Representations
 
-Strong mathematical induction proves a fact used frequently in computer science: every positive integer has a unique binary representation. The notation makes the proof look complicated, but the idea is simple. Suppose every integer below $n$ can be written in exactly one way as a sum of distinct powers of 2. Then a representation of $n$ comes from doubling the representation of $\frac{n}{2}$ (or of $\frac{n-1}{2}$ when $n$ is odd, in which case 1 is added after doubling).
+Strong mathematical induction proves a fact used frequently in computer science: every positive integer has a unique binary representation.
 
 **Theorem 5.4.1 (Existence and Uniqueness of Binary Integer Representations).** Every positive integer $n$ has a unique representation of the following form, where $r$ is a nonnegative integer, $c_r = 1$, and $c_j$ is 1 or 0 for each $j = 0, 1, 2, \ldots, r-1$.
 
@@ -891,34 +714,7 @@ Strong mathematical induction proves a fact used frequently in computer science:
 n = c_r \cdot 2^r + c_{r-1} \cdot 2^{r-1} + \cdots + c_2 \cdot 2^2 + c_1 \cdot 2 + c_0
 ```
 
-**Proof.** Existence and uniqueness are proved separately.
-
-**Existence (by strong mathematical induction).** Let $P(n)$ be the sentence "$`n`$ can be represented in the form above."
-
-**Basis step: show that $P(1)$ is true.** Let $r = 0$ and $c_0 = 1$. Then $1 = c_0 \cdot 2^0$, so 1 can be written in the required form.
-
-**Inductive step: show that for every integer $k \ge 1$, if $P(i)$ for every $i$ from 1 through $k$, then $P(k+1)$.** Suppose that $k$ is an integer with $k \ge 1$ and that each integer from 1 through $k$ can be written in the required form.
-
-- **Case 1 ($k + 1$ is even):** $\frac{k+1}{2}$ is an integer, and since $k \ge 1$, $1 \le \frac{k+1}{2} \le k$. By the inductive hypothesis, $\frac{k+1}{2} = c_r \cdot 2^r + \cdots + c_1 \cdot 2 + c_0$ (with $c_r = 1$ and every other $c_j$ equal to 0 or 1). Multiplying both sides by 2 gives $k + 1 = c_r \cdot 2^{r+1} + c_{r-1} \cdot 2^r + \cdots + c_1 \cdot 2^2 + c_0 \cdot 2$, a sum of powers of 2 with leading coefficient 1, other coefficients 0 or 1, and constant term 0, which is of the required form.
-- **Case 2 ($k + 1$ is odd):** Since $k + 1$ is an odd integer that is at least 2, $k + 1 \ge 3$, and $k$ is an even integer that is at least 2. So $\frac{k}{2}$ is an integer and $1 \le \frac{k}{2} \le k$. By the inductive hypothesis, $\frac{k}{2} = c_r \cdot 2^r + \cdots + c_1 \cdot 2 + c_0$; multiplying both sides by 2 and adding 1 gives $k + 1 = c_r \cdot 2^{r+1} + c_{r-1} \cdot 2^r + \cdots + c_0 \cdot 2 + 1$, which is also of the required form.
-
-In either case $k + 1$ can be written in the required form, so $P(k+1)$ is true. Hence the existence part holds.
-
-**Uniqueness (by contradiction).** Suppose that some positive integer $n$ has two different representations as a sum of distinct powers of 2. Delete from both sides every power that appears in both representations. Since the representations differ, at least one side still has terms. If only one side had terms, a positive sum would equal 0, a contradiction. So both sides have terms, and since the remaining powers on the two sides are different, the highest powers $2^r$ and $2^s$ on the two sides are also different. Without loss of generality suppose $r < s$; this gives the following equation, where each $c_i$ and each $d_i$ is 0 or 1.
-
-```math
-2^r + c_{r-1} \cdot 2^{r-1} + \cdots + c_1 \cdot 2 + c_0 = 2^s + d_{s-1} \cdot 2^{s-1} + \cdots + d_1 \cdot 2 + d_0
-```
-
-But each $c_i \le 1$, so by the formula for the sum of a geometric sequence (Theorem 5.2.2) and $r + 1 \le s$, the left-hand side satisfies
-
-```math
-2^r + c_{r-1} \cdot 2^{r-1} + \cdots + c_1 \cdot 2 + c_0 \le 2^r + 2^{r-1} + \cdots + 2 + 1 = 2^{r+1} - 1 < 2^{r+1} \le 2^s
-```
-
-while the right-hand side is at least $2^s$. Thus the left-hand side is smaller than the right-hand side, which contradicts the equation above. Therefore the supposition is false, and the binary representation of every positive integer is unique.
-
-The existence proof is the repeated division of Section 1.8 followed backward. For example, 38 is even, so the representation of $19$ is doubled. 19 is odd, so the representation of $9$ is doubled and 1 is added. Since $9 = 2^3 + 1$, $19 = 2 \cdot (2^3 + 1) + 1 = 2^4 + 2^1 + 2^0$ and $38 = 2 \cdot (2^4 + 2^1 + 2^0) = 2^5 + 2^2 + 2^1$. This agrees with $38_{10} = 100110_2$.
+**Proof sketch.** Existence is shown by strong mathematical induction. The basis is $1 = 1 \cdot 2^0$. Suppose every integer from 1 through $k$ has a representation of this form. If $k + 1$ is even, doubling the representation of $\frac{k+1}{2}$ gives a representation of $k + 1$; if $k + 1$ is odd, doubling the representation of $\frac{k}{2}$ and adding 1 does. Because $\frac{k+1}{2}$ and $\frac{k}{2}$ may differ from $k$, the proof needs strong induction, which assumes the property for all integers from 1 through $k$. Uniqueness is shown by contradiction: canceling the powers of 2 common to two different representations and comparing the sizes of the two sides with Theorem 5.2.2 gives a contradiction.
 
 ### 4.4 The Well-Ordering Principle for the Integers
 
@@ -928,42 +724,14 @@ At first sight the well-ordering principle for the integers has little in common
 
 When the context is clear, it is simply called the **well-ordering principle**. There are two conditions: $S$ must be nonempty, and $S$ must be bounded below, that is, some integer must be less than every element of $S$.
 
-```mermaid
-graph LR
-    O["Mathematical induction"] <--> S["Strong mathematical induction"]
-    S <--> W["Well-ordering principle"]
-    W <--> O
-```
-
-*Figure 4. The three mutually equivalent principles*
-
 **Example 5.4.5 (Finding Least Elements).** For each set, find the least element if there is one; if not, explain why the well-ordering principle is not violated.
 
 - **(a) The set of all positive real numbers.** There is no least element: if $x$ is a positive real number, then $\frac{x}{2}$ is a positive real number less than $x$. The well-ordering principle concerns sets of integers, and this set is not a set of integers, so there is no violation.
-- **(b) The set of all nonnegative integers $n$ such that $n^2 < n$.** No nonnegative integer satisfies the inequality: for $n = 0$, $0 < 0$ is false, and for $n \ge 1$, multiplying both sides of $n \ge 1$ by $n$ gives $n^2 \ge n$. So the set is empty and has no least element. The well-ordering principle concerns sets with at least one element, so there is no violation.
-- **(c) The set of all nonnegative integers of the form $46 - 7k$, where $k$ is an integer.** Values for several $k$ are shown in the following table.
+- **(b) The set of all nonnegative integers of the form $46 - 7k$, where $k$ is an integer.**
 
-| $k$ | $-3$ | $-2$ | $-1$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|:-----|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| $46 - 7k$ | 67 | 60 | 53 | 46 | 39 | 32 | 25 | 18 | 11 | 4 | $-3$ |
+Since $46 - 7k$ decreases as $k$ increases, $46 - 7k \le -3 < 0$ for $k \ge 7$ and $46 - 7k > 46$ for $k < 0$. So the elements of the set that are at most 46 are $46, 39, 32, 25, 18, 11, 4$, coming from $k = 0, 1, \ldots, 6$, and the least element is 4, at $k = 6$. In other words, subtracting 7 from 46 six times leaves 4, the least nonnegative integer obtained by repeatedly subtracting 7. That is, 6 is the quotient and 4 is the remainder of the division of 46 by 7.
 
-*Table 7. Values of 46 − 7k for various integers k*
-
-Since $46 - 7k$ decreases as $k$ increases, $46 - 7k \le -3 < 0$ for $k \ge 7$ and $46 - 7k \ge 46$ for $k \le 0$. So the elements of the set are $46, 39, 32, 25, 18, 11, 4$, coming from $k = 0, 1, \ldots, 6$, and the least element is 4, at $k = 6$. In other words, subtracting 7 from 46 six times leaves 4, the least nonnegative integer obtained by repeatedly subtracting 7. That is, 6 is the quotient and 4 is the remainder of the division of 46 by 7.
-
-In general, when an integer $n$ is divided by a positive integer $d$, the remainder $r$ is the smallest nonnegative value among the integers $n - dk$. This observation drives the following proof that a quotient and a remainder exist, and a short argument for their uniqueness is added at the end.
-
-**Quotient-remainder theorem (existence part).** For any integer $n$ and any positive integer $d$, there exist integers $q$ and $r$ such that $n = dq + r$ and $0 \le r < d$.
-
-**Proof (by the well-ordering principle).** Let $S$ be the set of all nonnegative integers of the form $n - dk$, where $k$ is an integer.
-
-1. **$S$ is nonempty.** If $n \ge 0$, then $n - 0 \cdot d = n \ge 0$, so $n \in S$. If $n < 0$, then $n - nd = n(1 - d)$, and since $n < 0$ and $d$ is a positive integer, $1 - d \le 0$, so $n(1 - d) \ge 0$ and $n - nd \in S$.
-2. **$S$ has a least element $r$.** $S$ is a set of integers with at least one element, all of which are greater than $-1$, so by the well-ordering principle it has a least element $r$. Every element of $S$ has the form $n - dk$, so $n - dq = r$ for some integer $q$. Adding $dq$ to both sides gives $n = dq + r$.
-3. **$0 \le r < d$.** Since $r \in S$, $r \ge 0$. Suppose $r \ge d$. Then $n - d(q+1) = n - dq - d = r - d \ge 0$, so $n - d(q+1)$ is an element of $S$ smaller than $r$. This contradicts the fact that $r$ is the least element of $S$, so $r < d$.
-
-Therefore there exist integers $q$ and $r$ with $n = dq + r$ and $0 \le r < d$. These $q$ and $r$ are also unique. If $n = dq_1 + r_1 = dq_2 + r_2$ with $0 \le r_1 < d$ and $0 \le r_2 < d$, then $d(q_1 - q_2) = r_2 - r_1$ and $-d < r_2 - r_1 < d$. Now $d(q_1 - q_2)$ is a multiple of $d$, and if $q_1 \ne q_2$ its absolute value would be at least $d$, contradicting $-d < r_2 - r_1 < d$. Hence $q_1 = q_2$, and then $r_2 - r_1 = d \cdot 0 = 0$, so $r_1 = r_2$.
-
-Another consequence of the well-ordering principle is that a strictly decreasing sequence of nonnegative integers is finite. That is, if $r_1, r_2, r_3, \ldots$ is a sequence of nonnegative integers with $r_i > r_{i+1}$ for every $i \ge 1$, then the sequence is a finite sequence. The set of all its terms is nonempty and all its elements are greater than $-1$, so by the well-ordering principle it has a least element $r_k$. If there were a next term $r_{k+1}$, then because the sequence is strictly decreasing, $r_{k+1} < r_k$, contradicting the minimality of $r_k$. So $r_k$ is the final term. Computer scientists rely on this fact to show that an algorithm stops after finitely many steps; Section 5 gives examples.
+In general, when an integer $n$ is divided by a positive integer $d$, the remainder $r$ is the smallest nonnegative value among the integers $n - dk$. Taking $k = -\lvert n \rvert$ gives $n - dk = n + d\lvert n \rvert \ge 0$, so the set of such nonnegative integers is nonempty, and all its elements are greater than $-1$, so by the well-ordering principle it has a least element $r$. If $r \ge d$, then $r - d$ would be a smaller element of the same set, a contradiction, so $r < d$. This is why the quotient and remainder of the quotient-remainder theorem (Chapter 4) exist.
 
 ---
 
@@ -975,38 +743,15 @@ Another consequence of the well-ordering principle is that a strictly decreasing
 
 When should a computer program be called correct? Every program is written for a particular job, for instance finding the mean or median of some numbers, preparing a payroll, or putting names in alphabetical order. In this section a program is **correct** when, for every set of input data of the kind its documentation allows, it produces exactly the output that its documentation promises.
 
-In practice, programs are developed partly by reasoning and partly by experiment. Removing every syntax error (a keyword typed as `ik` instead of `if`, an undeclared variable, a reserved word used as a variable name, and the like) still leaves the possibility of logical errors that make the output wrong. A common check is to run the program on test inputs whose answers are known in advance, often including deliberately extreme cases. Yet most programs accept infinitely many inputs, or so many that they cannot all be tried, so testing alone can never guarantee that a program is correct on every input. For this reason, since a 1967 paper by Robert W. Floyd, much research has gone into methods for proving programs correct while they are being written. This section describes the general shape of such proofs and their central tool, the loop invariant, and from here on speaks of algorithms rather than programs.
-
 An algorithm is meant to turn a given initial state into a desired final state, and each of these states can be described by a predicate about the input and output variables.
 
 > **Definition:** The **pre-condition** of an algorithm is the predicate that describes its initial state.
 
 > **Definition:** The **post-condition** of an algorithm is the predicate that describes its final state.
 
-| Algorithm | Pre-condition | Post-condition |
-|:-----|:-----|:-----|
-| Computing a product of nonnegative integers | The input variables $m$ and $n$ are nonnegative integers | The output variable $p$ equals $mn$ |
-| Dividing one positive integer by another to get a quotient and a remainder | The input variables $a$ and $b$ are positive integers | The output variables $q$ and $r$ are integers with $a = bq + r$ and $0 \le r < b$ |
-| Sorting a one-dimensional array of real numbers | The input variable `A[1], A[2], ..., A[n]` holds real numbers in a one-dimensional array | The output variable `B[1], B[2], ..., B[n]` holds the same real numbers as `A[1], ..., A[n]` in a one-dimensional array, arranged so that `B[i]` $\le$ `B[j]` whenever $i \le j$ |
+For example, for an algorithm that computes the product of two nonnegative integers, the pre-condition is "the input variables $m$ and $n$ are nonnegative integers" and the post-condition is "the output variable $p$ equals $mn$."
 
-*Table 8. Pre-conditions and post-conditions of some typical algorithms*
-
-To prove an algorithm correct is to show that whenever the input variables satisfy the pre-condition, executing the statements of the algorithm makes the post-condition true. To do this, the statements of the algorithm are divided into sections, and **assertions** about the current state of the variables are inserted at strategically chosen points.
-
-```mermaid
-graph TD
-    A1["[Assertion 1: pre-condition of the algorithm]"] --> S1["{algorithm statements}"]
-    S1 --> A2["[Assertion 2]"]
-    A2 --> S2["{algorithm statements}"]
-    S2 --> D["..."]
-    D --> AK1["[Assertion k − 1]"]
-    AK1 --> SK["{algorithm statements}"]
-    SK --> AK["[Assertion k: post-condition of the algorithm]"]
-```
-
-*Figure 5. Structure of an algorithm with assertions inserted between its statements*
-
-Each pair of successive assertions is treated as the pre-condition and post-condition of the statements between them. For each $i = 1, 2, \ldots, k - 1$, one proves that if Assertion $i$ is true and all statements between Assertion $i$ and Assertion $i+1$ are executed, then Assertion $i+1$ is true. Once all these proofs are done, Assertion $k$ is known to be true. Since Assertion 1 is the pre-condition of the algorithm and Assertion $k$ is its post-condition, one concludes that the whole algorithm is correct with respect to its pre-condition and post-condition.
+To prove an algorithm correct is to show that whenever the input variables satisfy the pre-condition, executing the statements of the algorithm makes the post-condition true. A predicate asserted about the state of the variables at some point of an algorithm, such as a pre-condition or a post-condition, is called an **assertion**.
 
 ### 5.2 Loop Invariants
 
@@ -1021,16 +766,6 @@ while (G)
 end while
 [Post-condition for the loop]
 ```
-
-```mermaid
-flowchart TD
-    P["Pre-condition for the loop"] --> G{"Is the guard G true?"}
-    G -->|"yes"| B["Execute the loop body once"]
-    B --> G
-    G -->|"no"| Q["Post-condition for the loop"]
-```
-
-*Figure 6. Execution flow of a while loop that repeats its body while the guard is true*
 
 > **Definition:** A loop is **correct** with respect to its pre- and post-conditions if, and only if, every time the loop starts with variables satisfying its pre-condition and stops after finitely many steps, the variables at that point satisfy its post-condition.
 
@@ -1047,17 +782,9 @@ Suppose a loop invariant has two further features: (1) it holds before the first
 - **III. Eventual falsity of guard:** Once the loop has iterated some finite number of times, the guard $G$ is false.
 - **IV. Correctness of the post-condition:** If $N$ is the smallest number of iterations after which $G$ is false and $I(N)$ is true, then at that point the algorithm variables have the values required by the post-condition of the loop.
 
-**Proof.** Assume that the predicate $I(n)$ satisfies properties I-IV. Properties I and II are the basis step and inductive step needed to prove the following statement.
-
-```math
-\text{For every integer } n \ge 0, \text{ if the while loop iterates } n \text{ times, then } I(n) \text{ is true.}
-```
-
-So by the principle of mathematical induction this statement is true. By property III, the guard $G$ eventually becomes false; let $N$ be the number of iterations performed by then. Since $I(n)$ is true after the $`n`$th iteration for every $n \ge 0$, $I(N)$ is true after the $`N`$th iteration. That is, after the $`N`$th iteration the guard is false and $I(N)$ is true. This is the hypothesis of property IV, which is a conditional statement. Property IV is true by assumption and its hypothesis is true as just shown, so by modus ponens its conclusion is also true. That is, after execution of the loop the values of all algorithm variables are as specified in the post-condition for the loop.
+**Proof.** Properties I and II are the basis step and the inductive step of a proof by mathematical induction on $n$ of the statement "for every integer $n \ge 0$, if the loop iterates $n$ times, then $I(n)$ is true." By property III the guard $G$ becomes false after some $`N`$th iteration, and $I(N)$ is true at that point. This is the hypothesis of property IV, so after the loop the algorithm variables have the values specified in the post-condition for the loop.
 
 Choosing a good loop invariant takes skill and is a topic for more advanced study. A second difficulty is that running an algorithm takes time: a variable keeps its name while its value changes from step to step. To distinguish the value of a variable just before a statement is executed from its value just after, the subscripts old and new are attached to the variable name. For example, $`\text{product}_{\text{old}}`$ is the value just before the statement and $`\text{product}_{\text{new}}`$ is the value just after.
-
-> **[Algorithms]** Algorithms courses use loop invariants to show the correctness of iterative algorithms such as insertion sort and binary search. They usually show that the invariant is true before the first iteration (initialization), that one iteration preserves it (maintenance), and that the invariant gives the desired result when the loop ends (termination); these correspond to properties I, II, and IV of the theorem above. Property III, that the loop actually stops, is checked separately.
 
 ### 5.3 Correctness of a Loop to Compute a Product
 
@@ -1094,124 +821,6 @@ Similarly, before statement 2, $i_{\text{old}} = k$, so after it $i_{\text{new}}
 **III. Eventual falsity of guard.** The guard $G$ is $i \ne m$, and $m$ is a nonnegative integer. By I and II, for every integer $n \ge 0$, if the loop iterates $n$ times then $i = n$ and $\text{product} = nx$. So after $m$ iterations $i = m$, and $G$ becomes false.
 
 **IV. Correctness of the post-condition.** Suppose that after $N$ iterations $G$ is false and $I(N)$ is true. Since $G$ is false, $i = m$, and since $I(N)$ is true, $i = N$ and $\text{product} = Nx$. Therefore $m = i = N$ and $\text{product} = mx$, so the post-condition holds.
-
-Tracing the execution with $m = 3$ and $x = 1.5$ shows that the values after each iteration satisfy the invariant.
-
-| Iterations $n$ | `i` | `product` | $I(n)$ | Guard $i \ne m$ |
-|:-----:|:-----:|:-----:|:-----:|:-----:|
-| 0 | 0 | 0 | true | true |
-| 1 | 1 | 1.5 | true | true |
-| 2 | 2 | 3.0 | true | true |
-| 3 | 3 | 4.5 | true | false |
-
-*Table 9. Trace of the product loop with m = 3 and x = 1.5*
-
-### 5.4 Correctness of the Division Algorithm
-
-The division algorithm takes a nonnegative integer $a$ and a positive integer $d$ and computes nonnegative integers $q$ and $r$ with $a = dq + r$ and $0 \le r < d$. It repeatedly subtracts $d$ from $a$ until what is left is less than $d$; the number of subtractions is the quotient and what is left is the remainder. Initially the variables `r` and `q` are introduced with `r = a` and `q = 0`. The crucial loop is the following.
-
-```text
-[Pre-condition: a is a nonnegative integer
- and d is a positive integer, r = a, and q = 0.]
-while (r ≥ d)
-    1. r := r - d
-    2. q := q + 1
-end while
-[Post-condition: q and r are nonnegative integers
- with the property that a = qd + r and 0 ≤ r < d.]
-```
-
-The loop invariant and the guard are the following.
-
-```math
-I(n): \; r = a - nd \ge 0 \text{ and } n = q, \qquad G: \; r \ge d
-```
-
-**Proof (by the loop invariant theorem).**
-
-**I. Basis property.** $I(0)$ is "$`r = a - 0 \cdot d \ge 0`$ and $q = 0$." By the pre-condition, $r = a$, $a \ge 0$, and $q = 0$, and since $a = a - 0 \cdot d$, it follows that $r = a - 0 \cdot d \ge 0$. Hence $I(0)$ is true before the first iteration.
-
-**II. Inductive property.** Suppose $k$ is a nonnegative integer such that $G \wedge I(k)$ is true before an iteration. Since $G$ is true, $r \ge d$ and the loop is entered. Since $I(k)$ is true, $r = a - kd \ge 0$ and $k = q$. So before statements 1 and 2 are executed, $r_{\text{old}} \ge d$, $r_{\text{old}} = a - kd$, and $q_{\text{old}} = k$. Executing statements 1 and 2 gives the following.
-
-```math
-r_{\text{new}} = r_{\text{old}} - d = (a - kd) - d = a - (k+1)d, \qquad q_{\text{new}} = q_{\text{old}} + 1 = k + 1
-```
-
-In addition, since $r_{\text{old}} \ge d$ before the execution, $r_{\text{new}} = r_{\text{old}} - d \ge d - d = 0$. Putting the three facts together, after the iteration $r_{\text{new}} \ge 0$, $r_{\text{new}} = a - (k+1)d$, and $q_{\text{new}} = k + 1$, so $I(k+1)$ is true.
-
-**III. Eventual falsity of guard.** The guard $G$ is $r \ge d$. Each iteration reduces $r$ by $d$ yet leaves $r$ nonnegative. So the values of $r$ form a strictly decreasing sequence of nonnegative integers, which by the result of Section 4.4 (the well-ordering principle) is finite and has a smallest value $r_{\min}$. Then $r_{\min} < d$: if $r_{\min} \ge d$, the loop would iterate once more and produce a new, smaller value $r_{\min} - d$, contradicting the fact that $r_{\min}$ is the smallest value obtained by iterating the loop. Hence as soon as $r = r_{\min}$ is computed, $r < d$ and the guard $G$ is false.
-
-**IV. Correctness of the post-condition.** Suppose that for some nonnegative integer $N$, $G$ is false and $I(N)$ is true. Then $r < d$, $r = a - Nd$, $r \ge 0$, and $q = N$. Substituting $q = N$ gives $r = a - qd$, and adding $qd$ to both sides gives $a = qd + r$. Combining the two inequalities gives $0 \le r < d$. These are the values of $q$ and $r$ specified in the post-condition, which completes the proof.
-
-A trace with $a = 19$ and $d = 5$ is as follows; the last row gives $19 = 3 \cdot 5 + 4$.
-
-| Iterations $n$ | `r` | `q` | $r = a - nd$ | Guard $r \ge d$ |
-|:-----:|:-----:|:-----:|:-----:|:-----:|
-| 0 | 19 | 0 | $19 - 0 \cdot 5 = 19$ | true |
-| 1 | 14 | 1 | $19 - 1 \cdot 5 = 14$ | true |
-| 2 | 9 | 2 | $19 - 2 \cdot 5 = 9$ | true |
-| 3 | 4 | 3 | $19 - 3 \cdot 5 = 4$ | false |
-
-*Table 10. Trace of the division loop with a = 19 and d = 5*
-
-### 5.5 Correctness of the Euclidean Algorithm
-
-The Euclidean algorithm takes integers $A$ and $B$ with $A > B \ge 0$ and computes their greatest common divisor. First come the definition and the two lemmas needed for the correctness proof.
-
-> **Definition:** The **greatest common divisor** $\gcd(a, b)$ of integers $a$ and $b$ that are not both zero is the integer $d$ that satisfies the following two conditions. (1) $d \mid a$ and $d \mid b$. (2) For every integer $c$, if $c \mid a$ and $c \mid b$, then $c \le d$.
-
-**Lemma 4.10.1.** If $r$ is a positive integer, then $\gcd(r, 0) = r$. Since $r$ divides itself and every positive integer divides 0, $r$ is a common divisor of $r$ and 0. No integer larger than $r$ can divide $r$, so no common divisor is larger than $r$.
-
-**Lemma 4.10.2.** If $a$ and $b$ are integers that are not both zero, and $q$ and $r$ are integers with $a = bq + r$, then $\gcd(a, b) = \gcd(b, r)$. If $c$ is a common divisor of $a$ and $b$, then $c$ also divides $r = a - bq$, so $c$ is a common divisor of $b$ and $r$. Conversely, if $c$ is a common divisor of $b$ and $r$, then $c$ also divides $a = bq + r$, so $c$ is a common divisor of $a$ and $b$. The two pairs have the same set of common divisors, so they have the same greatest common divisor.
-
-The algorithm repeatedly uses Lemma 4.10.2 in the form $\gcd(A, B) = \gcd(B, r)$, where $r$ is the remainder of $A$ divided by $B$, and when the remainder becomes 0 it obtains the answer by Lemma 4.10.1. Just before the loop, variables `a`, `b`, and `r` are introduced with `a = A`, `b = B`, and `r = B`.
-
-```text
-[Pre-condition: A and B are integers
- with A > B ≥ 0, a = A, b = B, r = B.]
-while (b ≠ 0)
-    1. r := a mod b
-    2. a := b
-    3. b := r
-end while
-[Post-condition: a = gcd(A, B).]
-```
-
-Statement 1 stores the remainder of `a` divided by `b` in `r`, and statements 2 and 3 replace the pair `(a, b)` by `(b, r)`. The loop invariant and the guard are the following.
-
-```math
-I(n): \; \gcd(a, b) = \gcd(A, B) \text{ and } 0 \le b < a, \qquad G: \; b \ne 0
-```
-
-**Proof (by the loop invariant theorem).**
-
-**I. Basis property.** $I(0)$ is "$`\gcd(A, B) = \gcd(a, b)`$ and $0 \le b < a$." By the pre-condition, $a = A$, $b = B$, $r = B$, and $0 \le B < A$. Hence $\gcd(A, B) = \gcd(a, b)$, and since $0 \le B < A$, $b = B$, and $a = A$, it follows that $0 \le b < a$. Therefore $I(0)$ is true.
-
-**II. Inductive property.** Suppose $k$ is a nonnegative integer such that $G \wedge I(k)$ is true before an iteration. Since $G$ is true, $b_{\text{old}} \ne 0$ and the loop is entered. Since $I(k)$ is true, the following holds immediately before statement 1 is executed.
-
-```math
-\gcd(a_{\text{old}}, b_{\text{old}}) = \gcd(A, B), \qquad 0 \le b_{\text{old}} < a_{\text{old}} \qquad \text{(i)}
-```
-
-After statement 1, $r_{\text{new}} = a_{\text{old}} \bmod b_{\text{old}}$. By the quotient-remainder theorem, $a_{\text{old}} = b_{\text{old}} \cdot q + r_{\text{new}}$ for some integer $q$, and $0 \le r_{\text{new}} < b_{\text{old}}$ (ii). Since $b_{\text{old}} \ne 0$, Lemma 4.10.2 gives $\gcd(a_{\text{old}}, b_{\text{old}}) = \gcd(b_{\text{old}}, r_{\text{new}})$, and together with (i), $\gcd(b_{\text{old}}, r_{\text{new}}) = \gcd(A, B)$ (iii). Executing statements 2 and 3 gives $a_{\text{new}} = b_{\text{old}}$ and $b_{\text{new}} = r_{\text{new}}$ (iv). Substituting (iv) into (iii) gives $\gcd(a_{\text{new}}, b_{\text{new}}) = \gcd(A, B)$, and substituting (iv) into the inequality of (ii) gives $0 \le b_{\text{new}} < a_{\text{new}}$. Hence $I(k+1)$ is true after the iteration.
-
-**III. Eventual falsity of guard.** Each value of $b$ obtained by iterating the loop is nonnegative and less than the previous value of $b$, because the new $b$ is a remainder of division by the previous $b$. So by the well-ordering principle there is a least value $b_{\min}$. In fact $b_{\min} = 0$: if $b_{\min} \ne 0$, the guard would be true and the loop would iterate once more, computing a remainder $r$ less than $b_{\min}$ and changing $b$ to that value, contradicting the minimality of $b_{\min}$. Hence the guard is false immediately after the iteration in which $b_{\min}$ is computed.
-
-**IV. Correctness of the post-condition.** Suppose that for some nonnegative integer $N$, $G$ is false and $I(N)$ is true. Since $G$ is false, $b = 0$; since $I(N)$ is true, $\gcd(a, b) = \gcd(A, B)$, and $0 \le b < a$ makes $a$ a positive integer. Substituting $b = 0$ gives $\gcd(a, 0) = \gcd(A, B)$, and by Lemma 4.10.1, $\gcd(a, 0) = a$, so $a = \gcd(A, B)$.
-
-A trace with $A = 330$ and $B = 156$ is as follows. Each row's pair comes from dividing the previous row's pair; for example, $330 = 156 \cdot 2 + 18$, so the pair in the second row is $(156, 18)$.
-
-| Iterations $n$ | `a` | `b` | $\gcd(a, b)$ | Guard $b \ne 0$ |
-|:-----:|:-----:|:-----:|:-----:|:-----:|
-| 0 | 330 | 156 | 6 | true |
-| 1 | 156 | 18 | 6 | true |
-| 2 | 18 | 12 | 6 | true |
-| 3 | 12 | 6 | 6 | true |
-| 4 | 6 | 0 | 6 | false |
-
-*Table 11. Trace of the Euclidean algorithm loop with A = 330 and B = 156*
-
-When the loop ends, $a = 6$, so $\gcd(330, 156) = 6$. That $\gcd(a, b) = 6$ is maintained in every row is what the invariant means.
 
 ---
 
@@ -1262,33 +871,6 @@ b_2 &= 3 b_1 = 3 \cdot 1 = 3, & b_3 &= 3 b_2 = 3 \cdot 3 = 9, & b_4 &= 3 b_3 = 3
 
 Thus $a$ begins $2, 6, 18, 54, \ldots$ and $b$ begins $1, 3, 9, 27, \ldots$.
 
-**Example 5.6.4 (Showing That a Sequence Given by an Explicit Formula Satisfies a Recurrence Relation).** The **Catalan numbers**, which bear the name of the Belgian mathematician Eugène Catalan, turn up in a surprisingly wide range of problems in discrete mathematics. For each integer $n \ge 1$ they are defined as follows.
-
-```math
-C_n = \frac{1}{n+1} \binom{2n}{n}
-```
-
-The first three terms are $C_1 = \frac{1}{2} \binom{2}{1} = \frac{1}{2} \cdot 2 = 1$, $C_2 = \frac{1}{3} \binom{4}{2} = \frac{1}{3} \cdot 6 = 2$, and $C_3 = \frac{1}{4} \binom{6}{3} = \frac{1}{4} \cdot 20 = 5$. The following proof shows that the sequence satisfies the recurrence relation $C_k = \frac{4k - 2}{k + 1} C_{k-1}$ for every integer $k \ge 2$. Substituting $k$ and $k - 1$ for $n$ in the explicit formula gives the following.
-
-```math
-C_k = \frac{1}{k+1} \binom{2k}{k}, \qquad C_{k-1} = \frac{1}{(k-1)+1} \binom{2(k-1)}{k-1} = \frac{1}{k} \binom{2k-2}{k-1}
-```
-
-Begin with the right-hand side of the recurrence relation and rewrite it until it becomes the left-hand side. For each integer $k \ge 2$, the following holds.
-
-```math
-\begin{aligned}
-\frac{4k-2}{k+1} C_{k-1} &= \frac{4k-2}{k+1} \left[ \frac{1}{k} \binom{2k-2}{k-1} \right] && \text{(1)} \\
-&= \frac{2(2k-1)}{k+1} \cdot \frac{1}{k} \cdot \frac{(2k-2)!}{(k-1)!\,(2k-2-(k-1))!} && \text{(2)} \\
-&= \frac{1}{k+1} \cdot (2(2k-1)) \cdot \frac{(2k-2)!}{(k(k-1)!)\,(k-1)!} && \text{(3)} \\
-&= \frac{1}{k+1} \cdot (2(2k-1)) \cdot \frac{1}{k!\,(k-1)!} \cdot (2k-2)! \cdot \frac{1}{2} \cdot \frac{1}{k} \cdot 2k && \text{(4)} \\
-&= \frac{1}{k+1} \cdot \frac{2}{2} \cdot \frac{1}{k!} \cdot \frac{1}{(k-1)!\,k} \cdot (2k)(2k-1)(2k-2)! && \text{(5)} \\
-&= \frac{1}{k+1} \cdot \frac{(2k)!}{k!\,k!} = \frac{1}{k+1} \binom{2k}{k} = C_k && \text{(6)}
-\end{aligned}
-```
-
-Step (1) substitutes the expression for $C_{k-1}$, and (2) writes $4k - 2 = 2(2k - 1)$ and applies the formula for n choose r. Step (3) rearranges the factors and uses $2k - 2 - (k - 1) = k - 1$, and (4) writes $k(k-1)! = k!$ and multiplies by the factor $\frac{1}{2} \cdot \frac{1}{k} \cdot 2k$, whose value is 1. Step (5) rearranges the factors again, and (6) uses $(k-1)! \cdot k = k!$, $\frac{2}{2} = 1$, and $2k(2k-1)(2k-2)! = (2k)!$, then applies the formula for n choose r and the definition of $C_k$.
-
 ### 6.2 Thinking Recursively
 
 Recursion is a fundamental idea in computer science. A recursive solution splits a problem into smaller problems of the same kind, chosen so that repeating the split eventually produces problems small enough to solve directly, and so that the answers to the smaller problems can be combined into an answer to the original one.
@@ -1299,7 +881,7 @@ The hard part of a recursive solution is seeing how answers to smaller instances
 
 ### 6.3 The Tower of Hanoi
 
-In 1883 the French mathematician Édouard Lucas invented a puzzle called the **Tower of Hanoi**. Disks of different sizes with holes in their centers are piled on one of three poles in order of decreasing size. All disks must be transferred to another pole, one disk per move, and a disk may never rest on a smaller one. The directions to the puzzle told of a legend in which temple priests were moving a tower of 64 golden disks by these rules, and the world would end when they finished. If the disks are moved as efficiently as possible, how many moves are needed to move 64 disks?
+In 1883 the French mathematician Édouard Lucas invented a puzzle called the **Tower of Hanoi**. Disks of different sizes with holes in their centers are piled on one of three poles in order of decreasing size. All disks must be transferred to another pole, one disk per move, and a disk may never rest on a smaller one. If the disks are moved as efficiently as possible, how many moves are needed to move 64 disks?
 
 Thinking recursively gives an elegant and efficient solution. Suppose that the most efficient way to move a tower of $k - 1$ disks from one pole to another by the rules is already known. Then the most efficient way to move a tower of $k$ disks from pole A to the target pole C is as follows.
 
@@ -1307,24 +889,15 @@ Thinking recursively gives an elegant and efficient solution. Suppose that the m
 2. **Step 2:** Move the bottom disk from pole A to pole C.
 3. **Step 3:** Move the top $k - 1$ disks from pole B to pole C. If $k > 2$, this step also requires several moves.
 
-![Figure 7. The four positions of the recursive method for moving k disks from pole A to pole C](../../images/Ch05_Tower-of-Hanoi.png)
+![Figure 4. The four positions of the recursive method for moving k disks from pole A to pole C](../../images/Ch05_Tower-of-Hanoi.png)
 
-*Figure 7. The four positions of the recursive method for moving k disks from pole A to pole C*
+*Figure 4. The four positions of the recursive method for moving k disks from pole A to pole C*
 
-In Figure 7 the red disk is the bottom disk and the blue disks form the tower of the top $k - 1$ disks. Position (a) is the initial position, (b) is after moving the $k - 1$ disks from A to B, (c) is after moving the bottom disk from A to C, and (d) is after moving the $k - 1$ disks from B to C.
+In Figure 4 the red disk is the bottom disk and the blue disks form the tower of the top $k - 1$ disks. Position (a) is the initial position, (b) is after moving the $k - 1$ disks from A to B, (c) is after moving the bottom disk from A to C, and (d) is after moving the $k - 1$ disks from B to C.
 
 This sequence of moves is the most efficient for the following reason. To move the bottom disk of a tower of $k$ disks, all of the top $k - 1$ disks must first be moved out of the way to a third pole. So moving the tower from A to C requires moving the top $k - 1$ disks as a whole at least twice: once to clear them off the bottom disk so that it can move, and once to stack them back on top after the bottom disk has reached C. Routing the bottom disk from A to C by way of B would force the top $k - 1$ disks to be moved as a whole at least twice more, which only adds moves. Therefore the minimum sequence of moves must go from position (a) through (b) and (c) to (d).
 
-```mermaid
-graph TD
-    T["k disks: A → C"] --> L["k − 1 disks: A → B<br>(minimum moves for k − 1 disks)"]
-    T --> M["bottom disk: A → C<br>(1 move)"]
-    T --> R["k − 1 disks: B → C<br>(minimum moves for k − 1 disks)"]
-```
-
-*Figure 8. The problem of moving k disks split into two smaller problems of the same form and one move*
-
-Now express the observation as a sequence. The crucial step in solving this problem is to define the sequence symbolically. For each integer $n \ge 1$, let $m_n$ be the minimum number of moves needed to transfer a tower of $n$ disks from one pole to another. The value $m_n$ does not depend on the labels of the poles: moving $n$ disks from A to C takes the same minimum number of moves as moving them from A to B. It also does not depend on how many larger disks lie below the top $n$, as long as those stay in place while the top $n$ are moved, because the disks below are all larger, so the top disks can be moved as if the lower disks were not there.
+Now express the observation as a sequence. For each integer $n \ge 1$, let $m_n$ be the minimum number of moves needed to transfer a tower of $n$ disks from one pole to another. The value $m_n$ does not depend on the labels of the poles, and it does not change when larger disks stay in place below the disks being moved.
 
 Going from position (a) to (b) takes $m_{k-1}$ moves, from (b) to (c) takes 1 move, and from (c) to (d) takes $m_{k-1}$ moves, so the following holds.
 
@@ -1338,18 +911,9 @@ The initial condition comes from the definition of the sequence. One move suffic
 \text{(1)} \; m_k = 2 m_{k-1} + 1 \quad (k \ge 2, \text{ recurrence relation}), \qquad \text{(2)} \; m_1 = 1 \quad (\text{initial condition})
 ```
 
-The next five terms are $m_2 = 2 \cdot 1 + 1 = 3$, $m_3 = 2 \cdot 3 + 1 = 7$, $m_4 = 2 \cdot 7 + 1 = 15$, $m_5 = 2 \cdot 15 + 1 = 31$, and $m_6 = 2 \cdot 31 + 1 = 63$. The seven moves for three disks are written out below; disk 1 is the smallest and disk 3 the largest.
+The next five terms are $m_2 = 2 \cdot 1 + 1 = 3$, $m_3 = 2 \cdot 3 + 1 = 7$, $m_4 = 2 \cdot 7 + 1 = 15$, $m_5 = 2 \cdot 15 + 1 = 31$, and $m_6 = 2 \cdot 31 + 1 = 63$.
 
-| Move | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|:-----|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| Disk | 1 | 2 | 1 | 3 | 1 | 2 | 1 |
-| Poles | A → C | A → B | C → B | A → C | B → A | B → C | A → C |
-
-*Table 12. Minimum moves for transferring three disks from pole A to pole C*
-
-The first three moves are Step 1, moving two disks from A to B ($m_2 = 3$ moves); the fourth move is Step 2, moving the bottom disk; and the last three moves are Step 3, moving two disks from B to C ($m_2 = 3$ moves).
-
-Returning to the legend, if the priests move one disk per second, the end of the world comes after $m_{64}$ seconds. Continuing the computation above gives $m_{64} = 18{,}446{,}744{,}073{,}709{,}551{,}615 \approx 1.844674 \times 10^{19}$ seconds. Taking a year as 365.25 days to account for leap years, a year has $60 \cdot 60 \cdot 24 \cdot 365.25 = 31{,}557{,}600$ seconds, so this is about $5.84542 \times 10^{11}$ years, or about 584.5 billion years. Repeated substitution in the recurrence relation gives the explicit formula $m_n = 2^n - 1$, whose correctness can be proved by mathematical induction (Self-Check Question 8).
+Repeated substitution in the recurrence relation gives the explicit formula $m_n = 2^n - 1$, whose correctness can be proved by mathematical induction (Self-Check Question 8). Moving 64 disks therefore takes $m_{64} = 2^{64} - 1 \approx 1.84 \times 10^{19}$ moves.
 
 ### 6.4 The Fibonacci Numbers
 
@@ -1378,7 +942,7 @@ To answer Fibonacci's question, compute $F_2$ through $F_{12}$ in turn. For exam
 |:-----|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 | $F_n$ | 1 | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 | 89 | 144 | 233 |
 
-*Table 13. The Fibonacci numbers F_0 through F_12*
+*Table 3. The Fibonacci numbers F_0 through F_12*
 
 So when the twelfth month ends there are 233 pairs, that is, 466 rabbits.
 
@@ -1398,79 +962,7 @@ So the sequence $A_0, A_1, A_2, \ldots$ is completely specified as follows. The 
 \text{(1)} \; A_k = (1.04) \cdot A_{k-1} \quad (k \ge 1, \text{ recurrence relation}), \qquad \text{(2)} \; A_0 = 100{,}000 \quad (\text{initial condition})
 ```
 
-Repeated substitution gives the following; each year's amount is the previous year's amount times 1.04.
-
-| $n$ (years) | 0 | 1 | 2 | 3 | ... | 19 | 20 | 21 |
-|:-----|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| $A_n$ (dollars) | 100,000.00 | 104,000.00 | 108,160.00 | 112,486.40 | ... | 210,684.92 | 219,112.31 | 227,876.81 |
-
-*Table 14. Yearly amounts in an account with 4% interest compounded annually (rounded to the cent)*
-
-For example, $A_1 = 1.04 \cdot 100{,}000 = 104{,}000$, $A_2 = 1.04 \cdot 104{,}000 = 108{,}160$, and $A_3 = 1.04 \cdot 108{,}160 = 112{,}486.40$; continuing the same computation, the amount on the twenty-first birthday is $A_{21} \approx 227{,}876.81$ dollars. As in the example of Section 3.4, mathematical induction shows that $A_n = 100{,}000 \cdot (1.04)^n$.
-
-**Example 5.6.8 (Compound Interest with Compounding Several Times a Year).** When an annual interest rate $i$ is compounded $m$ times per year, the interest rate per period is $\frac{i}{m}$. For instance, if 3%, that is, 0.03, annual interest is compounded quarterly, the rate per quarter is $\frac{0.03}{4} = 0.0075$. Assuming no additional deposits or withdrawals, let $P_k$ be the balance at the end of the $`k`$th period for each integer $k \ge 1$; the interest earned during the $`k`$th period is $P_{k-1} \cdot \frac{i}{m}$, and the following holds.
-
-```math
-P_k = P_{k-1} + P_{k-1} \left( \frac{i}{m} \right) = P_{k-1} \left( 1 + \frac{i}{m} \right)
-```
-
-If 10,000 dollars is deposited at 3% compounded quarterly, then $P_0 = 10{,}000$ and the recurrence relation is $P_k = (1.0075) \cdot P_{k-1}$ $(k \ge 1)$. The amount after one year, that is, after four quarters, is found by repeated substitution.
-
-```math
-\begin{aligned}
-P_1 &= 1.0075 \cdot 10{,}000.00 = 10{,}075.00 \\
-P_2 &= 1.0075 \cdot 10{,}075.00 \approx 10{,}150.56 \\
-P_3 &\approx 1.0075 \cdot 10{,}150.56 \approx 10{,}226.69 \\
-P_4 &\approx 1.0075 \cdot 10{,}226.69 \approx 10{,}303.39
-\end{aligned}
-```
-
-So after one year the account holds about 10,303.39 dollars. The relative growth of the balance over one year is called the **annual percentage yield (APY)**, and the APY of this account is as follows. Because interest is also earned on the interest added each quarter, the APY is slightly larger than the nominal annual rate of 3%.
-
-```math
-\frac{10{,}303.39 - 10{,}000}{10{,}000} \approx 0.03034 = 3.034\%
-```
-
-### 6.6 Recursive Definitions of Sum and Product
-
-Addition and multiplication are **binary operations**: each one combines exactly two numbers at a time. To give sums and products of three or more numbers a precise meaning, recursion is used.
-
-> **Definition:** **Recursive definitions of sum and product.** Given a positive integer $n$ and numbers $a_1, a_2, \ldots, a_n$, the summation $\sum_{i=1}^{n} a_i$ and the product $\prod_{i=1}^{n} a_i$ from $i = 1$ to $n$ of the $a_i$ are defined as follows.
-
-```math
-\sum_{i=1}^{1} a_i = a_1, \quad \sum_{i=1}^{n} a_i = \left( \sum_{i=1}^{n-1} a_i \right) + a_n \; (n > 1); \qquad \prod_{i=1}^{1} a_i = a_1, \quad \prod_{i=1}^{n} a_i = \left( \prod_{i=1}^{n-1} a_i \right) \cdot a_n \; (n > 1)
-```
-
-The definitions also fix the order in which a sum or product of three or more numbers is evaluated, as in the following example.
-
-```math
-\sum_{i=1}^{4} a_i = \left( \sum_{i=1}^{3} a_i \right) + a_4 = \left( \left( \sum_{i=1}^{2} a_i \right) + a_3 \right) + a_4 = ((a_1 + a_2) + a_3) + a_4
-```
-
-Together with mathematical induction, these recursive definitions make it possible to prove many properties of finite sums and products in general. The following proves part 1 of Theorem 5.1.1 for the case $m = 1$.
-
-**Example 5.6.9 (A Sum of Sums).** For any positive integer $n$, if $a_1, \ldots, a_n$ and $b_1, \ldots, b_n$ are real numbers, then the following holds.
-
-```math
-\sum_{i=1}^{n} (a_i + b_i) = \sum_{i=1}^{n} a_i + \sum_{i=1}^{n} b_i
-```
-
-**Proof (by mathematical induction).** Let $P(n)$ be the equation above (for any real numbers $a_1, \ldots, a_n$ and $`b_1, \ldots, b_n`$); mathematical induction on $n$ shows that $P(n)$ is true for every integer $n \ge 1$.
-
-**Basis step: show that $P(1)$ is true.** By definition of summation, $\sum_{i=1}^{1} (a_i + b_i) = a_1 + b_1$, and also by definition, $a_1 + b_1 = \sum_{i=1}^{1} a_i + \sum_{i=1}^{1} b_i$. Hence $P(1)$ is true.
-
-**Inductive step: show that for every integer $k \ge 1$, if $P(k)$ then $P(k+1)$.** Suppose that $k$ is an integer with $k \ge 1$, that $a_1, \ldots, a_{k+1}$ and $b_1, \ldots, b_{k+1}$ are real numbers, and that the inductive hypothesis $\sum_{i=1}^{k} (a_i + b_i) = \sum_{i=1}^{k} a_i + \sum_{i=1}^{k} b_i$ is true. Transform the left-hand side into the right-hand side.
-
-```math
-\begin{aligned}
-\sum_{i=1}^{k+1} (a_i + b_i) &= \sum_{i=1}^{k} (a_i + b_i) + (a_{k+1} + b_{k+1}) && \text{(1)} \\
-&= \left( \sum_{i=1}^{k} a_i + \sum_{i=1}^{k} b_i \right) + (a_{k+1} + b_{k+1}) && \text{(2)} \\
-&= \left( \sum_{i=1}^{k} a_i + a_{k+1} \right) + \left( \sum_{i=1}^{k} b_i + b_{k+1} \right) && \text{(3)} \\
-&= \sum_{i=1}^{k+1} a_i + \sum_{i=1}^{k+1} b_i && \text{(4)}
-\end{aligned}
-```
-
-Step (1) is the definition of summation, (2) the inductive hypothesis, (3) the associative and commutative laws of addition, and (4) the definition of summation again. The last expression is the right-hand side of $P(k+1)$, so $P(k+1)$ is true. Hence the equation holds for every positive integer $n$.
+Repeated substitution gives $A_1 = 1.04 \cdot 100{,}000 = 104{,}000$, $A_2 = 1.04 \cdot 104{,}000 = 108{,}160$, and $A_3 = 1.04 \cdot 108{,}160 = 112{,}486.40$; continuing the same computation, the amount on the twenty-first birthday is $A_{21} \approx 227{,}876.81$ dollars. As in the example of Section 3.4, mathematical induction shows that $A_n = 100{,}000 \cdot (1.04)^n$.
 
 ---
 
@@ -1483,9 +975,7 @@ Step (1) is the definition of summation, (2) the inductive hypothesis, (3) the a
 | Statement | Judgment and Reason |
 |:-----|:-----|
 | Mathematical induction is inductive reasoning that conjectures a general principle from many observed cases. | **F.** Mathematical induction is a deductive method of proof that derives the conclusion logically from the basis step and the inductive step. Observing cases is used only to make conjectures. |
-| The inductive step assumes the statement to be proved, "for every $n \ge a$, $P(n)$." | **F.** The inductive step proves a conditional statement: it assumes $P(k)$ for one particular but arbitrarily chosen $k \ge a$ and shows $P(k+1)$. |
 | If only the inductive step is proved and the basis step is false, no conclusion follows. | **T.** A property such as $P(n)$: $n = n + 1$ satisfies the inductive step but is false for every $n$. Without a first domino that falls, nothing falls. |
-| Substituting $n = 1$ into $1^2 + 2^2 + \cdots + n^2$ gives $1^2 + 2^2 + 3^2 + \cdots + 1^2$. | **F.** The expression is a sum starting at $1^2$ and ending at $n^2$, so for $n = 1$ it is just $1^2$. |
 | A statement that can be proved by strong mathematical induction can also be proved by ordinary mathematical induction. | **T.** Apply ordinary induction to $Q(n)$: "$`P(j)`$ for every $j$ with $a \le j \le n$." The three principles (ordinary induction, strong induction, well-ordering) are equivalent. |
 | The set of all positive real numbers has no least element, so it is a counterexample to the well-ordering principle. | **F.** The well-ordering principle concerns nonempty sets of integers that are bounded below. The set of positive real numbers is not a set of integers. |
 | Of the four properties in the loop invariant theorem, I and II alone guarantee that the loop satisfies its post-condition. | **F.** I and II only show, by induction on the number of iterations, that the invariant is maintained. Property III, that the loop terminates, and IV, that the invariant yields the post-condition at termination, are also needed. |
@@ -1510,22 +1000,18 @@ Step (1) is the definition of summation, (2) the inductive hypothesis, (3) the a
 | n choose r | The number of subsets of size $r$ of a set with $n$ elements, $\binom{n}{r} = \frac{n!}{r!(n-r)!}$. |
 | Binary conversion by repeated division | Reading the remainders of repeated division by 2 from the last one gives the binary representation. |
 | Mathematical induction | If $P(a)$ is true and $P(k) \Rightarrow P(k+1)$ for every $k \ge a$, then $P(n)$ is true for every $n \ge a$. |
-| Basis step and inductive step | The basis step shows $P(a)$, and the inductive step derives $P(k+1)$ from the inductive hypothesis $P(k)$. |
 | Sum of the first n integers | $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$. |
 | Sum of a geometric sequence | For $r \ne 1$, $\sum_{i=0}^{n} r^i = \frac{r^{n+1} - 1}{r - 1}$. |
 | Proving an equality | Transform both sides to the same quantity or one side into the other; deriving a true statement from the conclusion is invalid. |
-| Applications of induction | Induction proves many kinds of statements, such as coin problems, divisibility, inequalities, formulas for recursive sequences, and tromino coverings. |
 | Strong mathematical induction | The basis step shows $P(a), \ldots, P(b)$, and the inductive step assumes all of $P(a), \ldots, P(k)$ to show $P(k+1)$. |
 | Existence and uniqueness of binary representation | Every positive integer is uniquely a sum of powers of 2 with leading coefficient 1 and coefficients 0 or 1. |
 | Well-ordering principle for the integers | A nonempty set of integers that is bounded below has a least element; the principle is equivalent to both forms of induction. |
-| Finiteness of decreasing sequences | A strictly decreasing sequence of nonnegative integers is finite, which is used to prove that algorithms terminate. |
 | Pre-condition and post-condition | Predicates describing the initial and final states of an algorithm. |
 | Loop invariant theorem | If the basis property, inductive property, eventual falsity of guard, and correctness of the post-condition hold, the loop is correct. |
-| Invariant of the Euclidean algorithm | The property $\gcd(a, b) = \gcd(A, B)$ and $0 \le b < a$ is maintained by every iteration, so $a = \gcd(A, B)$ when $b = 0$. |
 | Recurrence relation and initial conditions | The recurrence relation defines each term from earlier terms, and the initial conditions fix the first terms, determining the sequence uniquely. |
 | Tower of Hanoi | The minimum number of moves satisfies $m_k = 2m_{k-1} + 1$ with $m_1 = 1$, and $m_n = 2^n - 1$. |
 | Fibonacci numbers | Defined by $F_k = F_{k-1} + F_{k-2}$ with $F_0 = F_1 = 1$; the rabbit problem's answer is $F_{12} = 233$ pairs. |
-| Compound interest | The amount on deposit is modeled by the recurrence $P_k = P_{k-1}(1 + \frac{i}{m})$ with growth factor $1 + \frac{i}{m}$. |
+| Compound interest | With interest rate $i$ per period, the amount on deposit is modeled by the recurrence $A_k = (1 + i) A_{k-1}$ with growth factor $1 + i$. |
 
 ---
 

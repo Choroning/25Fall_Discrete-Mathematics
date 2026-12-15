@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 >
 > Discrete Mathematics with Applications, Epp, Ch 12
 
@@ -139,8 +139,6 @@ graph LR
 
 *Figure 1. The path graph P₄ seen as a structure for the vocabulary {E}*
 
-The relational database of Section 1.4 of Chapter 8 is also a structure. A table is a relation whose arity is its number of columns, and the whole database is a finite structure with several such relations. A query posed to the database can be seen as a formula asking about that structure (Section 2.4).
-
 ### 1.5 Truth of a Sentence in a Structure
 
 That a sentence $\varphi$ is true in a structure $\mathcal{A}$ is defined recursively, following the construction of formulas. To handle formulas with free variables, a **variable assignment** $s$, which assigns an element of the domain to each variable, is used along the way. $\mathcal{A} \models \varphi[s]$ is read "$`\mathcal{A}`$ satisfies $\varphi$ under the assignment $s$."
@@ -239,16 +237,6 @@ That there is a one-to-one correspondence between the domains (same cardinality)
 
 Most structures that mathematics has long studied, such as $(\mathbf{Z}; +, 0)$ or $(\mathbf{R}; <)$, are infinite structures. In contrast, most structures dealt with in computer science are finite structures. Graphs, databases, strings (Section 3.2), and arrangements of blocks in a Tarski world given as inputs to algorithms all have finite domains. Among infinite structures, those whose domains are countably infinite ($\mathbf{Z}$, $`\mathbf{Q}`$) are further distinguished from those whose domains are uncountable ($`\mathbf{R}`$) (Section 4 of Chapter 7).
 
-| Structure | Size of the domain |
-|:-----|:-----|
-| The graph $P_4$ of Figure 1 | Finite (4) |
-| Boolean algebra $(\lbrace 0, 1 \rbrace; +, \cdot, 0, 1)$ | Finite (2) |
-| Addition modulo $n$, $`(\lbrace 0, 1, \ldots, n - 1 \rbrace; +_n, 0)`$ | Finite ($`n`$) |
-| $(\mathbf{Z}^{\text{nonneg}}; <)$, $(\mathbf{Z}; <)$, $(\mathbf{Q}; <)$ | Countably infinite |
-| $(\mathbf{R}; <)$ | Uncountable |
-
-*Table 5. Examples of finite and infinite structures*
-
 ### 2.2 Sentences That Can Be True Only in Infinite Structures
 
 Some sentences can never be true in a finite structure. The models of such sentences are necessarily infinite structures.
@@ -278,8 +266,6 @@ $(\mathbf{Z}; <)$ is a model of $\sigma$. A finite structure, however, cannot be
 
 > **Key Point:** Because the pigeonhole principle holds in finite structures, there can be no function that is one-to-one but not onto and no endlessly increasing chain of elements. Sentences describing such situations can be true only in infinite structures.
 
-> **Note:** The German mathematician Richard Dedekind used the property above in reverse to define infinite sets [2]: a set $A$ is called infinite if some one-to-one function from $A$ to itself is not onto. The example above shows that a finite set has no such function, that is, a set that is infinite in this sense is also infinite in the sense of Chapter 7.
-
 ### 2.3 Sentences About the Number of Elements
 
 Even with an empty vocabulary, equality alone can express sentences about the number of elements in the domain. For a positive integer $n$, let $\lambda_n$ be the following sentence.
@@ -303,7 +289,7 @@ With $\lambda_n$, various size conditions can be expressed.
 | Exactly $n$ elements | $\lambda_n \wedge \sim\lambda_{n+1}$ |
 | The domain is infinite | The set of sentences $\lbrace \lambda_1, \lambda_2, \lambda_3, \ldots \rbrace$ |
 
-*Table 6. Sentences expressing conditions on the number of elements*
+*Table 5. Sentences expressing conditions on the number of elements*
 
 As the last row shows, the infinite structures are defined not as the models of one sentence but as the models of the infinite set of sentences $\lbrace \lambda_1, \lambda_2, \ldots \rbrace$. What about the opposite property, "the domain is finite"? That the number of elements is a particular $n$ can be expressed as in the third row of the table, but there is no sentence that is true in every finite structure and false in every infinite structure. Showing this uses the following theorem of first-order logic.
 
@@ -317,15 +303,14 @@ The compactness theorem is a basic theorem of first-order logic, and its proof i
 
 A slight modification of the same argument shows that there is not even a set of sentences whose models are exactly the finite structures. "Infinite" can be expressed by a set of sentences, but "finite" cannot be expressed even by a set of sentences.
 
-> **Note:** Many properties cannot be expressed in first-order logic even over finite structures. For example, there is no sentence in the empty vocabulary (equality only) or in $\lbrace < \rbrace$ expressing "the number of elements is even," and no sentence in the vocabulary $\lbrace E \rbrace$ expressing "the graph is connected" (Section 1.5 of Chapter 10) [3]. Such results are proved with a tool called the Ehrenfeucht-Fraïssé game. A first-order sentence can grasp only a fixed number of elements with its quantifiers, so it cannot express properties that count all the elements or follow arbitrarily long paths.
+> **Note:** Many properties cannot be expressed in first-order logic even over finite structures. For example, there is no sentence in the empty vocabulary (equality only) or in $\lbrace < \rbrace$ expressing "the number of elements is even," and no sentence in the vocabulary $\lbrace E \rbrace$ expressing "the graph is connected" (Section 1.5 of Chapter 10) [2]. Such results are proved with a tool called the Ehrenfeucht-Fraïssé game. A first-order sentence can grasp only a fixed number of elements with its quantifiers, so it cannot express properties that count all the elements or follow arbitrarily long paths.
 
 ### 2.4 Logic on Finite Structures
 
-The field that studies the properties of logic with the domain restricted to finite structures is called **finite model theory** [4]. Narrowing the scope to finite structures changes some of the properties that hold when infinite structures are included.
+The field that studies the properties of logic with the domain restricted to finite structures is called **finite model theory** [3]. Narrowing the scope to finite structures changes some of the properties that hold when infinite structures are included.
 
 - **The compactness theorem fails.** Every finite subset of the set of sentences $\lbrace \lambda_1, \lambda_2, \lambda_3, \ldots \rbrace$ of Section 2.3 has a finite model (a finite structure with as many elements as the largest index), but the whole set has no finite model.
-- **The sentences that are always true in finite structures cannot all be listed mechanically.** If the vocabulary contains at least one relation symbol of arity 2 or more, the set of sentences true in every finite structure cannot be enumerated completely by any algorithm, which is called Trakhtenbrot's theorem [3]. For vocabularies with only relation symbols of arity 1, this problem can be decided by an algorithm. This contrasts with Gödel's completeness theorem [1], by which the sentences true in every structure can be enumerated by a proof system.
-- **Finite structures are distinguished up to isomorphism by sentences.** For a finite structure $\mathcal{A}$ for a finite vocabulary, one can write a single sentence that is true only in the structures isomorphic to $\mathcal{A}$: writing the elements of the domain as $a_1, \ldots, a_n$, put inside $\exists x_1 \cdots \exists x_n$ the conditions that the $x_i$ are distinct and every element is one of them, together with a conjunction listing in terms of the $x_i$ all the relations that hold and do not hold among the elements (including the values of function symbols). Hence if two finite structures satisfy the same sentences, they are isomorphic [4]. What happens with $(\mathbf{Q}; <)$ and $(\mathbf{R}; <)$ in Section 1.6 does not happen with finite structures.
+- **Finite structures are distinguished up to isomorphism by sentences.** For a finite structure $\mathcal{A}$ for a finite vocabulary, one can write a single sentence that is true only in the structures isomorphic to $\mathcal{A}$: writing the elements of the domain as $a_1, \ldots, a_n$, put inside $\exists x_1 \cdots \exists x_n$ the conditions that the $x_i$ are distinct and every element is one of them, together with a conjunction listing in terms of the $x_i$ all the relations that hold and do not hold among the elements (including the values of function symbols). Hence if two finite structures satisfy the same sentences, they are isomorphic [3]. What happens with $(\mathbf{Q}; <)$ and $(\mathbf{R}; <)$ in Section 1.6 does not happen with finite structures.
 
 Finite structures are also important because they can be inputs to algorithms. Given a finite structure $\mathcal{A}$ with $n$ elements and a fixed sentence $\varphi$, whether $\mathcal{A} \models \varphi$ can be computed directly from the definition in Table 2. Each quantifier becomes one loop that substitutes the elements of the domain in turn. For example, the sentence $`\exists x\, \forall y\, (x = y \vee E(x, y))`$, "some vertex is joined to every other vertex," is decided in a graph by the following double loop. The graph is assumed to be stored as the adjacency matrix of Section 2 of Chapter 10, so that $E(x, y)$ can be checked in constant time.
 
@@ -340,9 +325,9 @@ for each vertex x:                  # ∃x : true if any succeeds
 return false
 ```
 
-The number of checks of $E(x, y)$ is at most $n^2$. In general, a sentence with $k$ nested quantifiers can be decided with $O(n^k)$ checks (Section 2 of Chapter 11), so every property expressible by a fixed first-order sentence can be decided in polynomial time [3].
+The number of checks of $E(x, y)$ is at most $n^2$. In general, a sentence with $k$ nested quantifiers can be decided with $O(n^k)$ checks (Section 2 of Chapter 11), so every property expressible by a fixed first-order sentence can be decided in polynomial time [2].
 
-> **[Databases]** A relational database is a finite structure, relational algebra has the same expressive power as domain-independent first-order formulas, and the basic queries of SQL are built on it. The query "students who take every course" asks for the $s$ satisfying $`\text{Student}(s) \wedge \forall c\, (\text{Course}(c) \to \text{Takes}(s, c))`$, and a database system turns such formulas into operations such as joins and selections and computes them efficiently [3].
+> **[Databases]** A relational database is a finite structure, relational algebra has the same expressive power as domain-independent first-order formulas, and the basic queries of SQL are built on it. The query "students who take every course" asks for the $s$ satisfying $`\text{Student}(s) \wedge \forall c\, (\text{Course}(c) \to \text{Takes}(s, c))`$, and a database system turns such formulas into operations such as joins and selections and computes them efficiently [2].
 
 ### 2.5 Expressing Computational Complexity with Logic: Fagin's Theorem
 
@@ -352,7 +337,7 @@ As seen in Sections 2.3 and 2.4, first-order logic expresses only some of the pr
 \exists R\, \exists G\, \exists B\, \Big[ \forall x\, \big(R(x) \vee G(x) \vee B(x)\big) \wedge \forall x\, \forall y\, \Big( E(x, y) \to \sim\big(R(x) \wedge R(y)\big) \wedge \sim\big(G(x) \wedge G(y)\big) \wedge \sim\big(B(x) \wedge B(y)\big) \Big) \Big]
 ```
 
-In 1974, Ronald Fagin proved that a property of finite structures belongs to the class NP of Section 5.5 of Chapter 11 if, and only if, it can be expressed by a sentence of existential second-order logic [5]. This is called **Fagin's theorem**. The leading existential quantifiers correspond to "guessing a solution," and the first-order part that follows corresponds to "verifying the guessed solution in polynomial time." This result, which defines a complexity class by expressive power of logic alone, without machines or time, started the field called descriptive complexity.
+In 1974, Ronald Fagin proved that a property of finite structures belongs to the class NP of Section 5.5 of Chapter 11 if, and only if, it can be expressed by a sentence of existential second-order logic [4]. This is called **Fagin's theorem**. The leading existential quantifiers correspond to "guessing a solution," and the first-order part that follows corresponds to "verifying the guessed solution in polynomial time." This result, which defines a complexity class by expressive power of logic alone, without machines or time, started the field called descriptive complexity.
 
 ---
 
@@ -398,7 +383,7 @@ The domain is the set of positions of the characters, $<$ is the order of the po
 | $P_a(i)$ | True | False | False | True |
 | $P_b(i)$ | False | True | True | False |
 
-*Table 7. The word structure of the string abba*
+*Table 6. The word structure of the string abba*
 
 Sentences now express properties of strings, and the set of all strings satisfying a sentence is a language.
 
@@ -409,8 +394,6 @@ $abba$ satisfies both sentences. The set of all strings satisfying the first sen
 
 > **Caution:** Because the domain of a structure must be nonempty (Section 1.3), no word structure corresponds to the null string $\lambda$. When languages are handled through word structures, $\lambda$ is treated separately.
 
-> **Note:** The logic that also allows quantifiers over **sets** of positions in word structures is called monadic second-order logic. In 1960, Julius Richard Büchi proved that the languages definable by sentences of monadic second-order logic are exactly the regular languages of Section 3.6 [6]. This means that the logic of finite structures and finite automata treat the same objects in different languages.
-
 ### 3.3 Definition of a Finite-State Automaton
 
 A vending machine changes its state according to the total amount of money inserted, and dispenses a drink when the total reaches the price. What the vending machine remembers is not every coin inserted so far but only its current state. A finite-state automaton is the mathematical definition of such a machine, which has finitely many states and whose next state is determined by the current state and input alone. A computer with $n$ bits of memory also has at most $2^n$ states, so it can be described as a finite-state automaton with a very large number of states.
@@ -419,7 +402,7 @@ A vending machine changes its state according to the total amount of money inser
 
 $N(s, a) = t$ means "reading the symbol $a$ in state $s$ moves to state $t$." Because $N$ is a function, the next state is determined uniquely for each state and each symbol. In this sense the machine is also called a **deterministic** finite-state automaton.
 
-> **Note:** The textbook writes the input alphabet as $I$ and gives no separate symbol to the set of accepting states. Many sources write the same five components as $(Q, \Sigma, \delta, q_0, F)$, where $Q$ is the set of states and $\delta$ is the next-state function (transition function) [7].
+> **Note:** The textbook writes the input alphabet as $I$ and gives no separate symbol to the set of accepting states. Many sources write the same five components as $(Q, \Sigma, \delta, q_0, F)$, where $Q$ is the set of states and $\delta$ is the next-state function (transition function) [5].
 
 A finite-state automaton is represented in two ways. A **transition diagram** is a picture that draws states as circles and accepting states as double circles, with one arrow pointing to the initial state and, for each $N(s, a) = t$, an arrow labeled $a$ from $s$ to $t$. A **next-state table** is a table whose rows are the states and whose columns are the input symbols, with the next state written in each cell.
 
@@ -441,7 +424,7 @@ graph LR
 | → $s_e$ (accepting) | $s_e$ | $s_o$ |
 | $s_o$ | $s_o$ | $s_e$ |
 
-*Table 8. Next-state table of the finite-state automaton A₁ (the arrow marks the initial state)*
+*Table 7. Next-state table of the finite-state automaton A₁ (the arrow marks the initial state)*
 
 ### 3.4 Computation and Acceptance
 
@@ -459,7 +442,7 @@ Two automata that accept the same language are called **equivalent**. Inputting 
 |:-----|:-----|:-----|:-----|:-----|:-----|
 | State | $s_e$ | $s_o$ | $s_o$ | $s_e$ | $s_o$ |
 
-*Table 9. State changes of the finite-state automaton A₁ on input 1011*
+*Table 8. State changes of the finite-state automaton A₁ on input 1011*
 
 The last state $s_o$ is not an accepting state, so $1011$ is not accepted. Indeed, $1011$ contains three 1s. That $L(A_1) = L_1$ can be proved by mathematical induction on $|w|$ (Section 2 of Chapter 5) applied to "$`N^*(s_0, w) = s_e`$ if, and only if, the number of 1s in $w$ is even."
 
@@ -483,7 +466,7 @@ graph LR
 | $1101$ | $t_0 \xrightarrow{1} t_0 \xrightarrow{1} t_0 \xrightarrow{0} t_1 \xrightarrow{1} t_2$ | Accepted |
 | $0110$ | $t_0 \xrightarrow{0} t_1 \xrightarrow{1} t_2 \xrightarrow{1} t_0 \xrightarrow{0} t_1$ | Not accepted |
 
-*Table 10. Computations of the finite-state automaton A₂ on two strings*
+*Table 9. Computations of the finite-state automaton A₂ on two strings*
 
 ### 3.5 Designing an Automaton: Binary Numbers Divisible by 3
 
@@ -497,7 +480,7 @@ If $v$ is the number represented by the string read so far, then after reading t
 | $r_1$ | $r_2$ | $r_0$ |
 | $r_2$ | $r_1$ | $r_2$ |
 
-*Table 11. Next-state table of the finite-state automaton A₃ that accepts binary numbers divisible by 3*
+*Table 10. Next-state table of the finite-state automaton A₃ that accepts binary numbers divisible by 3*
 
 ```mermaid
 graph LR
@@ -530,7 +513,7 @@ $L_1$, $L_2$, and the language of binary strings representing multiples of 3 are
 
 > **Key Point:** **Theorem (Kleene's Theorem).** A language $L$ is accepted by some finite-state automaton if, and only if, $L$ is defined by some regular expression.
 
-The proof of this theorem uses **nondeterministic finite-state automata**, which may have several next states or none. Nondeterministic finite-state automata look more powerful than deterministic ones, but the subset construction, which treats a set of states as a single state, builds a deterministic finite-state automaton accepting the same language, so the range of languages they accept is the same [8].
+The proof of this theorem uses **nondeterministic finite-state automata**, which may have several next states or none. Nondeterministic finite-state automata look more powerful than deterministic ones, but the subset construction, which treats a set of states as a single state, builds a deterministic finite-state automaton accepting the same language, so the range of languages they accept is the same [6].
 
 Regular languages are closed under set operations. This property is also used in Section 4 to show that a language is not regular.
 
@@ -544,7 +527,7 @@ For example, the product automaton of $A_1$ (2 states) and $A_2$ (3 states) has 
 
 > **[Compilers]** The lexical analyzer of a compiler describes the forms of tokens such as identifiers, numbers, and reserved words with regular expressions, turns those regular expressions into finite-state automata following the construction of Kleene's theorem, and finds tokens by reading the source code one character at a time. The automata of several tokens are joined into one nondeterministic finite-state automaton and then turned into a deterministic one by the subset construction.
 
-> **Note:** Among the finite-state automata accepting the same regular language, the one with the fewest states is unique except for the names of its states. Section 12.3 of the textbook covers how to find such a minimal automaton by grouping states into equivalence classes of an equivalence relation on states (Section 3 of Chapter 8) [7].
+> **Note:** Among the finite-state automata accepting the same regular language, the one with the fewest states is unique except for the names of its states. Section 12.3 of the textbook covers how to find such a minimal automaton by grouping states into equivalence classes of an equivalence relation on states (Section 3 of Chapter 8) [5].
 
 ---
 
@@ -572,7 +555,7 @@ Example 12.2.8 of the textbook uses the same argument to show that $\lbrace a^k 
 
 > **Key Point:** **Theorem (Pumping Lemma).** If $L$ is a regular language, then there is a positive integer $p$ such that every string $w$ in $L$ of length at least $p$ can be divided into three parts $w = xyz$ satisfying the following three conditions: (1) $|y| \ge 1$, (2) $|xy| \le p$, (3) $xy^i z \in L$ for every $i \ge 0$.
 
-Here $p$ is called the **pumping length**. The theorem goes back to the 1961 work of Bar-Hillel, Perles, and Shamir [9]. Condition (3) means that the middle part $y$ can be repeated any number of times ($`i \ge 2`$), left as it is ($`i = 1`$), or removed altogether ($`i = 0`$), and the result still belongs to $L$. The name comes from the sense that $y$ can be pumped up and down.
+Here $p$ is called the **pumping length**. The theorem goes back to the 1961 work of Bar-Hillel, Perles, and Shamir [7]. Condition (3) means that the middle part $y$ can be repeated any number of times ($`i \ge 2`$), left as it is ($`i = 1`$), or removed altogether ($`i = 0`$), and the result still belongs to $L$. The name comes from the sense that $y$ can be pumped up and down.
 
 Written with quantifiers, the theorem reads as follows (the multiple quantifiers of Section 3 of Chapter 3).
 
@@ -632,7 +615,7 @@ This negation can be understood as a game between a prover and an adversary.
 | 3 | Adversary | Chooses a division $w = xyz$ satisfying conditions (1) and (2) (the prover considers every division) |
 | 4 | Prover | Exhibits an $i$ with $xy^i z \notin L$ |
 
-*Table 12. The structure of an argument showing with the pumping lemma that a language is not regular*
+*Table 11. The structure of an argument showing with the pumping lemma that a language is not regular*
 
 If the prover shows a way to win in every case, $L$ is not regular.
 
@@ -648,13 +631,11 @@ p^2 < p^2 + k \le p^2 + p < p^2 + 2p + 1 = (p + 1)^2
 
 There is no perfect square between the consecutive squares $p^2$ and $(p + 1)^2$, so $xy^2 z \notin L_{sq}$. Hence $L_{sq}$ is not regular. ∎
 
-**Example (Balanced Parentheses).** Consider the language $L_{par}$ of strings of opening and closing parentheses in which the parentheses are correctly matched. Suppose $L_{par}$ is regular, and let $p$ be its pumping length. Choosing the string $`w = \texttt{(}^p \texttt{)}^p`$ of $p$ opening parentheses followed by $p$ closing parentheses, condition (2) forces $y$ to consist only of $k$ opening parentheses ($`1 \le k \le p`$). Taking $i = 0$, $`xz = \texttt{(}^{p-k} \texttt{)}^p`$ has more closing parentheses and is not balanced. Hence $L_{par}$ is not regular. ∎ The reason is that remembering the nesting depth of parentheses requires a counter with no upper bound.
-
 > **Caution:** There are three common mistakes in proofs with the pumping lemma. First, a particular value (such as $`p = 3`$) must not be put in for $p$. The adversary fixes $p$, so the argument must work for an arbitrary $p$. Second, the prover must not choose the division $x, y, z$. It must be shown that for **every** division satisfying conditions (1) and (2), there is an $i$ with $xy^i z \notin L$. Third, it must be checked that the chosen string $w$ belongs to $L$ and has length at least $p$. For example, choosing $w = 1^p 0^p$ for $L_3$ does not work because $w \notin L_3$.
 
 ### 4.5 The Converse of the Pumping Lemma Does Not Hold
 
-The pumping lemma is only a necessary condition for regularity, not a sufficient one. There are languages that satisfy the pumping condition but are not regular. Consider the following language over the alphabet $\lbrace a, b, c \rbrace$ [7].
+The pumping lemma is only a necessary condition for regularity, not a sufficient one. There are languages that satisfy the pumping condition but are not regular. Consider the following language over the alphabet $\lbrace a, b, c \rbrace$ [5].
 
 ```math
 F = \lbrace a^m b^j c^k \mid m, j, k \ge 0, \text{ and if } m = 1 \text{ then } j = k \rbrace
@@ -669,11 +650,11 @@ F = \lbrace a^m b^j c^k \mid m, j, k \ge 0, \text{ and if } m = 1 \text{ then } 
 | $m = 2$ ($`aab^j c^k`$) | $aa$ | 0, 2, 4, … | The number never becomes 1 |
 | $m \ge 3$ | $a$ | $m - 1, m, m + 1, \ldots$ | The number is at least 2 and never becomes 1 |
 
-*Table 13. Why the language F satisfies the pumping condition with pumping length 2*
+*Table 12. Why the language F satisfies the pumping condition with pumping length 2*
 
 **$F$ is not regular.** If $F$ were regular, its intersection with the language of the regular expression $`ab^*c^*`$, $\lbrace ab^j c^j \mid j \ge 0 \rbrace$, would also be regular. Applying the pumping lemma to this language with $w = ab^p c^p$, since $|xy| \le p$, $y$ either contains the $a$ or consists only of $`b`$s. If $y$ contains the $a$, then with $i = 0$ the $a$ disappears and the string is not in the language, and if $y = b^k$, then with $i = 2$ the numbers of $`b`$s and $`c`$s differ. This is a contradiction. ∎
 
-The mere fact that the pumping condition holds therefore does not allow the conclusion that a language is regular. A condition that characterizes regular languages exactly is given by the Myhill-Nerode theorem, which states that the equivalence classes obtained by classifying the prefixes of strings by "which strings can be appended to make the result belong to $L$" are finite in number [7]. Distinguishing $0^i$ from $0^j$ in the proof of Section 4.1 is exactly this idea.
+The mere fact that the pumping condition holds therefore does not allow the conclusion that a language is regular. A condition that characterizes regular languages exactly is given by the Myhill-Nerode theorem, which states that the equivalence classes obtained by classifying the prefixes of strings by "which strings can be appended to make the result belong to $L$" are finite in number [5]. Distinguishing $0^i$ from $0^j$ in the proof of Section 4.1 is exactly this idea.
 
 ### 4.6 Beyond Finite Automata
 
@@ -686,9 +667,9 @@ Adding a memory with no upper bound to finite-state automata makes it possible t
 | Decidable languages | Turing machines that always halt | $0^n 1^n 2^n$, strings whose length is a perfect square |
 | Turing-recognizable languages | Turing machines (which may not halt) | The language of the halting problem (Section 4.7 of Chapter 6, undecidable) |
 
-*Table 14. Classes of languages and the machines that accept them*
+*Table 13. Classes of languages and the machines that accept them*
 
-The higher a class is in the table, the narrower it is, and each class is properly contained in the class right below it [7]. For example, the language of the halting problem can be recognized by a Turing machine (halting can be confirmed on inputs that halt) but cannot be decided. Context-free languages also have a pumping lemma, with which it can be shown in a similar way that $0^n 1^n 2^n$ is not context-free [9].
+The higher a class is in the table, the narrower it is, and each class is properly contained in the class right below it [5]. For example, the language of the halting problem can be recognized by a Turing machine (halting can be confirmed on inputs that halt) but cannot be decided. Context-free languages also have a pumping lemma, with which it can be shown in a similar way that $0^n 1^n 2^n$ is not context-free [7].
 
 > **[Theory of Computation]** The theory of computation course defines each class of this table by grammars and machines, and treats rigorously the equivalence of pushdown automata and context-free grammars, Turing machines and undecidability, and the P and NP of Section 5.5 of Chapter 11 in terms of the running time of Turing machines. The finite automata and the pumping lemma of this chapter are its starting point.
 
@@ -712,17 +693,14 @@ The higher a class is in the table, the narrower it is, and each class is proper
 | Decide whether the language of strings with equal numbers of 0s and 1s is regular. | It is not regular. Its intersection with $`0^* 1^*`$ is $0^n 1^n$. | Reduce to a known non-regular language with closure properties (Section 4.4). |
 | It has been checked that a language satisfies the pumping condition. | One cannot conclude that it is regular. | The converse of the pumping lemma does not hold (Section 4.5). |
 
-*Table 15. Choosing concepts and methods by situation*
+*Table 14. Choosing concepts and methods by situation*
 
 **True/False Check:**
 
 | Statement | Judgment and Reason |
 |:-----|:-----|
 | The same sentence can have different truth values in different structures. | **T.** $`\forall x\, \exists y\, (x < y)`$ is true in $(\mathbf{Z}; <)$ and false in $(\lbrace 1, 2, 3 \rbrace; <)$. |
-| The domain of a structure may be empty. | **F.** The domain of a structure must be nonempty. |
-| Two isomorphic structures satisfy the same sentences. | **T.** An isomorphism preserves the satisfaction relation through the whole construction of formulas. |
 | Two structures that satisfy all the same sentences are always isomorphic. | **F.** $(\mathbf{Q}; <)$ and $(\mathbf{R}; <)$ satisfy the same sentences but have different cardinalities and are not isomorphic. For finite structures they are isomorphic. |
-| In a structure with a finite domain, $f$ can be one-to-one without being onto. | **F.** A one-to-one function between finite sets with the same number of elements is onto (Theorem 9.4.2). |
 | "There are exactly 5 elements" can be expressed by a first-order sentence. | **T.** It is $\lambda_5 \wedge \sim\lambda_6$. |
 | "The domain is finite" can be expressed by a single first-order sentence. | **F.** By the compactness theorem there is no such sentence. |
 | By Fagin's theorem, the properties of finite structures in NP can be expressed in existential second-order logic. | **T.** The converse also holds: the properties expressible in existential second-order logic belong to NP. |
@@ -730,8 +708,6 @@ The higher a class is in the table, the narrower it is, and each class is proper
 | The null string is accepted only when the initial state is an accepting state. | **T.** $`N^*(s_0, \lambda) = s_0`$. |
 | The complement of a regular language is accepted by the automaton with accepting and non-accepting states swapped. | **T.** The next-state function is the same, so the state reached is the same and only acceptance is reversed. |
 | $\lbrace 0^n 1^m \mid n, m \ge 0 \rbrace$ is not a regular language. | **F.** It is the regular language described by the regular expression $`0^* 1^*`$. The numbers need not be equal. |
-| In a proof with the pumping lemma, the prover may choose any convenient division $x, y, z$. | **F.** For every division satisfying conditions (1) and (2), an $i$ giving a counterexample must be shown. |
-| A language that satisfies the pumping condition is regular. | **F.** The language $F$ of Section 4.5 satisfies the pumping condition but is not regular. |
 
 ---
 
@@ -757,7 +733,7 @@ The higher a class is in the table, the narrower it is, and each class is proper
 | Regular language | A language accepted by a finite-state automaton, which by Kleene's theorem is the same as a language defined by a regular expression. Regular languages are closed under complement, intersection, and union. |
 | Product automaton | Runs two automata simultaneously with states $`S \times S'`$. With accepting states $`F \times F'`$ it accepts the intersection, and with $`(F \times S') \cup (S \times F')`$ the union. |
 | Pumping lemma | A regular language has a pumping length $p$ such that every string of $L$ of length at least $p$ can be divided as $xyz$ with $\vert y\vert  \ge 1$, $\vert xy\vert  \le p$, and $xy^i z \in L$ for every $i \ge 0$. The proof is the pigeonhole principle on states. |
-| Proving non-regularity | For an arbitrary $p$, choose $w$ and show an $i$ giving a counterexample for every division. $0^n 1^n$, strings whose length is a perfect square, and balanced parentheses are not regular. |
+| Proving non-regularity | For an arbitrary $p$, choose $w$ and show an $i$ giving a counterexample for every division. $0^n 1^n$ and the strings whose length is a perfect square do not form regular languages. |
 | Limits of the pumping lemma | It is only a necessary condition, not a sufficient one. The exact characterization is given by the Myhill-Nerode theorem. |
 
 ---
@@ -867,7 +843,7 @@ The higher a class is in the table, the narrower it is, and each class is proper
     <details>
     <summary>Answer</summary>
 
-    With the remainders $r_0, r_1, r_2, r_3$ as states, $N(r_i, b) = r_{(2i + b) \bmod 4}$. But divisibility by 4 is determined by whether the last two digits are $00$, so fewer states suffice. Three states are needed, "the last two digits are 00" (including the null string and 0), "only the last digit is 0," and "the last digit is 1"; two states are not enough, because they cannot distinguish ending in $0$ from ending in $00$. Indeed, $\lambda$, $1$, and $10$ are pairwise distinguishable: with nothing appended only $\lambda$ is accepted, and appending $0$ turns $10$ ($`= 2`$) into $100$ ($`= 4`$), which is accepted, but turns $1$ into $10$, which is not. The three strings must reach different states, so the minimal automaton has 3 states.
+    With the remainders $r_0, r_1, r_2, r_3$ as states, $N(r_i, b) = r_{(2i + b) \bmod 4}$. But divisibility by 4 is determined by whether the last two digits are $00$, so fewer states suffice. Three states are needed, "the last two digits are 00" (including the null string and 0), "only the last digit is 0," and "the last digit is 1"; two states are not enough, because they cannot distinguish ending in $0$ from ending in $00$.
 
     </details>
 
@@ -889,16 +865,7 @@ The higher a class is in the table, the narrower it is, and each class is proper
 
     </details>
 
-14. **Proving non-regularity I:** Prove with the pumping lemma that $L = \lbrace 0^n 1^{2n} \mid n \ge 0 \rbrace$ is not a regular language.
-
-    <details>
-    <summary>Answer</summary>
-
-    Suppose it is regular, and let $p$ be its pumping length. $w = 0^p 1^{2p} \in L$ and $|w| = 3p \ge p$. Since $|xy| \le p$, $y = 0^k$ ($`1 \le k \le p`$). With $i = 2$, $xy^2 z = 0^{p+k} 1^{2p}$, and since $2(p + k) \ne 2p$, it does not belong to $L$. This is a contradiction, so $L$ is not regular.
-
-    </details>
-
-15. **Proving non-regularity II:** Prove that the language of palindromes (strings that read the same forward and backward) over the alphabet $\lbrace 0, 1 \rbrace$ is not a regular language.
+14. **Proving non-regularity:** Prove that the language of palindromes (strings that read the same forward and backward) over the alphabet $\lbrace 0, 1 \rbrace$ is not a regular language.
 
     <details>
     <summary>Answer</summary>
@@ -907,21 +874,12 @@ The higher a class is in the table, the narrower it is, and each class is proper
 
     </details>
 
-16. **Using closure properties:** Show that if $L$ is not regular, then its complement $\overline{L}$ is not regular either, and use this to show that the language of strings with different numbers of 0s and 1s is not regular.
+15. **Using closure properties:** Show that if $L$ is not regular, then its complement $\overline{L}$ is not regular either, and use this to show that the language of strings with different numbers of 0s and 1s is not regular.
 
     <details>
     <summary>Answer</summary>
 
     If $\overline{L}$ were regular, its complement $\overline{\overline{L}} = L$ would also have to be regular, which is a contradiction. The language of strings with different numbers of 0s and 1s is the complement of $L_{eq}$ of Section 4.4. Since $L_{eq}$ is not regular, its complement is not regular either.
-
-    </details>
-
-17. **Misusing the pumping lemma:** A student wrote: "For $L = \lbrace 0^n 1^n \rbrace$, divide $w = 0^p 1^p$ as $x = \lambda$, $y = 0^p 1^p$, $z = \lambda$; then with $i = 2$, $0^p 1^p 0^p 1^p \notin L$, so $L$ is not regular." Explain what is wrong with this argument.
-
-    <details>
-    <summary>Answer</summary>
-
-    Two things are wrong. First, this division has $|xy| = 2p > p$ and violates condition (2). Second, the division is not chosen by the prover; a counterexample must be shown for **every** division satisfying the conditions. The correct argument, as in Section 4.4, derives $y = 0^k$ from $|xy| \le p$ and shows that $i = 2$ is a counterexample for every such division.
 
     </details>
 
@@ -932,11 +890,9 @@ The higher a class is in the table, the narrower it is, and each class is proper
 ## References
 
 1. H. B. Enderton, *A Mathematical Introduction to Logic*, 2nd ed. San Diego, CA, USA: Academic Press, 2001.
-2. R. Dedekind, *Was sind und was sollen die Zahlen?* Braunschweig, Germany: Vieweg, 1888.
-3. L. Libkin, *Elements of Finite Model Theory*. Berlin, Germany: Springer, 2004.
-4. H.-D. Ebbinghaus and J. Flum, *Finite Model Theory*, 2nd ed. Berlin, Germany: Springer, 1999.
-5. R. Fagin, "Generalized first-order spectra and polynomial-time recognizable sets," in *Complexity of Computation*, SIAM-AMS Proceedings, vol. 7, R. M. Karp, Ed. Providence, RI, USA: American Mathematical Society, 1974, pp. 43-73.
-6. J. R. Büchi, "Weak second-order arithmetic and finite automata," *Zeitschrift für Mathematische Logik und Grundlagen der Mathematik*, vol. 6, pp. 66-92, 1960.
-7. M. Sipser, *Introduction to the Theory of Computation*, 3rd ed. Boston, MA, USA: Cengage Learning, 2013.
-8. M. O. Rabin and D. Scott, "Finite automata and their decision problems," *IBM Journal of Research and Development*, vol. 3, no. 2, pp. 114-125, 1959.
-9. Y. Bar-Hillel, M. Perles, and E. Shamir, "On formal properties of simple phrase structure grammars," *Zeitschrift für Phonetik, Sprachwissenschaft und Kommunikationsforschung*, vol. 14, pp. 143-172, 1961.
+2. L. Libkin, *Elements of Finite Model Theory*. Berlin, Germany: Springer, 2004.
+3. H.-D. Ebbinghaus and J. Flum, *Finite Model Theory*, 2nd ed. Berlin, Germany: Springer, 1999.
+4. R. Fagin, "Generalized first-order spectra and polynomial-time recognizable sets," in *Complexity of Computation*, SIAM-AMS Proceedings, vol. 7, R. M. Karp, Ed. Providence, RI, USA: American Mathematical Society, 1974, pp. 43-73.
+5. M. Sipser, *Introduction to the Theory of Computation*, 3rd ed. Boston, MA, USA: Cengage Learning, 2013.
+6. M. O. Rabin and D. Scott, "Finite automata and their decision problems," *IBM Journal of Research and Development*, vol. 3, no. 2, pp. 114-125, 1959.
+7. Y. Bar-Hillel, M. Perles, and E. Shamir, "On formal properties of simple phrase structure grammars," *Zeitschrift für Phonetik, Sprachwissenschaft und Kommunikationsforschung*, vol. 14, pp. 143-172, 1961.

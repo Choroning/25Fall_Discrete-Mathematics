@@ -584,5 +584,5 @@ $b_k = 2^k u_k$로 되돌리면 $b_k = k \cdot 2^k - 2^k + 1$이고, $n = 2^k$, 
 
 ## 참고 문헌
 
-1. E. Lehman, F. T. Leighton, and A. R. Meyer, "Mathematics for Computer Science," MIT OpenCourseWare, 6.042J, revised May 18, 2015. [Online]. Available: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+1. E. Lehman, F. T. Leighton, and A. R. Meyer, *Mathematics for Computer Science*, rev. May 18, 2015. [Online]. Available: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf
 2. O. Levin, *Discrete Mathematics: An Open Introduction*, 3rd ed., 2019. [Online]. Available: https://discrete.openmathbooks.org/dmoi3/

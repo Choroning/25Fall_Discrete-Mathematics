@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 10
 
@@ -27,8 +27,6 @@
 - [7. Exercise 10.3.9: Isomorphism of Simple Graphs](#7-exercise-1039-isomorphism-of-simple-graphs)
 - [8. Exercise 10.4.7: Leaves and Internal Vertices](#8-exercise-1047-leaves-and-internal-vertices)
 - [9. Exercise 10.4.8: A Tree with Nine Vertices and Nine Edges](#9-exercise-1048-a-tree-with-nine-vertices-and-nine-edges)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -385,81 +383,3 @@ graph LR
 *Figure 10. Circuit created by adding a ninth edge (dotted) to a tree with nine vertices and eight edges*
 
 The solid part of Figure 10 is a tree with nine vertices and eight edges. Adding one more edge, for example the dotted edge $u_5 u_9$, creates the circuit $u_3 u_4 u_5 u_9 u_8 u_3$. In a tree there is only one path between two vertices, so adding an edge between two vertices already joined by a path makes that path and the new edge form a circuit. Hence the graph stops being a tree as soon as it has nine edges.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Classifying walks | A walk with no repeated edge is a trail; with no repeated vertex either, a path; closed with no repeated edge, a circuit; and with no repeated vertex other than the first and last, a simple circuit. |
-| Subgraphs | Choose a nonempty vertex set $W$ and any edges with both endpoints in $W$, so the number is $\sum_W 2^{e(W)}$. A triangle has 17 subgraphs. |
-| Adjacency matrix | $a_{ij}$ is the number of edges joining $v_i$ and $v_j$, and a loop counts as 1 on the diagonal. The adjacency matrix of an undirected graph is symmetric. |
-| Graph from a matrix | Read only the entries on and above the diagonal and draw $a_{ij}$ edges. A diagonal entry is a number of loops. |
-| Square of a symmetric matrix | $`(A^2)_{ij} = \sum_k a_{ik}a_{kj} = \sum_k a_{jk}a_{ki} = (A^2)_{ji}`$, so the square of a symmetric matrix is symmetric. |
-| Isomorphism | Graphs are isomorphic if one-to-one correspondences $g$ and $h$ preserve the endpoint relation. Degrees must be preserved, so they narrow down the candidates. |
-| Isomorphic invariants | The numbers of vertices and edges, degrees, lengths of circuits, and connectedness are invariants. One differing invariant shows non-isomorphism; showing isomorphism requires constructing and checking a correspondence. |
-| Leaves and internal vertices | In a tree with at least two vertices, vertices of degree 1 are leaves and vertices of degree 2 or more are internal vertices. |
-| Number of edges of a tree | A tree with $n$ vertices has exactly $n - 1$ edges, so no tree has nine vertices and nine edges. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Classifying a walk:** In the graph of Figure 1, what kind of walk is $v_0 e_{10} v_0$?
-
-   <details>
-   <summary>Answer</summary>
-
-   It starts and ends at $v_0$, contains one edge $e_{10}$, and has no repeated edge, so it is a circuit. No vertex repeats other than the first and last, so it is a simple circuit. A single loop is a simple circuit of length 1.
-
-   </details>
-
-2. **Number of subgraphs:** How many subgraphs does the path-shaped graph with vertices $v_1$, $v_2$, $v_3$ and edges $e_1$ (joining $v_1$ and $`v_2`$) and $e_2$ (joining $v_2$ and $`v_3`$) have?
-
-   <details>
-   <summary>Answer</summary>
-
-   Each of the three one-vertex sets gives $2^0 = 1$. The sets $\lbrace v_1, v_2\rbrace$ and $\lbrace v_2, v_3\rbrace$ each admit one edge and give $2^1 = 2$ each, $\lbrace v_1, v_3\rbrace$ contains both endpoints of no edge and gives 1, and $\lbrace v_1, v_2, v_3\rbrace$ gives $2^2 = 4$. The total is $3 + 2 + 2 + 1 + 4 = 12$.
-
-   </details>
-
-3. **Adjacency matrix:** Write the adjacency matrix of the path graph $v_1 v_2 v_3$ with a loop added at $v_3$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Since $a_{12} = a_{21} = 1$, $a_{23} = a_{32} = 1$, $a_{33} = 1$, and all other entries are 0, the rows are $(0, 1, 0)$, $(1, 0, 1)$, and $(0, 1, 1)$.
-
-   </details>
-
-4. **Symmetry and products:** Is the product $AB$ of two symmetric matrices $A$ and $B$ always symmetric?
-
-   <details>
-   <summary>Answer</summary>
-
-   Not always. Since $(AB)^T = B^T A^T = BA$, $AB$ is symmetric exactly when $AB = BA$. For example, if $`A = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}`$ and $`B = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}`$, then $`AB = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}`$, which is not symmetric. For $A^2$, $A$ commutes with itself, so the square is always symmetric.
-
-   </details>
-
-5. **Proving non-isomorphism:** Are the two simple graphs with four vertices and three edges, the path $`a\,b\,c\,d`$ and the star in which one vertex is joined to the other three, isomorphic?
-
-   <details>
-   <summary>Answer</summary>
-
-   No. The star has a vertex of degree 3, but the path does not (its degrees are 1, 2, 2, 1). "Has a vertex of degree 3" is an isomorphic invariant, so the two graphs cannot be isomorphic.
-
-   </details>
-
-6. **Properties of trees:** What is the sum of the degrees of a tree with ten vertices, and at least how many leaves does it have?
-
-   <details>
-   <summary>Answer</summary>
-
-   It has $10 - 1 = 9$ edges, so its degrees sum to $2 \cdot 9 = 18$. A tree with at least two vertices has at least two vertices of degree 1. If an endpoint of a longest path were joined to a vertex outside the path, the path could be extended, and if it were joined to another vertex of the path, a circuit would arise, so both endpoints are leaves. A path-shaped tree is an example with exactly two leaves.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 3, 4
 
@@ -29,8 +29,6 @@
 - [9. Exercise 4.1.12: Negation and Counterexample](#9-exercise-4112-negation-and-counterexample)
 - [10. Exercise 4.1.29: Filling in a Direct Proof](#10-exercise-4129-filling-in-a-direct-proof)
 - [11. Exercise 4.2.15: Finding the Mistake in a Proof](#11-exercise-4215-finding-the-mistake-in-a-proof)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -329,86 +327,3 @@ The theorem itself is true, and a direct proof is the following.
 5. Hence, for $n = (k + 1)^2$, the integers $r = s = k + 1$ satisfy $1 < r < n$, $1 < s < n$, and $n = rs$, so $k^2 + 2k + 1$ is composite by the definition of composite.
 
 Since $k$ was chosen arbitrarily, the theorem holds for every positive integer $k$ by generalizing from the generic particular.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Two-variable predicate | Substituting values into $G(x, y)$ yields a statement, and the order of the values determines the meaning. |
-| Negating multiply-quantified statements | Interchange $\forall$ and $\exists$ from the outside in and negate the innermost predicate. |
-| Truth of $`\forall x\ \exists y`$ | It is true if a suitable $y$ can be found for each $x$, and $y$ may depend on $x$. |
-| Truth of $`\exists x\ \forall y`$ | It is true only if a single $x$ satisfies the condition for every $y$. |
-| Order of quantifiers | If $`\exists y\ \forall x`$ is true then $`\forall x\ \exists y`$ is true, but the converse does not hold in general. |
-| Deriving negation rules | Applying Theorems 3.2.1 and 3.2.2 once per quantifier, from the outermost, yields the negation rules for multiply-quantified statements. |
-| Universal modus tollens | "$`\forall x,\ P(x) \to Q(x)`$, $\sim Q(a)$, therefore $\sim P(a)$" is valid. |
-| Converse error with quantifiers | "$`\forall x,\ P(x) \to Q(x)`$, $Q(a)$, therefore $P(a)$" is invalid. |
-| Diagrams for arguments | Represent "all A are B" by the disk for A inside the disk for B, and decide validity from the drawing. |
-| Validity and soundness | A valid argument is not sound if a premise is false. |
-| Even and odd | $n$ is even if $n = 2k$ and odd if $n = 2k + 1$ for some integer $k$. |
-| Disproof by counterexample | $`\forall x,\ P(x) \to Q(x)`$ is disproved by a single $x$ with $P(x)$ true and $Q(x)$ false. |
-| Direct proof | Take a particular but arbitrarily chosen element satisfying the hypothesis, and derive the conclusion from definitions and established results. |
-| Arguing from examples | Checking a few cases is not a proof of a universal statement. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Order of quantifiers:** With the set of all positive integers as the domain, decide the truth values of "$`\forall x\ \exists y`$ such that $y > x$" and "$`\exists y`$ such that $\forall x$, $y > x$".
-
-   <details>
-   <summary>Answer</summary>
-
-   The first statement is true: for any positive integer $x$, let $y = x + 1$; then $y > x$. The second statement is false: whatever positive integer $y$ is fixed, $x = y$ makes $y > x$ fail.
-
-   </details>
-
-2. **Negating a multiply-quantified statement:** Write a negation of "$`\forall x \in \mathbf{R}`$, $\exists y \in \mathbf{R}$ such that $xy = 1$", and decide which of the original statement and its negation is true.
-
-   <details>
-   <summary>Answer</summary>
-
-   The negation is "$`\exists x \in \mathbf{R}`$ such that $\forall y \in \mathbf{R}$, $xy \ne 1$". For $x = 0$, $xy = 0 \ne 1$ for every $y$, so the negation is true and the original statement is false.
-
-   </details>
-
-3. **Argument with quantified statements:** Name the argument form used in "All primes are greater than 1. The number 1 is not greater than 1. Therefore, 1 is not prime", and decide its validity.
-
-   <details>
-   <summary>Answer</summary>
-
-   With $P(x)$ "$`x`$ is prime" and $Q(x)$ "$`x > 1`$", the form is "$`\forall x,\ P(x) \to Q(x)`$, $\sim Q(1)$, therefore $\sim P(1)$". This is universal modus tollens, so the argument is valid.
-
-   </details>
-
-4. **Identifying an error:** Is the argument "All squares are rectangles. Figure $F$ is a rectangle. Therefore, $F$ is a square" valid?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is invalid. Its form is "$`\forall x,\ P(x) \to Q(x)`$, $Q(F)$, therefore $P(F)$", which is the converse error. In a diagram, the point for $F$ can be placed inside the "rectangles" disk but outside the "squares" disk; a rectangle of width 2 and height 1 is such an example.
-
-   </details>
-
-5. **Direct proof:** Prove directly that the sum of any two odd integers is even.
-
-   <details>
-   <summary>Answer</summary>
-
-   Suppose $m$ and $n$ are particular but arbitrarily chosen odd integers. By the definition of odd, $m = 2r + 1$ and $n = 2s + 1$ for some integers $r$ and $s$. By substitution and algebra, $m + n = 2r + 2s + 2 = 2(r + s + 1)$. Since $r + s + 1$ is a sum of integers, it is an integer, and $m + n$ is even by the definition of even.
-
-   </details>
-
-6. **Mistake in a proof:** Point out the mistake in the argument "For every integer $n$, $n^2 - n + 11$ is prime, because substituting $n = 1, 2, 3$ gives 11, 13, 17, all of which are prime", and decide the truth value of the statement.
-
-   <details>
-   <summary>Answer</summary>
-
-   Only three cases are checked, so this is the mistake of arguing from examples. The statement is false: for $n = 11$, $11^2 - 11 + 11 = 121 = 11 \cdot 11$, which is not prime.
-
-   </details>

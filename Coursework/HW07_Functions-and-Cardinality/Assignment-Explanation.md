@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 7
 
@@ -28,8 +28,6 @@
 - [9. Exercise 7.3.17: Composing a Function with Its Inverse](#9-exercise-7317-composing-a-function-with-its-inverse)
 - [10. Exercise 7.4.3: The Cardinality of the Integers and the Multiples of 3](#10-exercise-743-the-cardinality-of-the-integers-and-the-multiples-of-3)
 - [11. Exercise 7.4.10: The Cardinality of Two Open Intervals](#11-exercise-7410-the-cardinality-of-two-open-intervals)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -379,82 +377,3 @@ Therefore $f$ is a one-to-one correspondence from $S$ to $U$, and $S$ and $U$ ha
 > **Caution:** In the one-to-one part, showing that "$`x_1 = x_2`$ implies $2x_1 = 2x_2$" is not a proof. That only says $f$ is a function; what must be assumed is $f(x_1) = f(x_2)$, and what must be derived is $x_1 = x_2$. In the onto part, besides computing $f\left(\frac{y}{2}\right) = y$, one must check that $\frac{y}{2}$ lies in the domain $S$.
 
 As Figure 2 shows, $f$ stretches the interval to twice its length, yet it neither loses nor adds any points. In the same way, for $a < b$ and $c < d$, the linear function $x \mapsto c + \frac{d - c}{b - a}(x - a)$ is a one-to-one correspondence between the open intervals $(a, b)$ and $(c, d)$, so all open intervals have the same cardinality regardless of their lengths.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Equality of functions | Two functions with the same domain and co-domain are equal if and only if they take the same value at every element of the domain. |
-| Definition of logarithm | $\log_b x = y \iff b^y = x$, and logarithm identities are proved by naming the logarithm with a variable and rewriting it in exponential form. |
-| Proving one-to-one | Assume $F(x_1) = F(x_2)$ and derive $x_1 = x_2$; the reverse direction does not constitute a proof. |
-| Disproving one-to-one | Exhibit two elements with $x_1 \neq x_2$ and $F(x_1) = F(x_2)$. |
-| Proving onto | For an arbitrary element $y$ of the co-domain, find $x$ with $F(x) = y$ and check that this $x$ lies in the domain. |
-| Disproving onto | Exhibit one element of the co-domain that is not the image of any element of the domain. |
-| Image of an inverse image | $F(F^{-1}(B)) \subseteq B$ holds for every function, and if $F$ is onto, then $F(F^{-1}(B)) = B$. |
-| Composition | $(g \circ f)(x) = g(f(x))$ applies the right-hand function first, and in general $g \circ f \neq f \circ g$. |
-| Composition with the inverse | For a one-to-one correspondence $f: X \to Y$, $f^{-1} \circ f = I_X$ and $f \circ f^{-1} = I_Y$. |
-| Same cardinality | Two sets have the same cardinality once a rule between them is shown to be a function that is both one-to-one and onto. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Sum of divisors:** For the function $S$ of Exercise 7.1.9, find $S(28)$. A number with $S(n) = 2n$ is called a perfect number; decide whether $28$ is a perfect number.
-
-   <details>
-   <summary>Answer</summary>
-
-   The positive divisors of $28$ are $1, 2, 4, 7, 14, 28$, so $S(28) = 1 + 2 + 4 + 7 + 14 + 28 = 56$. Since $56 = 2 \cdot 28$, $28$ is a perfect number.
-
-   </details>
-
-2. **One-to-one and onto:** Define $g: \mathbf{Z} \to \mathbf{Z}$ by $g(n) = 3n - 1$. Decide whether $g$ is one-to-one and whether it is onto.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is one-to-one: if $g(n_1) = g(n_2)$, then $3n_1 - 1 = 3n_2 - 1$, so $n_1 = n_2$. It is not onto: for the element $0$ of the co-domain, $3n - 1 = 0$ would require $n = \frac{1}{3}$, which is not an integer, so $0$ is not the image of any integer.
-
-   </details>
-
-3. **A different input with the same value:** For $f(x) = \frac{x}{x^2 + 1}$, find a real number other than $3$ that has the same value as $f(3)$, and check the value.
-
-   <details>
-   <summary>Answer</summary>
-
-   Values agree when $x_1 x_2 = 1$, so choose $\frac{1}{3}$. Then $f(3) = \frac{3}{10}$ and $f\left(\frac{1}{3}\right) = \frac{1/3}{1/9 + 1} = \frac{1/3}{10/9} = \frac{3}{10}$.
-
-   </details>
-
-4. **Images and inverse images:** Let $X = \lbrace 1, 2, 3 \rbrace$, $Y = \lbrace a, b \rbrace$, $F(1) = F(2) = a$, and $F(3) = b$. Find $F(F^{-1}(B))$ for $B = \lbrace b \rbrace$ and $F^{-1}(F(A))$ for $A = \lbrace 1 \rbrace$. Explain both results in connection with Exercise 7.2.41.
-
-   <details>
-   <summary>Answer</summary>
-
-   $F^{-1}(B) = \lbrace 3 \rbrace$, so $F(F^{-1}(B)) = \lbrace b \rbrace = B$, which agrees with Exercise 7.2.41 because $F$ is onto. On the other hand, $F(A) = \lbrace a \rbrace$ and $F^{-1}(\lbrace a \rbrace) = \lbrace 1, 2 \rbrace$, so $F^{-1}(F(A)) = \lbrace 1, 2 \rbrace \neq A$. For $F^{-1}(F(A)) = A$ to hold always, $F$ must be one-to-one, and this $F$ is not one-to-one because $F(1) = F(2)$.
-
-   </details>
-
-5. **Comparing compositions:** For $F(n) = 2n$ and $G(n) = \lfloor n/2 \rfloor$ of Exercise 7.3.10, find all integers $n$ with $(F \circ G)(n) = n$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $(F \circ G)(n) = 2\lfloor n/2 \rfloor$ equals $n$ if $n$ is even and $n - 1$ if $n$ is odd. Therefore the integers with $(F \circ G)(n) = n$ are exactly the even integers.
-
-   </details>
-
-6. **Cardinality of intervals:** Show that $S = \lbrace x \in \mathbf{R} \mid 0 < x < 1 \rbrace$ and $V = \lbrace x \in \mathbf{R} \mid 2 < x < 5 \rbrace$ have the same cardinality by constructing a one-to-one correspondence.
-
-   <details>
-   <summary>Answer</summary>
-
-   Define $h: S \to V$ by $h(x) = 3x + 2$. If $0 < x < 1$, then $2 < 3x + 2 < 5$, so $h(x) \in V$. If $h(x_1) = h(x_2)$, then $3x_1 + 2 = 3x_2 + 2$, so $x_1 = x_2$. For $y \in V$, let $x = \frac{y - 2}{3}$; $2 < y < 5$ gives $0 < x < 1$, so $x \in S$ and $h(x) = y$. Therefore $h$ is a one-to-one correspondence.
-
-   </details>

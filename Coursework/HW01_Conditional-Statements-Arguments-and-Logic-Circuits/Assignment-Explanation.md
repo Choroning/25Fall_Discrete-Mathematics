@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 2
 
@@ -29,8 +29,6 @@
 - [10. Exercise 2.3.29: Testing the Validity of an Argument About a Product of Two Numbers](#10-exercise-2329-testing-the-validity-of-an-argument-about-a-product-of-two-numbers)
 - [11. Exercise 2.4.15: Circuit for a Boolean Expression](#11-exercise-2415-circuit-for-a-boolean-expression)
 - [12. Exercise 2.4.27: Equivalence of Two Circuits](#12-exercise-2427-equivalence-of-two-circuits)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -477,84 +475,3 @@ The last expression is the Boolean expression of circuit (b), so the two Boolean
 *Table 9. Input/output tables of circuit (a) and circuit (b)*
 
 The two output columns agree in every row. Circuit (b) uses only two gates, so it is a simpler implementation of circuit (a).
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Conditional statement | $p \to q$ is false only when $p$ is true and $q$ is false; it is true regardless of the conclusion when the hypothesis is false. |
-| Order of operations | Evaluate $\sim$ first, $\wedge$ and $\vee$ next, and $\to$ and $\leftrightarrow$ last. |
-| Biconditional | $p \leftrightarrow q$ is true only when $p$ and $q$ have the same truth value. |
-| Deciding logical equivalence | Equivalence requires agreement in every row of the truth table; one differing row suffices to show non-equivalence. |
-| Grouping of conditionals | $p \to (q \to r)$ and $(p \to q) \to r$ are not equivalent, and the former is equivalent to $(p \wedge q) \to r$. |
-| Converse, inverse, contrapositive | For $p \to q$, the converse is $q \to p$, the inverse is $\sim p \to \sim q$, and the contrapositive is $\sim q \to \sim p$; only the contrapositive is equivalent to the original. |
-| Replacing connectives | Apply $p \to q \equiv \sim p \vee q$, $p \leftrightarrow q \equiv (\sim p \vee q) \wedge (\sim q \vee p)$, and $p \vee q \equiv \sim(\sim p \wedge \sim q)$ in turn. |
-| Validity and critical rows | An argument form is valid if the conclusion is true in every row in which all premises are true. |
-| Modus tollens and transitivity | "$`p \to q`$, $\sim q$, therefore $\sim p$" and "$`p \to q`$, $q \to r$, therefore $p \to r$" are valid. |
-| Converse and inverse errors | "$`p \to q`$, $q$, therefore $p$" and "$`p \to q`$, $\sim p$, therefore $\sim q$" are invalid. |
-| Circuits and Boolean expressions | NOT, AND, and OR gates correspond to $\sim$, $\wedge$, and $\vee$, and the operator evaluated last becomes the gate at the output. |
-| Equivalence of circuits | Two circuits whose Boolean expressions are logically equivalent have the same input/output table, so Theorem 2.1.1 can simplify circuits. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Conditional and conjunction:** Without a truth table, show that $p \to (q \to r) \equiv (p \wedge q) \to r$. When are the two statement forms false?
-
-   <details>
-   <summary>Answer</summary>
-
-   $p \to (q \to r) \equiv \sim p \vee (\sim q \vee r)$, and by the associative law and De Morgan's law, $\sim p \vee \sim q \vee r \equiv \sim(p \wedge q) \vee r \equiv (p \wedge q) \to r$. Both statement forms are false only when $p$ and $q$ are true and $r$ is false.
-
-   </details>
-
-2. **Converse, inverse, contrapositive:** Write the converse, inverse, and contrapositive of the conditional statement "If $n$ is divisible by 4, then $n$ is even", and decide whether each is true for every integer $n$.
-
-   <details>
-   <summary>Answer</summary>
-
-   The converse is "If $n$ is even, then $n$ is divisible by 4", the inverse is "If $n$ is not divisible by 4, then $n$ is not even", and the contrapositive is "If $n$ is not even, then $n$ is not divisible by 4". Since $n = 2$ is even but not divisible by 4, the converse and the inverse are false. The contrapositive is equivalent to the original statement, so it is true like the original.
-
-   </details>
-
-3. **Replacing connectives:** Rewrite the statement form $p \to q \vee r$ using only $\wedge$ and $\sim$.
-
-   <details>
-   <summary>Answer</summary>
-
-   By the order of operations, the given form is $p \to (q \vee r)$. Then $p \to (q \vee r) \equiv \sim p \vee q \vee r$, and by De Morgan's law and the double negative law, $\sim p \vee q \vee r \equiv \sim(p \wedge \sim q \wedge \sim r)$. Both the original form and the result are false only when $p$ is true and $q$ and $r$ are false.
-
-   </details>
-
-4. **Identifying an error:** Write the form of the following argument and decide its validity: "If it rains, the ground gets wet. The ground is wet. Therefore, it rained."
-
-   <details>
-   <summary>Answer</summary>
-
-   Let $p$ be "it rains" and $q$ be "the ground gets wet"; the form is "$`p \to q`$, $q$, therefore $p$". The row in which $p$ is false and $q$ is true is a critical row with a false conclusion, so the argument is invalid; it exhibits the converse error. For instance, the ground gets wet without rain if someone sprays water on it.
-
-   </details>
-
-5. **Combining rules of inference:** Show by rules of inference that the argument form "$`p \to q`$, $q \to r$, $\sim r$, therefore $\sim p$" is valid.
-
-   <details>
-   <summary>Answer</summary>
-
-   Applying transitivity to the first and second premises gives $p \to r$. Applying modus tollens to this and the third premise $\sim r$ gives $\sim p$. Only valid argument forms are chained, so the whole argument form is valid.
-
-   </details>
-
-6. **Simplifying a circuit:** The circuit for the Boolean expression $(P \wedge Q) \vee (P \wedge \sim Q)$ has the same input/output table as the circuit with no gates that outputs input $P$ directly. Explain why with Theorem 2.1.1.
-
-   <details>
-   <summary>Answer</summary>
-
-   By the distributive law, $(P \wedge Q) \vee (P \wedge \sim Q) \equiv P \wedge (Q \vee \sim Q)$; by the negation law, $Q \vee \sim Q \equiv \mathbf{t}$; and by the identity law, $P \wedge \mathbf{t} \equiv P$. Hence the Boolean expressions of the two circuits are logically equivalent, and their input/output tables are the same.
-
-   </details>

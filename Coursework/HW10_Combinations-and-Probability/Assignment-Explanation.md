@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 9
 
@@ -28,8 +28,6 @@
 - [8. Exercise 9.9.5: Conditional Probability Given a Complement](#8-exercise-995-conditional-probability-given-a-complement)
 - [9. Exercise 9.9.9: Bayes' Theorem for Two Events](#9-exercise-999-bayes-theorem-for-two-events)
 - [10. Exercise 9.9.20: Coin Tosses and Independent Events](#10-exercise-9920-coin-tosses-and-independent-events)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -446,92 +444,3 @@ P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{1/4}{1/2} = \frac{1}{2} = P(A), \
 Both equations hold. Moreover, $`P(A \cap B) = \frac{1}{4} = P(A)\,P(B)`$, so $A$ and $B$ are independent events. Knowing the first toss gives no information about the parity of the number of heads because, whether the first toss is H or T, exactly two of the four outcomes of the remaining two tosses make the total number of heads even.
 
 > **Caution:** Zero is even, so TTT, with no heads, also belongs to $B$. Leaving out TTT shrinks $B$ to three outcomes, gives $P(A \mid B) = \frac{2}{3}$, and leads to the false conclusion that the two events are not independent.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| r-combination | The number of ways to choose $r$ of $n$ elements without regard to order is $\binom{n}{r} = \frac{n!}{r!(n-r)!}$. |
-| Selections under conditions | Multiply the steps of a selection by the multiplication rule, add cases that do not overlap by the addition rule, and subtract unwanted cases by the difference rule. |
-| Figures determined by points | If no three points are collinear, lines correspond one-to-one to 2-combinations and triangles to 3-combinations of the points. |
-| r-combination with repetition allowed | There are $\binom{r+n-1}{r}$ ways to choose $r$ elements from $n$ categories with repetition allowed, counted as arrangements of $r$ crosses and $n-1$ bars. |
-| Integer solutions of an equation | $x_1 + x_2 + x_3 = 20$ has 231 nonnegative integer solutions, and, after substituting $y_i = x_i - 1$, 171 positive integer solutions. |
-| Pascal's formula | $\binom{n+1}{r} = \binom{n}{r-1} + \binom{n}{r}$, and the row for $n = 7$ is 1, 7, 21, 35, 35, 21, 7, 1. |
-| Proof of the sum formula | The inductive step uses $(k+1)(k+2) = 2\binom{k+2}{2}$ and Pascal's formula to show $\sum_{i=1}^{n} i(i+1) = 2\binom{n+2}{3}$. |
-| Probability axioms | $0 \le P(A) \le 1$, $P(\emptyset) = 0$, $P(S) = 1$, and probabilities of disjoint events add. From these, $P(A^c) = 1 - P(A)$. |
-| Conditional probability | $P(A \mid B) = P(A \cap B)/P(B)$, and if $0 < P(B) < 1$, then $P(A \mid B^c) = \frac{P(A) - P(A \mid B)P(B)}{1 - P(B)}$. |
-| Bayes' theorem | If $S$ is the union of disjoint events $B_1$ and $B_2$, then $P(B_k \mid A) = \frac{P(A \mid B_k)P(B_k)}{P(A \mid B_1)P(B_1) + P(A \mid B_2)P(B_2)}$. |
-| Independent events | $A$ and $B$ are independent if $P(A \cap B) = P(A)P(B)$. In three coin tosses, the event that the first toss is a head and the event that the number of heads is even are independent. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Counting with a complement:** For the team of Exercise 9.5.7 (seven women and six men), how many groups of seven contain at least four women?
-
-   <details>
-   <summary>Answer</summary>
-
-   "At least four women" is the complement of "at most three women", so the answer is $1716 - 658 = 1058$. Adding directly, four women give $\binom{7}{4}\binom{6}{3} = 700$, five give $\binom{7}{5}\binom{6}{2} = 315$, six give $\binom{7}{6}\binom{6}{1} = 42$, and seven give $\binom{7}{7}\binom{6}{0} = 1$, for the same total 1058.
-
-   </details>
-
-2. **Lines and triangles:** Twelve points lie in a plane with no three collinear. How many lines and how many triangles do they determine?
-
-   <details>
-   <summary>Answer</summary>
-
-   There are $\binom{12}{2} = \frac{12 \cdot 11}{2} = 66$ lines and $\binom{12}{3} = \frac{12 \cdot 11 \cdot 10}{6} = 220$ triangles.
-
-   </details>
-
-3. **Integer solutions with a lower bound:** How many integer solutions of $x_1 + x_2 + x_3 + x_4 = 10$ have every $x_i$ at least 2?
-
-   <details>
-   <summary>Answer</summary>
-
-   Let $y_i = x_i - 2 \ge 0$. Then $y_1 + y_2 + y_3 + y_4 = 2$. With $n = 4$ categories and $r = 2$, there are $\binom{2 + 4 - 1}{2} = \binom{5}{2} = 10$ solutions.
-
-   </details>
-
-4. **Pascal's formula:** From the row 1, 7, 21, 35, 35, 21, 7, 1 for $n = 7$, find the row for $n = 8$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Add adjacent entries and put 1 at both ends. Since $1, 1 + 7 = 8, 7 + 21 = 28, 21 + 35 = 56, 35 + 35 = 70, 56, 28, 8, 1$, the row is 1, 8, 28, 56, 70, 56, 28, 8, 1.
-
-   </details>
-
-5. **Conditioning on a complement:** If $P(A) = 0.5$, $P(B) = 0.4$, and $P(A \mid B) = 0.3$, find $P(A \mid B^c)$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Since $P(A \cap B) = 0.3 \times 0.4 = 0.12$, $P(A \mid B^c) = \frac{0.5 - 0.12}{1 - 0.4} = \frac{0.38}{0.6} = \frac{19}{30} \approx 0.633$.
-
-   </details>
-
-6. **Bayes' theorem:** Machine $B_1$ makes 60% of the products and machine $B_2$ makes 40%, with defect rates of 2% and 5%, respectively. If a randomly chosen product is defective, what is the probability that it was made by $B_1$?
-
-   <details>
-   <summary>Answer</summary>
-
-   Let $A$ be the event that the product is defective. Then $P(A \mid B_1)P(B_1) = 0.02 \times 0.6 = 0.012$ and $P(A \mid B_2)P(B_2) = 0.05 \times 0.4 = 0.02$. By Bayes' theorem, $P(B_1 \mid A) = \frac{0.012}{0.012 + 0.02} = \frac{0.012}{0.032} = 0.375$.
-
-   </details>
-
-7. **Deciding independence:** When a fair coin is tossed three times, are the event $A$ that the first toss is a head and the event $C$ that at least two heads are obtained independent?
-
-   <details>
-   <summary>Answer</summary>
-
-   $C = \lbrace \mathrm{HHH}, \mathrm{HHT}, \mathrm{HTH}, \mathrm{THH} \rbrace$, so $P(C) = \frac{1}{2}$, and $A \cap C = \lbrace \mathrm{HHH}, \mathrm{HHT}, \mathrm{HTH} \rbrace$, so $P(A \cap C) = \frac{3}{8}$. Since $P(A)P(C) = \frac{1}{4} \ne \frac{3}{8}$, they are not independent. Indeed, $P(C \mid A) = \frac{3/8}{1/2} = \frac{3}{4}$: knowing that the first toss is a head raises the probability of $C$.
-
-   </details>

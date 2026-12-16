@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 5
 
@@ -21,8 +21,6 @@
 - [2. Exercise 5.2.34: A Formula for a Geometric Sum](#2-exercise-5234-a-formula-for-a-geometric-sum)
 - [3. Exercise 5.3.5: An Inequality Between a Power and a Factorial](#3-exercise-535-an-inequality-between-a-power-and-a-factorial)
 - [4. Exercise 5.6.8: Terms of a Recursively Defined Sequence](#4-exercise-568-terms-of-a-recursively-defined-sequence)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -183,90 +181,3 @@ Step (1) is a law of exponents, and step (2) multiplies both sides of the induct
 > **Caution:** The recurrence relation applies only for $k \ge 3$. Substituting $k = 2$ would require $v_0$, which is not defined. The first two terms are determined by the initial conditions, not by the recurrence relation.
 
 > **Note:** For the auxiliary sequence $w_k = v_k + 1$, obtained by adding 1 to each term, the recurrence relation becomes $w_k = v_{k-1} + v_{k-2} + 2 = w_{k-1} + w_{k-2}$, the same form as the Fibonacci sequence. Its initial conditions are $w_1 = 2$ and $w_2 = 4$. For the Fibonacci numbers of Chapter 5, $F_0 = F_1 = 1$ and $F_k = F_{k-1} + F_{k-2}$, the numbers $2F_n$ satisfy the same recurrence relation with $2F_1 = 2$ and $2F_2 = 4$, so by strong mathematical induction $w_n = 2F_n$ for every $n \ge 1$, that is, $v_n = 2F_n - 1$. Indeed $v_5 = 2 \cdot 8 - 1 = 15$ and $v_6 = 2 \cdot 13 - 1 = 25$, which agree with the values $v_5 = 9 + 5 + 1 = 15$ and $v_6 = 15 + 9 + 1 = 25$ computed directly from the recurrence relation.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Writing in summation notation | Write each term as a general term in the index, fix the lower and upper limits of the index, and multiply by $(-1)^k$ when the signs alternate. |
-| Different expressions of the same sum | $\sum_{k=0}^{5} (-1)^k r^k$ equals $\sum_{k=0}^{5} (-r)^k$, and shifting the index does not change the sum. |
-| Formula for a geometric sum | If $r \ne 1$, $\sum_{i=0}^{n} ar^{m+i} = ar^m \cdot \frac{r^{n+1} - 1}{r - 1}$, and if $r = 1$ the sum is $a(n + 1)$. |
-| Number of terms | A sum whose exponents run from $m$ to $m + n$ has $n + 1$ terms. |
-| Writing P(k) and P(k+1) | Replace every $n$ in $P(n)$ by $k$ and by the parenthesized $(k+1)$, and remember that $P(k)$ is a sentence, not a number. |
-| Inductive step | It proves a conditional statement by supposing $P(k)$ for every integer $k$ at least the base value and deriving $P(k+1)$. |
-| Power and factorial | Since $2^{k+1} = 2 \cdot 2^k < 2 \cdot (k+1)! < (k+2)!$, $2^n < (n+1)!$ for every integer $n \ge 2$. |
-| Recursive definition | The initial conditions fix the first terms, and the recurrence relation is applied only for $k$ in its stated range to obtain the next terms in order. |
-| Auxiliary sequence | Adding 1 to $v_k$ gives $w_k = v_k + 1$, which satisfies a Fibonacci-type recurrence relation, so $v_n = 2F_n - 1$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Summation notation:** Express $1 + r^2 + r^4 + r^6$ in summation notation.
-
-   <details>
-   <summary>Answer</summary>
-
-   The exponents 0, 2, 4, 6 increase by 2, so the term with index $k$ is $r^{2k}$ with $k$ running from 0 to 3. Hence the sum is $\sum_{k=0}^{3} r^{2k}$.
-
-   </details>
-
-2. **Alternating sum:** Express $-1 + 2 - 3 + 4 - 5$ in summation notation.
-
-   <details>
-   <summary>Answer</summary>
-
-   The absolute values run from 1 to 5 and the odd-numbered terms are negative, so the term with index $k$ is $(-1)^k k$. Hence the sum is $\sum_{k=1}^{5} (-1)^k k$, which gives $-1$ for $k = 1$ and $2$ for $k = 2$, matching the original expression.
-
-   </details>
-
-3. **Geometric sum:** Compute $5 \cdot 2^3 + 5 \cdot 2^4 + \cdots + 5 \cdot 2^8$ with the formula of exercise 5.2.34.
-
-   <details>
-   <summary>Answer</summary>
-
-   Here $a = 5$, $r = 2$, $m = 3$, and the last exponent is $m + n = 8$, so $n = 5$. The formula gives $5 \cdot 2^3 \cdot \frac{2^6 - 1}{2 - 1} = 40 \cdot 63 = 2520$, which matches the direct sum $40 + 80 + 160 + 320 + 640 + 1280 = 2520$.
-
-   </details>
-
-4. **The case r = 1:** Why must the case $r = 1$ be written separately in the answer to exercise 5.2.34?
-
-   <details>
-   <summary>Answer</summary>
-
-   The formula of Theorem 5.2.2 has the denominator $r - 1$, so it is undefined for $r = 1$. For $r = 1$ every term equals $a$ and there are $n + 1$ terms, so the sum is $a(n + 1)$.
-
-   </details>
-
-5. **Setting up induction:** The goal is to prove by mathematical induction that $2^n < n!$ for every integer $n \ge 4$. Write $P(4)$, decide whether it is true, and state what must be shown in the inductive step.
-
-   <details>
-   <summary>Answer</summary>
-
-   $P(4)$ is $2^4 < 4!$, that is, $16 < 24$, which is true. In the inductive step it must be shown that for every integer $k \ge 4$, if $2^k < k!$ then $2^{k+1} < (k+1)!$.
-
-   </details>
-
-6. **Completing the inductive step:** Prove the inductive step of question 5.
-
-   <details>
-   <summary>Answer</summary>
-
-   Suppose $k \ge 4$ and $2^k < k!$. Then $2^{k+1} = 2 \cdot 2^k < 2 \cdot k! < (k+1) \cdot k! = (k+1)!$. The first inequality multiplies both sides of the inductive hypothesis by 2, the second holds because $k + 1 \ge 5 > 2$ and $k! > 0$, and the last equality is the definition of factorial.
-
-   </details>
-
-7. **Recursive definition:** Find the first four terms of the sequence with $u_k = 2u_{k-1} + 1$ for every integer $k \ge 2$ and $u_1 = 1$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $u_1 = 1$, $u_2 = 2 \cdot 1 + 1 = 3$, $u_3 = 2 \cdot 3 + 1 = 7$, and $u_4 = 2 \cdot 7 + 1 = 15$. Each term equals $2^k - 1$.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 2, 3
 
@@ -33,8 +33,6 @@
 - [13. Exercise 3.2.10: Negation of a Universal Conditional II](#13-exercise-3210-negation-of-a-universal-conditional-ii)
 - [14. Exercise 3.2.40: Sufficient Condition](#14-exercise-3240-sufficient-condition)
 - [15. Exercise 3.2.41: Necessary Condition](#15-exercise-3241-necessary-condition)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -397,85 +395,3 @@ Informally, "If a number is divisible by 8, then it is divisible by 4". This sta
 - $\forall$ people $x$, if $x$ keeps this job, then $x$ is on time each day.
 
 > **Caution:** "If $x$ is on time each day, then $x$ keeps this job" expresses a sufficient condition, not a necessary one; it is the converse of the statement above. Being on time alone does not guarantee keeping the job, so this sentence differs in meaning from the original.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Binary notation | Write an integer as a sum of powers of 2 and list the coefficients from the highest place, or read the remainders of repeated division by 2 in reverse. |
-| Binary to decimal | Multiply each digit by its place value $2^k$ and add. |
-| Binary addition | Add from the rightmost place with carries, using $1 + 1 = 10_2$ and $1 + 1 + 1 = 11_2$. |
-| 8-bit two's complement | A negative $a$ is represented by $2^8 - \lvert a \rvert$; if the leftmost bit is 1, flip the bits and add 1 to get the absolute value. |
-| Hexadecimal notation | Since $16 = 2^4$, group binary digits in fours from the right and replace each group by a hexadecimal digit 0-F. |
-| Truth of a universal statement | It is true only if true for every element, and false if there is a single counterexample. |
-| Conditional predicate | A predicate of the form $P(x) \to Q(x)$ is false only at values where the hypothesis is true and the conclusion is false. |
-| Form of an existential statement | "Some A are B" is written "$`\exists`$ an A $x$ such that $x$ is B". |
-| Combining universal and existential | "All A are B" is $`\forall x\,(A(x) \to B(x))`$, and "some A are not B" is $`\exists x\,(A(x) \wedge \sim B(x))`$. |
-| Negation of a universal statement | $`\sim(\forall x \in D,\ Q(x)) \equiv \exists x \in D \text{ such that } \sim Q(x)`$. |
-| Negation of a universal conditional | $`\sim(\forall x,\ P(x) \to Q(x)) \equiv \exists x \text{ such that } P(x) \wedge \sim Q(x)`$. |
-| Sufficient condition | "$`r`$ is a sufficient condition for $s$" means "if $r$ then $s$". |
-| Necessary condition | "$`r`$ is a necessary condition for $s$" means "if $\sim r$ then $\sim s$", that is, "if $s$ then $r$". |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Converting notations:** Represent the decimal integer 100 in binary notation and in hexadecimal notation.
-
-   <details>
-   <summary>Answer</summary>
-
-   $100 = 64 + 32 + 4$, so $100 = 1100100_2$. Grouping in fours from the right gives $0110 \mid 0100$, and $0110_2 = 6$ and $0100_2 = 4$, so $100 = 64_{16}$. As a check, $6 \cdot 16 + 4 = 100$.
-
-   </details>
-
-2. **Two's complement:** Find the 8-bit two's complement of $-20$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $20 = 00010100_2$. Flipping the bits gives $11101011$, and adding 1 gives $11101100$. Checking with the definition, $2^8 - 20 = 236 = 128 + 64 + 32 + 8 + 4 = 11101100_2$.
-
-   </details>
-
-3. **Binary addition:** Compute $1011_2 + 111_2$ in binary notation and check the result in decimal notation.
-
-   <details>
-   <summary>Answer</summary>
-
-   From the right, $1 + 1 = 10_2$ (0, carry 1), $1 + 1 + 1 = 11_2$ (1, carry 1), $0 + 1 + 1 = 10_2$ (0, carry 1), $1 + 1 = 10_2$ (0, carry 1), and writing the last carry 1 gives $10010_2$. Since $1011_2 = 11$, $111_2 = 7$, and $10010_2 = 18$, indeed $11 + 7 = 18$.
-
-   </details>
-
-4. **Negating a universal conditional:** Write a negation of "For every integer $n$, if $n$ is prime then $n$ is odd", and decide which of the original statement and its negation is true.
-
-   <details>
-   <summary>Answer</summary>
-
-   The negation is "$`\exists`$ an integer $n$ such that $n$ is prime and $n$ is not odd". Since $n = 2$ is prime and even, the negation is true and the original statement is false.
-
-   </details>
-
-5. **Necessary and sufficient conditions:** Write "Having four sides is a necessary condition for being a square" in two forms of a conditional statement.
-
-   <details>
-   <summary>Answer</summary>
-
-   "$`\forall`$ figures $x$, if $x$ does not have four sides, then $x$ is not a square", and its contrapositive, "$`\forall`$ figures $x$, if $x$ is a square, then $x$ has four sides".
-
-   </details>
-
-6. **Counterexample:** Decide whether the statement "$`\forall x \in \mathbf{R},\ x^2 \ge x`$" is true.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is false. For $x = \frac{1}{2}$, $x^2 = \frac{1}{4} < \frac{1}{2} = x$, so this is a counterexample. In fact every real number with $0 < x < 1$ is a counterexample.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 6
 
@@ -29,8 +29,6 @@
 - [10. Exercise 6.4.1: The Idempotent Law for the Product](#10-exercise-641-the-idempotent-law-for-the-product)
 - [11. Exercise 6.4.3: The Absorption Law](#11-exercise-643-the-absorption-law)
 - [12. Exercise 6.4.6: Uniqueness of 0](#12-exercise-646-uniqueness-of-0)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -468,103 +466,3 @@ Step (1) is equation (i) with $a = 0'$, step (2) is the commutative law for $+$ 
 > **Caution:** That $0'$ is an identity for $+$ does not follow from the axioms; it is the supposition of step 1. The identity law (axiom 4(a)) only says that an identity called 0 **exists** and says nothing about any other element $0'$. So writing "$`0'`$ also satisfies $a + 0' = a$ by the identity law" gives the wrong reason. Since the statement to be proved is "0 is the only element that is an identity", the starting point is to introduce an arbitrary identity element $0'$ as a supposition.
 
 > **Note:** The commutative law is needed because equation (ii) has the form $a + 0'$, with $0'$ on the right. Only after rewriting $0' + 0$ as $0 + 0'$ can $a = 0$ be substituted into (ii). Replacing $+$ by $\cdot$ and 0 by 1 in the same argument proves the uniqueness of the identity 1 for $\cdot$ (exercise 6.4.7): $1' = 1' \cdot 1 = 1 \cdot 1' = 1$.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Venn diagrams | Show inclusion by drawing a region inside another and empty intersection by drawing regions apart, and place a dot in each region that must contain an element. |
-| Indexed collections | If $W_0 \supseteq W_1 \supseteq \cdots$, the union is $W_0$ and the finite intersection is $W_n$, but the infinite intersection may be empty. |
-| Mutually disjoint | Every two distinct sets must have empty intersection, so nested intervals are not mutually disjoint. |
-| Power sets | $\mathcal{P}(\emptyset) = \lbrace \emptyset \rbrace$, the power set of a set with $n$ elements has $2^n$ elements, and $\emptyset$ differs from $\lbrace \emptyset \rbrace$. |
-| Element arguments | Prove $X = Y$ by showing $X \subseteq Y$ and $Y \subseteq X$, each for an arbitrary element. |
-| De Morgan's law for sets | $(A \cap B)^c = A^c \cup B^c$, and the key step of the proof is De Morgan's law of logic. |
-| Proving a set empty | If supposing that a set has an element leads to a contradiction, the set is empty, as in $A \cap A^c = \emptyset$. |
-| Deciding truth | Compare the hypothesis and the conclusion with a four-region table, then prove the statement if true or give a counterexample if false. |
-| Partitions and counting subsets | The subsets that contain a fixed element $w$ and those that do not form a partition of $\mathcal{P}(A)$ and are equal in number. |
-| Algebraic proofs | Apply the laws of Theorem 6.2.2 exactly in their stated form and cite a reason for every step. |
-| Axioms for a Boolean algebra | The five pairs of commutative, associative, distributive, identity, and complement laws alone yield the idempotent, universal bound, and absorption laws. |
-| Proving uniqueness | Introduce two elements satisfying the condition as a supposition and show they are equal; for 0, $0' = 0' + 0 = 0 + 0' = 0$. |
-| Duality principle | Interchanging $+$ and $\cdot$ and interchanging 0 and 1 turns an identity of a Boolean algebra and its proof into their duals. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Venn diagram:** Describe a Venn diagram for sets $A$, $B$, $C$ with $A \subseteq B$ and $B \cap C = \emptyset$, and state what set $A \cap C$ is.
-
-   <details>
-   <summary>Answer</summary>
-
-   Draw $A$ inside $B$ and draw $C$ apart from $B$. Then $A$ does not overlap $C$ either, so $A \cap C = \emptyset$. Indeed, if $x \in A \cap C$, then $A \subseteq B$ gives $x \in B \cap C$, contradicting $B \cap C = \emptyset$.
-
-   </details>
-
-2. **Indexed collection:** For each positive integer $i$, let $V_i = [0, i]$. Find $\bigcup_{i=1}^{\infty} V_i$ and $\bigcap_{i=1}^{\infty} V_i$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $V_1 \subseteq V_2 \subseteq \cdots$. A nonnegative real number $x$ belongs to $V_i$ for any positive integer $i \ge x$, and a negative number belongs to no $V_i$, so $\bigcup_{i=1}^{\infty} V_i = [0, \infty)$. An element of the intersection belongs in particular to $V_1 = [0, 1]$, and conversely every element of $[0, 1]$ belongs to every $V_i$, so $\bigcap_{i=1}^{\infty} V_i = [0, 1]$.
-
-   </details>
-
-3. **Element and subset:** Is $\lbrace \emptyset \rbrace \in \mathcal{P}(\mathcal{P}(\emptyset))$? Is $\lbrace \emptyset \rbrace \subseteq \mathcal{P}(\mathcal{P}(\emptyset))$?
-
-   <details>
-   <summary>Answer</summary>
-
-   Both are true. Since $\mathcal{P}(\mathcal{P}(\emptyset)) = \lbrace \emptyset, \lbrace \emptyset \rbrace \rbrace$, $\lbrace \emptyset \rbrace$ is one of its elements. Also, the only element $\emptyset$ of $\lbrace \emptyset \rbrace$ is an element of $\mathcal{P}(\mathcal{P}(\emptyset))$, so it is a subset as well.
-
-   </details>
-
-4. **Element argument:** Prove with a chain of equivalences that for all sets $A$ and $B$, $(A \cup B)^c = A^c \cap B^c$.
-
-   <details>
-   <summary>Answer</summary>
-
-   For every element $x$ of $U$, $x \in (A \cup B)^c \iff x \notin A \cup B \iff {\sim}(x \in A \lor x \in B) \iff x \notin A \land x \notin B \iff x \in A^c \cap B^c$. The steps use, in order, the definitions of complement and union, De Morgan's law of logic, and the definitions of complement and intersection. Hence the two sets have the same elements and are equal.
-
-   </details>
-
-5. **Proving a set empty:** Prove that for all sets $A$ and $B$, $(A - B) \cap B = \emptyset$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Suppose not, and let $x \in (A - B) \cap B$. By the definition of intersection, $x \in A - B$ and $x \in B$. By the definition of set difference, $x \in A - B$ means $x \notin B$, which contradicts $x \in B$. Hence $(A - B) \cap B$ has no elements and is empty.
-
-   </details>
-
-6. **Counterexample:** Is the statement "for all sets $A$, $B$, $C$, $A - (B - C) = (A - B) - C$" true?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is false. If $A = B = C = \lbrace 1 \rbrace$, then $B - C = \emptyset$, so $A - (B - C) = \lbrace 1 \rbrace$, while $A - B = \emptyset$, so $(A - B) - C = \emptyset$. The two sets differ, so this is a counterexample.
-
-   </details>
-
-7. **Algebraic proof:** Prove with the properties of Theorem 6.2.2 that for all sets $A$ and $B$, $(A - B) \cup (A \cap B) = A$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $(A - B) \cup (A \cap B) = (A \cap B^c) \cup (A \cap B)$ (set difference law 12) $= A \cap (B^c \cup B)$ (distributive law 3(b)) $= A \cap (B \cup B^c)$ (commutative law 1(a)) $= A \cap U$ (complement law 5(a)) $= A$ (identity law 4(b)).
-
-   </details>
-
-8. **Uniqueness of 1:** Prove that a Boolean algebra has only one identity for $\cdot$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Suppose 1 and $1'$ are both identities for $\cdot$, that is, $a \cdot 1 = a$ and $a \cdot 1' = a$ for every $a$. Then $1' = 1' \cdot 1$ (1 is an identity, $`a = 1'`$) $= 1 \cdot 1'$ (commutative law for $`\cdot`$) $= 1$ ($1'$ is an identity, $`a = 1`$), so $1' = 1$.
-
-   </details>

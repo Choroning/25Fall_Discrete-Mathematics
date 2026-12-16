@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 6
 
@@ -29,8 +29,6 @@
 - [10. 연습 문제 6.4.1: 곱의 멱등 법칙](#10-연습-문제-641-곱의-멱등-법칙)
 - [11. 연습 문제 6.4.3: 흡수 법칙](#11-연습-문제-643-흡수-법칙)
 - [12. 연습 문제 6.4.6: 0의 유일성](#12-연습-문제-646-0의-유일성)
-- [요약](#요약)
-- [점검 문제](#점검-문제)
 
 ---
 
@@ -468,103 +466,3 @@ a = a \cdot 1 = a \cdot (a + \overline{a}) = (a \cdot a) + (a \cdot \overline{a}
 > **주의:** $0'$이 $+$에 대한 항등원이라는 것은 공리에서 나오는 사실이 아니라 1단계의 가정이다. 항등 법칙(공리 4(a))은 0이라는 항등원이 **존재함**만 말할 뿐 다른 원소 $0'$에 대해서는 아무것도 말하지 않는다. 그래서 "$`0'`$도 항등 법칙에 의해 $a + 0' = a$를 만족한다"라고 쓰면 근거가 맞지 않는다. 증명할 명제가 "항등원인 원소는 0뿐이다"이므로, 항등원인 임의의 원소 $0'$을 가정으로 도입하는 것이 출발점이다.
 
 > **참고:** 교환 법칙이 필요한 이유는 식 (ii)가 $0'$이 오른쪽에 있는 꼴 $a + 0'$이기 때문이다. $0' + 0$을 $0 + 0'$으로 바꾸어야 (ii)에 $a = 0$을 넣을 수 있다. 같은 논증에서 $+$를 $\cdot$으로, 0을 1로 바꾸면 $\cdot$에 대한 항등원 1의 유일성(연습 문제 6.4.7)이 증명된다: $1' = 1' \cdot 1 = 1 \cdot 1' = 1$.
-
----
-
-<br>
-
-## 요약
-
-| 개념 | 핵심 요약 |
-|:-----|:-----|
-| 벤 다이어그램 | 포함 관계는 영역을 안에 그려서, 교집합이 비어 있음은 겹치지 않게 그려서 나타내고, 원소가 있어야 하는 영역에는 점을 찍는다. |
-| 첨자 붙은 집합족 | $W_0 \supseteq W_1 \supseteq \cdots$이면 합집합은 $W_0$, 유한 교집합은 $W_n$이지만, 무한 교집합은 공집합일 수 있다. |
-| 쌍마다 서로소 | 서로 다른 모든 두 집합의 교집합이 공집합이어야 하며, 포개진 구간들은 서로소가 아니다. |
-| 멱집합 | $\mathcal{P}(\emptyset) = \lbrace \emptyset \rbrace$이고, 원소가 $n$개인 집합의 멱집합은 $2^n$개의 원소를 가지며, $\emptyset$과 $\lbrace \emptyset \rbrace$은 다르다. |
-| 원소 논증 | $X = Y$는 $X \subseteq Y$와 $Y \subseteq X$를 각각 임의의 원소에 대해 보여 증명한다. |
-| 집합의 드모르간의 법칙 | $(A \cap B)^c = A^c \cup B^c$이며, 증명의 핵심 단계는 논리의 드모르간의 법칙이다. |
-| 공집합의 증명 | 집합에 원소가 있다고 가정하여 모순을 이끌어 내면 그 집합은 공집합이며, $A \cap A^c = \emptyset$이 그 예이다. |
-| 참과 거짓의 판단 | 네 영역의 표로 가정과 결론을 비교하여 판단하고, 참이면 증명하고 거짓이면 반례를 든다. |
-| 분할과 부분집합의 개수 | 한 원소 $w$를 포함하는 부분집합과 포함하지 않는 부분집합은 $\mathcal{P}(A)$의 분할을 이루며 개수가 같다. |
-| 대수적 증명 | 정리 6.2.2의 법칙을 적힌 꼴 그대로 적용하고 단계마다 근거를 밝힌다. |
-| 부울 대수의 공리 | 교환, 결합, 분배, 항등, 보원 법칙의 다섯 쌍만으로 멱등 법칙, 전체 한계 법칙, 흡수 법칙을 유도한다. |
-| 유일성의 증명 | 조건을 만족하는 두 원소를 가정으로 도입하고 둘이 같음을 보이며, 0의 유일성은 $0' = 0' + 0 = 0 + 0' = 0$이다. |
-| 쌍대성 원리 | $+$와 $\cdot$, 0과 1을 맞바꾸면 부울 대수의 항등식과 그 증명이 함께 쌍대로 바뀐다. |
-
----
-
-<br>
-
-## 점검 문제
-
-1. **벤 다이어그램:** $A \subseteq B$이고 $B \cap C = \emptyset$인 집합 $A$, $B$, $C$의 벤 다이어그램을 설명하고, 이때 $A \cap C$는 어떤 집합인지 쓰라.
-
-   <details>
-   <summary>정답</summary>
-
-   $A$를 $B$ 안에 그리고, $C$는 $B$와 겹치지 않게 그린다. 그러면 $A$도 $C$와 겹치지 않으므로 $A \cap C = \emptyset$이다. 실제로 $x \in A \cap C$라고 가정하면 $A \subseteq B$이므로 $x \in B \cap C$가 되어 $B \cap C = \emptyset$과 모순이다.
-
-   </details>
-
-2. **첨자 붙은 집합족:** 양의 정수 $i$마다 $V_i = [0, i]$로 둘 때 $\bigcup_{i=1}^{\infty} V_i$와 $\bigcap_{i=1}^{\infty} V_i$를 구하라.
-
-   <details>
-   <summary>정답</summary>
-
-   $V_1 \subseteq V_2 \subseteq \cdots$이다. 음이 아닌 실수 $x$는 $i \ge x$인 양의 정수 $i$에 대해 $V_i$에 속하고, 음수는 어느 $V_i$에도 속하지 않으므로 $\bigcup_{i=1}^{\infty} V_i = [0, \infty)$이다. 교집합의 원소는 특히 $V_1 = [0, 1]$에 속하고, 역으로 $[0, 1]$의 원소는 모든 $V_i$에 속하므로 $\bigcap_{i=1}^{\infty} V_i = [0, 1]$이다.
-
-   </details>
-
-3. **원소와 부분집합:** $\lbrace \emptyset \rbrace \in \mathcal{P}(\mathcal{P}(\emptyset))$인가? $\lbrace \emptyset \rbrace \subseteq \mathcal{P}(\mathcal{P}(\emptyset))$인가?
-
-   <details>
-   <summary>정답</summary>
-
-   둘 다 참이다. $\mathcal{P}(\mathcal{P}(\emptyset)) = \lbrace \emptyset, \lbrace \emptyset \rbrace \rbrace$이므로 $\lbrace \emptyset \rbrace$은 그 원소이다. 또 $\lbrace \emptyset \rbrace$의 유일한 원소 $\emptyset$이 $\mathcal{P}(\mathcal{P}(\emptyset))$의 원소이므로 부분집합이기도 하다.
-
-   </details>
-
-4. **원소 논증:** 모든 집합 $A$, $B$에 대해 $(A \cup B)^c = A^c \cap B^c$임을 동치의 사슬로 증명하라.
-
-   <details>
-   <summary>정답</summary>
-
-   $U$의 모든 원소 $x$에 대해 $x \in (A \cup B)^c \iff x \notin A \cup B \iff {\sim}(x \in A \lor x \in B) \iff x \notin A \land x \notin B \iff x \in A^c \cap B^c$이다. 각 단계는 차례로 여집합, 합집합의 정의, 논리의 드모르간의 법칙, 여집합과 교집합의 정의이다. 따라서 두 집합은 같은 원소를 가지므로 같다.
-
-   </details>
-
-5. **공집합의 증명:** 모든 집합 $A$, $B$에 대해 $(A - B) \cap B = \emptyset$임을 증명하라.
-
-   <details>
-   <summary>정답</summary>
-
-   그렇지 않다고 가정하여 $x \in (A - B) \cap B$인 $x$가 있다고 하면, 교집합의 정의에 의해 $x \in A - B$이고 $x \in B$이다. 차집합의 정의에 의해 $x \in A - B$는 $x \notin B$를 뜻하므로 $x \in B$와 모순이다. 따라서 $(A - B) \cap B$에는 원소가 없고 공집합이다.
-
-   </details>
-
-6. **반례:** "모든 집합 $A$, $B$, $C$에 대해 $A - (B - C) = (A - B) - C$이다"는 참인가?
-
-   <details>
-   <summary>정답</summary>
-
-   거짓이다. $A = B = C = \lbrace 1 \rbrace$이면 $B - C = \emptyset$이므로 $A - (B - C) = \lbrace 1 \rbrace$이고, $A - B = \emptyset$이므로 $(A - B) - C = \emptyset$이다. 두 집합이 다르므로 반례이다.
-
-   </details>
-
-7. **대수적 증명:** 모든 집합 $A$, $B$에 대해 $(A - B) \cup (A \cap B) = A$임을 정리 6.2.2의 성질로 증명하라.
-
-   <details>
-   <summary>정답</summary>
-
-   $(A - B) \cup (A \cap B) = (A \cap B^c) \cup (A \cap B)$ (차집합 법칙 12) $= A \cap (B^c \cup B)$ (분배 법칙 3(b)) $= A \cap (B \cup B^c)$ (교환 법칙 1(a)) $= A \cap U$ (여집합 법칙 5(a)) $= A$ (항등 법칙 4(b))이다.
-
-   </details>
-
-8. **1의 유일성:** 부울 대수에서 $\cdot$에 대한 항등원은 하나뿐임을 증명하라.
-
-   <details>
-   <summary>정답</summary>
-
-   1과 $1'$이 모두 $\cdot$에 대한 항등원이라고 가정한다. 곧 모든 $a$에 대해 $a \cdot 1 = a$이고 $a \cdot 1' = a$이다. 그러면 $1' = 1' \cdot 1$ (1이 항등원, $`a = 1'`$) $= 1 \cdot 1'$ ($\cdot$의 교환 법칙) $= 1$ ($1'$이 항등원, $`a = 1`$)이므로 $1' = 1$이다.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 4
 
@@ -26,8 +26,6 @@
 - [7. Exercise 4.6.13: The Floor of Half an Even Integer](#7-exercise-4613-the-floor-of-half-an-even-integer)
 - [8. Exercise 4.8.6: Deciding Irrationality](#8-exercise-486-deciding-irrationality)
 - [9. Exercise 4.8.28: Remainders of a Product of Primes Plus 1](#9-exercise-4828-remainders-of-a-product-of-primes-plus-1)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -292,90 +290,3 @@ The remainder can also be found without guessing it first. Write $N = 3q + r$ wi
 > **Key Point:** This computation is the heart of the proof of Theorem 4.8.4 (the infinitude of the primes). If 2, 3, 5, and 7 were the only primes, then $N$, being an integer greater than 1, would be divisible by some prime by Theorem 4.4.4. But as Table 1 shows, division by any of these primes leaves remainder 1, which is a contradiction.
 
 > **Caution:** This way of building $N$ does not always produce a prime. 211 is prime because none of the primes 2, 3, 5, 7, 11, 13 up to $\sqrt{211} \approx 14.5$ divides it, but $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30031 = 59 \cdot 509$ is composite. The proof of Theorem 4.8.4 guarantees only that $N$ is divisible by a prime that is not on the list.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Divisibility | $d \mid n$ means that $n = dk$ for some integer $k$ and $d \ne 0$; to show it, write the expression as $d \times (\text{an integer})$ and explain why the multiplied quantity is an integer. |
-| Sums and linear combinations | If $a \mid b$ and $a \mid c$, then $a \mid (xb + yc)$ for all integers $x, y$, and $b + c$ and $2b - 3c$ are special cases. |
-| Distinct letters | Using the same letter for integers obtained from different hypotheses adds a condition that is not in the hypothesis, so use distinct letters. |
-| Decimal representation and 5 | Since $n = 10m + d_0$, a nonnegative integer is divisible by 5 if, and only if, its last digit is 0 or 5. |
-| Uniqueness in the quotient-remainder theorem | Once one form $n = dq + r$ with $0 \le r < d$ is found, it gives the unique quotient and remainder, and if $d \mid n$ the remainder is 0. |
-| Ceiling | For an integer $k$, $\lceil k + \frac{1}{2} \rceil = k + 1$ and $\lfloor k + \frac{1}{2} \rfloor = k$. |
-| Floor of a half | If $n$ is even, $\lfloor n/2 \rfloor = n/2$, and if $n$ is odd, $\lfloor n/2 \rfloor = (n - 1)/2$. |
-| Proving irrationality | Suppose the number is rational, express $\sqrt{2}$ as a quotient of two integers with a nonzero denominator, and derive a contradiction with Theorem 4.8.1. |
-| A product of primes plus 1 | $N = p_1 p_2 \cdots p_k + 1$ leaves remainder 1 when divided by each $p_i$, which is the heart of the proof that the primes are infinite. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Deciding divisibility:** If $k$ is an integer, is $(4k+1)(4k+2)(4k+3)(4k+4)$ divisible by 4? Give a reason.
-
-   <details>
-   <summary>Answer</summary>
-
-   Yes. Since $4k + 4 = 4(k + 1)$, the product equals $4 \cdot \big[(4k+1)(4k+2)(4k+3)(k+1)\big]$. The quantity in brackets is an integer because it is built from sums and products of integers, and $4 \ne 0$, so by the definition of divisibility 4 divides the product.
-
-   </details>
-
-2. **Linear combination:** Prove that for all integers $a, b, c$, if $a \mid b$ and $a \mid c$ then $a \mid (5b + 7c)$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Suppose $a, b, c$ are any integers with $a \mid b$ and $a \mid c$. By definition there are integers $r, s$ with $b = ar$ and $c = as$, and $a \ne 0$. Then $5b + 7c = 5ar + 7as = a(5r + 7s)$, and $5r + 7s$ is an integer because it is a sum of products of integers. Hence $a \mid (5b + 7c)$.
-
-   </details>
-
-3. **Counterexample:** Is the statement "for all integers $a, b, c$, if $a \mid (b + c)$ then $a \mid b$ or $a \mid c$" true?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is false. With $a = 2$, $b = 1$, $c = 1$, $b + c = 2 = 2 \cdot 1$, so $2 \mid (b + c)$, but since $1/2$ is not an integer, $2 \nmid b$ and $2 \nmid c$. A sum being divisible does not make each term divisible.
-
-   </details>
-
-4. **Remainders:** For an integer $n$, if $n$ mod $6 = 0$, what is $n$ mod 3?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is 0. If $n$ mod $6 = 0$, then $n = 6k$ for some integer $k$, so $n = 3(2k) + 0$. Since $2k$ is an integer and $0 \le 0 < 3$, the uniqueness part of the quotient-remainder theorem shows that the remainder of $n$ divided by 3 is 0.
-
-   </details>
-
-5. **Ceiling and floor:** For an integer $k$, find $\lceil k - \frac{1}{2} \rceil$ and $\lfloor k - \frac{1}{2} \rfloor$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Since $k - 1 < k - \frac{1}{2} \le k$, the definition of ceiling gives $\lceil k - \frac{1}{2} \rceil = k$. Since $k - 1 \le k - \frac{1}{2} < (k - 1) + 1$, the definition of floor gives $\lfloor k - \frac{1}{2} \rfloor = k - 1$.
-
-   </details>
-
-6. **Irrationality:** Prove that $3 + 5\sqrt{2}$ is irrational.
-
-   <details>
-   <summary>Answer</summary>
-
-   Suppose $3 + 5\sqrt{2}$ is rational. Then $3 + 5\sqrt{2} = a/b$ for some integers $a, b$ with $b \ne 0$. Rearranging gives $\sqrt{2} = (a - 3b)/(5b)$. Since $a - 3b$ and $5b$ are integers and $5b \ne 0$, $\sqrt{2}$ would be rational, contradicting Theorem 4.8.1. Hence $3 + 5\sqrt{2}$ is irrational.
-
-   </details>
-
-7. **A product of primes plus 1:** Find the remainders of $M = 2 \cdot 3 \cdot 5 + 1$ divided by 2, 3, and 5, and decide whether $M$ is prime.
-
-   <details>
-   <summary>Answer</summary>
-
-   $M = 31 = 2 \cdot 15 + 1 = 3 \cdot 10 + 1 = 5 \cdot 6 + 1$, so every remainder is 1. The only primes up to $\sqrt{31} \approx 5.6$ are 2, 3, and 5, and none of them divides 31, so 31 is prime.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 10, 11
 
@@ -29,8 +29,6 @@
 - [9. Exercise 11.2.5: An Upper Bound in O-Notation](#9-exercise-1125-an-upper-bound-in-o-notation)
 - [10. Exercise 11.2.6: An Order in Θ-Notation](#10-exercise-1126-an-order-in-θ-notation)
 - [11. Exercise 11.3.5: Order Versus Actual Efficiency](#11-exercise-1135-order-versus-actual-efficiency)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -399,91 +397,3 @@ Therefore $B$ is at least 100 times more efficient than $A$ when $1 \le n \le 10
 *Figure 11. Numbers of operations of the two algorithms (logarithmic scale)*
 
 In Figure 11 the graph of $B$ crosses the graph of $A$ at $n = 10^6$, and the graph of $`100\,n^3`$ crosses the graph of $A$ at $n = 10^4$. On a logarithmic scale the slope is the exponent of the order, so $B$ (slope 3) eventually overtakes $A$ (slope 2), but because of the constant $10^6$ this happens very late. Choosing an algorithm by order alone may select the slower algorithm for the input sizes actually encountered.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Rooted tree terminology | The level is the number of edges on the path to the root, and the height is the maximum level. A child is an adjacent vertex one level down, siblings share a parent, and the descendants of a vertex are the vertices whose path to the root passes through it. |
-| Full binary tree | With $k$ internal vertices there are $2k + 1$ vertices and $k + 1$ leaves. For $k = 5$ there are 11 vertices and 6 leaves. |
-| Spanning tree | A subgraph that contains every vertex and is a tree. With $n$ vertices it has $n - 1$ edges, so it is found by removing edges of circuits one at a time. |
-| Dijkstra's algorithm | Add the fringe vertex with the smallest label to the tree, and recompute only the labels of the vertices adjacent to it. In the example the shortest path is $`a\,b\,c\,e\,z`$, of length 8. |
-| Graph of a function | $f(a)$ is the height at $x = a$, and the solutions of $f(x) = c$ are the $x$-coordinates where the horizontal line $y = c$ meets the graph. |
-| Ceiling function | $\lceil x \rceil = n \iff n - 1 < x \le n$, so each step has an open circle at its left end and a filled dot at its right end. |
-| Sum of increasing functions | Adding $f(x_1) < f(x_2)$ and $g(x_1) < g(x_2)$ gives $(f + g)(x_1) < (f + g)(x_2)$, so the sum is increasing. |
-| Ω, O, and Θ | $`A\,g(n) \le f(n)`$ gives $\Omega(g(n))$, $`0 \le f(n) \le B\,g(n)`$ gives $O(g(n))$, and both give $\Theta(g(n))$; the inequalities need hold only for sufficiently large $n$. |
-| Translating inequalities | $n - \lfloor n/2 \rfloor + 1$ is $\Omega(n)$ and $O(n)$, hence $\Theta(n)$, and $3n(n - 2)$ is $\Theta(n^2)$. |
-| Order and actual efficiency | $10^6 n^2$ and $n^3$ cross at $n = 10^6$. An algorithm of smaller order is not always faster; constants and input sizes must be considered together. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Rooted tree:** In the tree of Figure 1, list all ancestors of $v_{15}$ and find the level of $v_{18}$.
-
-   <details>
-   <summary>Answer</summary>
-
-   The path from $v_{15}$ to the root is $v_{15} v_{10} v_6 v_2 v_0$, so the ancestors are $v_{10}, v_6, v_2, v_0$. The path $v_0 v_2 v_6 v_{12} v_{17} v_{18}$ to $v_{18}$ has five edges, so its level is 5.
-
-   </details>
-
-2. **Full binary tree:** How many internal vertices and how many vertices in total does a full binary tree with seven leaves have?
-
-   <details>
-   <summary>Answer</summary>
-
-   Since the number of leaves is $k + 1 = 7$, there are $k = 6$ internal vertices and $2k + 1 = 13$ vertices in total.
-
-   </details>
-
-3. **Number of spanning trees:** How many spanning trees does the graph $v_1 v_2 v_3 v_4 v_5 v_1$, in which five vertices form a single circuit, have?
-
-   <details>
-   <summary>Answer</summary>
-
-   It has five edges, and a spanning tree has $5 - 1 = 4$ edges, so one edge must be removed. Removing any edge destroys the circuit and keeps the graph connected, so there are 5 spanning trees.
-
-   </details>
-
-4. **Dijkstra's algorithm:** In the graph of Figure 5, if the weight of the edge $de$ were 3 instead of 10, what would be the shortest path from $a$ to $z$ and its length?
-
-   <details>
-   <summary>Answer</summary>
-
-   In step 2, $L(e) = 1 + 3 = 4$, and $L(e)$ decreases no further. After $e$ is added, $L(z) = 4 + 2 = 6$, so the shortest path is $`a\,d\,e\,z`$, of length 6. This is shorter than the length 8 of the original path $`a\,b\,c\,e\,z`$.
-
-   </details>
-
-5. **Ceiling and floor:** What are the values of $h(x) = \lceil x \rceil - \lfloor x \rfloor$ for real numbers $x$?
-
-   <details>
-   <summary>Answer</summary>
-
-   If $x$ is an integer, then $\lceil x \rceil = \lfloor x \rfloor = x$, so $h(x) = 0$. If $x$ is not an integer, then for the integer $n$ with $n < x < n + 1$, $\lfloor x \rfloor = n$ and $\lceil x \rceil = n + 1$, so $h(x) = 1$.
-
-   </details>
-
-6. **Θ-notation:** Show that $5n^2 + 3n + 1$ is $\Theta(n^2)$, stating the constants of the definition.
-
-   <details>
-   <summary>Answer</summary>
-
-   For every integer $n \ge 1$, $3n \ge 0$ and $1 \ge 0$, so $5n^2 \le 5n^2 + 3n + 1$. Also $3n \le 3n^2$ and $1 \le n^2$, so $5n^2 + 3n + 1 \le 5n^2 + 3n^2 + n^2 = 9n^2$. Hence the definition holds with $A = 5$, $B = 9$, and $k = 1$.
-
-   </details>
-
-7. **Order and efficiency:** If algorithm $A$ performs $100n^2$ operations and algorithm $B$ performs $n^3$ operations, for what values of $n$ is $A$ more efficient?
-
-   <details>
-   <summary>Answer</summary>
-
-   Dividing both sides of $100n^2 < n^3$ by $n^2 > 0$ gives $100 < n$, so $A$ is more efficient when $n > 100$.
-
-   </details>

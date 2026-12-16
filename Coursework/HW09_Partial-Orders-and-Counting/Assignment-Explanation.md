@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 8, 9
 
@@ -29,8 +29,6 @@
 - [10. Exercise 9.3.40: The Euler Phi Function of a Product of Two Primes](#10-exercise-9340-the-euler-phi-function-of-a-product-of-two-primes)
 - [11. Exercise 9.4.10: n + 1 Integers and an Odd Integer](#11-exercise-9410-n--1-integers-and-an-odd-integer)
 - [12. Exercise 9.4.16: How Many Picks Guarantee a Multiple of 5](#12-exercise-9416-how-many-picks-guarantee-a-multiple-of-5)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -517,83 +515,3 @@ The pigeonholes can also be chosen differently. Taking the $n$ pairs $\lbrace 1,
 3. **81 are enough.** If 81 distinct integers are picked, they cannot all lie in the 80-element set of non-multiples of 5, because an 81-element set cannot be a subset of an 80-element set. Hence at least one of them is a multiple of 5.
 
 > **Key Point:** For a problem of the form "how many must be picked to be sure of getting one", the answer is (the number of unwanted elements) + 1. As soon as the worst case of picking every unwanted element is exceeded, a wanted element must be included.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Antisymmetry | $`a \, R \, b`$ and $`b \, R \, a`$ imply $a = b$; in the directed graph, no two distinct vertices have arrows in both directions. |
-| Partial order relation | A relation that is reflexive, antisymmetric, and transitive; if two distinct elements are related to each other, as under the relation comparing only sets of prime factors, it is not a partial order. |
-| Hasse diagram | Point arrows upward and remove loops, arrows implied by transitivity, and arrowheads; in a power set, connect sets that differ by exactly one element. |
-| Total order relation | A partial order relation under which every two elements are comparable, so that all the elements form a single chain. |
-| Equally likely probability formula | In a finite sample space with equally likely outcomes, $P(E) = N(E)/N(S)$. |
-| Number of elements in a list | There are $n - m + 1$ integers from $m$ to $n$ inclusive. |
-| Multiplication rule | Multiply the numbers of choices at each step when each number is constant regardless of earlier steps, choosing the most constrained step first. |
-| r-permutation | $P(n, r) = n(n-1)\cdots(n-r+1) = \frac{n!}{(n-r)!}$. |
-| Addition and difference rules | Add over disjoint cases, and count "at least one" by subtracting the opposite case from the total. |
-| Inclusion/exclusion rule | $N(A \cup B) = N(A) + N(B) - N(A \cap B)$, which gives $\varphi(pq) = (p - 1)(q - 1)$ for distinct primes $p$ and $q$. |
-| Pigeonhole principle | A function from a larger finite set to a smaller one is not one-to-one, and the answer to "how many to be sure" is the worst-case count plus 1. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Symmetry and antisymmetry:** Give an example of a relation that is both symmetric and antisymmetric, and describe the general form of such relations.
-
-   <details>
-   <summary>Answer</summary>
-
-   The relation $\lbrace (0, 0), (1, 1) \rbrace$ on $\lbrace 0, 1 \rbrace$ is an example. If a relation is symmetric and antisymmetric, then $`a \, R \, b`$ gives $`b \, R \, a`$ by symmetry and $a = b$ by antisymmetry. Hence such a relation consists of loops only, that is, it has the form $\lbrace (a, a) \mid a \in B \rbrace$ with $B \subseteq A$.
-
-   </details>
-
-2. **Hasse diagram:** List all segments drawn in the Hasse diagram of the divisibility relation on $\lbrace 1, 2, 3, 4, 6, 12 \rbrace$.
-
-   <details>
-   <summary>Answer</summary>
-
-   There are 7: $1$ and $2$, $1$ and $3$, $2$ and $4$, $2$ and $6$, $3$ and $6$, $4$ and $12$, and $6$ and $12$. For example, $1 \mid 4$ follows by transitivity from $1 \mid 2$ and $2 \mid 4$, so it is not drawn, and $3 \mid 12$ follows through $6$, so it is not drawn either.
-
-   </details>
-
-3. **Probability:** For the family of Exercise 9.1.12, find the probability that exactly two children are girls.
-
-   <details>
-   <summary>Answer</summary>
-
-   The event is $\lbrace BGG, GBG, GGB \rbrace$, so the probability is $\frac{3}{8}$.
-
-   </details>
-
-4. **Multiplication rule:** How many three-digit integers (100 through 999) have three distinct digits?
-
-   <details>
-   <summary>Answer</summary>
-
-   The hundreds digit has 9 choices (1 through 9), the tens digit has 9 choices (any digit except the hundreds digit, including 0), and the units digit has 8 choices (excluding the two digits already used), so there are $9 \cdot 9 \cdot 8 = 648$.
-
-   </details>
-
-5. **Euler phi function:** Use the result of Exercise 9.3.40 to find $\varphi(21)$, and check it by writing out each term of the inclusion/exclusion rule.
-
-   <details>
-   <summary>Answer</summary>
-
-   Since $21 = 3 \cdot 7$, $\varphi(21) = (3 - 1)(7 - 1) = 12$. Up to 21 there are 7 multiples of 3, 3 multiples of 7, and one multiple of both, namely 21, so $21 - (7 + 3 - 1) = 12$.
-
-   </details>
-
-6. **Pigeonhole principle:** How many integers from 1 through 100 must be picked to be sure of getting a multiple of 3?
-
-   <details>
-   <summary>Answer</summary>
-
-   The multiples of 3 are the 33 integers $3 \cdot 1, \ldots, 3 \cdot 33$, so 67 integers are not multiples of 3. Picking 67 integers may yield no multiple of 3, while picking 68 must include one, so the answer is 68.
-
-   </details>

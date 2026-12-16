@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Discrete Mathematics with Applications, Epp, Ch 8
 
@@ -29,8 +29,6 @@
 - [10. Exercise 8.3.8: Equivalence Classes of Subsets with the Same Number of Elements](#10-exercise-838-equivalence-classes-of-subsets-with-the-same-number-of-elements)
 - [11. Exercise 8.3.16: Equivalence Classes of Congruence Modulo 3 and 7](#11-exercise-8316-equivalence-classes-of-congruence-modulo-3-and-7)
 - [12. Exercise 8.3.20: Congruence Modulo 4](#12-exercise-8320-congruence-modulo-4)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -419,80 +417,3 @@ In particular, substituting $a = 0, 1, 2, 3$ gives the following four classes.
 *Table 8. The distinct equivalence classes of congruence modulo 4*
 
 The quotient-remainder theorem explains why these four classes are distinct and together contain every integer. Every integer $x$ can be written **uniquely** as $x = 4k + r$ with integers $k$, $r$ and $0 \le r < 4$, so $x$ belongs to exactly one of $[0]$, $[1]$, $[2]$, $[3]$. For example, $-5 = 4 \cdot (-2) + 3$, so $-5 \in [3]$. Therefore the distinct equivalence classes of $E$ are the sets of integers whose remainders upon division by 4 are 0, 1, 2, and 3, **4** classes in all.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Relation | A relation from $A$ to $B$ is a subset of $A \times B$, and $(x, y) \in R$ is written $`x \, R \, y`$. |
-| Directed graph | A relation on a set is drawn with the elements as vertices, an arrow from $x$ to $y$ for $`x \, R \, y`$, and a loop for $`x \, R \, x`$. |
-| Reflexivity, symmetry, transitivity | The three properties are universal conditional statements, so a proof starts from arbitrary elements and a disproof needs only one set of elements satisfying the negation. |
-| Scope of a counterexample | A counterexample must exist in every case satisfying the hypotheses; for the subset relation on a power set, $\emptyset$ and $X$ form such a counterexample. |
-| Inverse relation | $`x \, R^{-1} \, y \iff y \, R \, x`$, and the inverse relation preserves reflexivity, symmetry, and transitivity. |
-| Equivalence relation and class | An equivalence relation is reflexive, symmetric, and transitive; $`[a] = \lbrace x \in A \mid x \, R \, a \rbrace`$, and $`a \, R \, b`$ implies $[a] = [b]$. |
-| Distinct equivalence classes | Compute the class of each element and merge equal sets; the distinct classes form a partition of the set. |
-| Congruence modulo $d$ | $[m] = [n]$ if and only if $m$ and $n$ leave the same nonnegative remainder upon division by $d$, and there are $d$ distinct classes, one for each remainder. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Properties of a relation:** Decide whether the relation $R = \lbrace (1, 1), (1, 2), (2, 1) \rbrace$ on $A = \lbrace 1, 2, 3 \rbrace$ is reflexive, symmetric, and transitive, and give counterexamples.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is not reflexive: $(2, 2) \notin R$ (nor is $`(3, 3)`$). It is symmetric: the reversal $(2, 1)$ of $(1, 2)$ is in $R$, and $(1, 1)$ is its own reversal. It is not transitive: $(2, 1) \in R$ and $(1, 2) \in R$, but $(2, 2) \notin R$.
-
-   </details>
-
-2. **Scope of a counterexample:** What goes wrong if $A = \lbrace a \rbrace$ and $B = \lbrace a, b \rbrace$ are used as the counterexample to symmetry in Exercise 8.2.23?
-
-   <details>
-   <summary>Answer</summary>
-
-   This counterexample lies in $\mathcal{P}(X)$ only when $X$ contains both $a$ and $b$. The problem assumes only that "$`X`$ is nonempty", which includes the case of a one-element set such as $X = \lbrace a \rbrace$; then $\lbrace a, b \rbrace \notin \mathcal{P}(X)$ and the counterexample does not exist. The counterexample that works for every $X$ is the pair $(\emptyset, X)$, with $\emptyset \subseteq X$ but $X \not\subseteq \emptyset$.
-
-   </details>
-
-3. **Inverse relation:** For the relation $`x \, R \, y \iff x \mid y`$ on $\mathbf{Z}^{+}$, describe $R^{-1}$ in words and decide whether $R^{-1}$ is transitive.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`x \, R^{-1} \, y \iff y \mid x`$, that is, "$`x`$ is a multiple of $y$". Since $R$ is transitive (transitivity of divisibility, Theorem 4.4.3), Exercise 8.2.36 shows that $R^{-1}$ is also transitive.
-
-   </details>
-
-4. **Finding a class:** For the relation $`m \, R \, n \iff 5 \mid (m - n)`$ on $\mathbf{Z}$, choose the class equal to $[-3]$ among $[0]$, $[1]$, $[2]$, $[3]$, $[4]$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $-3 = 5 \cdot (-1) + 2$, so $-3 \bmod 5 = 2$ and $[-3] = [2]$. This can also be checked by $-3 - 2 = -5 = 5 \cdot (-1)$.
-
-   </details>
-
-5. **Deciding an equivalence relation:** Decide whether the relation $`x \, R \, y \iff x - y \in \mathbf{Z}`$ on $\mathbf{R}$ is an equivalence relation, and describe $[0.5]$.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is an equivalence relation. It is reflexive because $x - x = 0 \in \mathbf{Z}$, symmetric because $x - y \in \mathbf{Z}$ implies $y - x = -(x - y) \in \mathbf{Z}$, and transitive because if $x - y$ and $y - z$ are integers then so is $x - z = (x - y) + (y - z)$. $[0.5] = \lbrace x \in \mathbf{R} \mid x - 0.5 \in \mathbf{Z} \rbrace = \lbrace \ldots, -1.5, -0.5, 0.5, 1.5, \ldots \rbrace$, the set of all real numbers whose fractional part is $0.5$.
-
-   </details>
-
-6. **A trap with transitivity:** Is every symmetric and transitive relation reflexive? Answer with a counterexample.
-
-   <details>
-   <summary>Answer</summary>
-
-   No. The relation $R = \emptyset$ on $A = \lbrace 1, 2 \rbrace$ contains no ordered pairs, so the conditional statements defining symmetry and transitivity are vacuously true and $R$ is symmetric and transitive, but $(1, 1) \notin R$, so it is not reflexive. The argument "$`x \, R \, y`$ gives $`y \, R \, x`$, and transitivity gives $`x \, R \, x`$" works only when some $y$ is related to $x$.
-
-   </details>
